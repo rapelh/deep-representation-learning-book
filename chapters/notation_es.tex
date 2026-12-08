@@ -81,7 +81,7 @@ Como un primer ejemplo, para un número natural \(n\) el conjunto
     \item La medida de probabilidad base es \(\Pr\), es decir, la
         probabilidad de que ocurra un evento \(A\) es \(\Pr[A]\). Podemos
         especificar la distribución de una variable aleatoria mediante
-        subíndices, es decir, \(\Pr_{\vx \sim \mu}[\vx \in S]\), describe
+        subíndices, es decir, \(\Pr_{\vx \sim \mu}[\vx \in S]\) describe
         las probabilidades asociadas con una variable aleatoria $\vx$ con
         distribución (medida) $\mu$. Si dos variables aleatorias $\vx$ y $\vx'$
         tienen la misma distribución, escribimos $\vx \equid \vx'$.
@@ -126,7 +126,7 @@ Como un primer ejemplo, para un número natural \(n\) el conjunto
     \item Los decodificadores normalmente se denotan por \(g\) y suelen 
         tener parámetros \(\eta\). Normalmente escribiremos 
         \(\hat{\vx} = g_{\eta}(\vz)\) para denotar la autocodificación correspondiente a \(\vx\).
-    \item Cuando \(f\) y \(g\) se implementan como redes neurales,
+    \item Cuando \(f\) y \(g\) se implementan como redes neuronales,
         tendrán el mismo número de capas sin pérdida de generalidad;
         escribiremos \(f = f^{L} \circ f^{L - 1}
         \circ \cdots \circ f^{2} \circ f^{1} \circ f^{\pre}\) y \(g
@@ -139,13 +139,13 @@ Como un primer ejemplo, para un número natural \(n\) el conjunto
         serán \(\hat{\vx}^{\ell}\) con \(\hat{\vx}^{\ell + 1} =
         g^{\ell}(\hat{\vx}^{\ell})\) con \(\hat{\vx}^{1} = \vz\) y
         \(\hat{\vx} = g^{\post}(\hat{\vx}^{L + 1})\).
-    \item Para la reducción de ruido, la optimización y para procesos con un
+    \item Para la reducción de ruido, optimización y para procesos con un
         índice de tiempo continuo, el tiempo casi siempre es un subíndice,
         p.ej., \(\vx_{t}\). En el caso de las secuencias discretas el índice puede ser
         superíndice o subíndice.
 \end{itemize}
 
-\section*{Notación para modelación y optimización}
+\section*{Notación para modelado y optimización}
 \begin{itemize}
     \item Tal como en las secciones anteriores de notación de probabilidades y de aprendizaje automático,
         cuando tenemos un modelo, digamos, para las realizaciones de
@@ -157,7 +157,7 @@ Como un primer ejemplo, para un número natural \(n\) el conjunto
         sin marca diacrítica.\footnote{Esto podría surgir ya sea por haber hecho una 
         suposición sobre de los datos, o bien debido a que los datos hayan sido generados
         sintéticamente. Esta convención nos permite adoptar una notación concisa tanto en
-        contextos 'probabilísticos' como 'analíticos' de modelación. Aquellos lectores más
+        contextos 'probabilísticos' como 'analíticos' de modelado. Aquellos lectores más
         familiares con estos últimos tipos de esquemas puede que estén acostumbrados a usar
         notaciones tales como $\vmu_{\sharp}$ o $\vmu_o$ para este caso; en contraste
         con nuestra notación con variables de decisión acentuadas.}
@@ -176,7 +176,7 @@ Como un primer ejemplo, para un número natural \(n\) el conjunto
         por error cuadrático medio en \Cref{ch:denoising}).
     \item Las \textit{aproximaciones} asociadas a procedimientos computacionales del
         modelado de datos se denotan con una marca diacrítica de «sombrero», p.ej. $\hat{\vx}$ para
-        la salida de un autocodificador o un modelo generativo que aproxime
+        la salida de un autocodificador o un modelo generativo que aproxime ciertos
         datos $\vx$.\footnote{En general distinguimos estos casos de las soluciones
         óptimas $\vx_{\star}$, aunque en algunos casos especiales sean lo mismo
         (p.ej., en varios ejemplos de \Cref{ch:classic-models}). Piénsese en

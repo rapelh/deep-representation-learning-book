@@ -357,11 +357,11 @@ desde el punto de vista conceptual, presentan un grado de dificultad cada vez ma
         $p(\x\mid \y)$. El completado de imágenes naturales o 
         de lenguaje natural (por ejemplo, BERT y GPT) son ejemplos típicos de esta
         clase de problemas.
-    \item {\em Caso 3:} Solo disponemos de algunas muestras emparejadas: $(\X, \Y) =
+    \item {\em Caso 3:} Solo disponemos de algunas muestras pareadas: $(\X, \Y) =
         \{ (\x_1, \y_1), \ldots, (\x_N, \y_N) \}$ de las dos
         variables $(\x, \y)$. Las distribuciones de $\x$ y $\y$ y
         su relación $h(\cdot)$ deben aprenderse a partir de estos
-        datos de muestras emparejadas. Por ejemplo, dadas muchas imágenes y sus
+        datos de muestras pareadas. Por ejemplo, dadas muchas imágenes y sus
         pies de imagen, aprender a realizar la generación de imágenes
         condicionadas por texto es uno de esos problemas.
     \item {\em Caso 4:} Solo disponemos de las muestras $\Y = \{\y_1,
@@ -827,7 +827,7 @@ a reconstruir y muestrear $\vx$.
         la distribución a posteriori a diferentes niveles de ruido y luego las usamos para generar nuevas
         muestras. Sin embargo, en la práctica no solemos disponer de muestras directas
         de la
-        distribución a posteriori, sino más bien de muestras emparejadas $(\vx, \vy)$ de la distribución conjunta.
+        distribución a posteriori, sino más bien de muestras pareadas $(\vx, \vy)$ de la distribución conjunta.
         \textbf{Derecha:} Resulta que basta con tener solo
         observaciones ruidosas
         de $\vx$ para implementar los \textit{denoiser} correspondientes a
@@ -875,7 +875,7 @@ $\posteriorsample_t$ y entrenando \textit{denoisers} para aproximar $\bE[
 \posteriorsample \mid \posteriorsample_t=\spcdot, \vy=\vnu ]$, la
 media de la distribución a posteriori dada
 la observación ruidosa (véase \Cref{fig:posterior-sampling-cds}(a)).
-Sin embargo, realizar este remuestreo cuando solo se dispone de muestras emparejadas $(\vx, \vy)$ 
+Sin embargo, realizar este remuestreo cuando solo se dispone de muestras pareadas $(\vx, \vy)$ 
 de la distribución conjunta (por ejemplo, agrupando las muestras en intervalos de valores de $\vy$) requiere
 un número prohibitivo de muestras para datos de alta dimensión y los enfoques alternativos
 se basan, explícita o implícitamente, en la estimación de densidad, que a su vez
@@ -918,7 +918,7 @@ tercera línea se utiliza la definición de probabilidad condicional; y en la ú
 se marginaliza sobre $\vx$.
 Por lo tanto, los \textit{denoisers} del proceso de muestreo posterior conceptual son iguales a
 $\bE[\vx \mid \vx_t=\spcdot, \vy=\vnu]$, lo cual podemos aprender únicamente
-a partir de muestras apareadas $(\vx,
+a partir de muestras pareadas $(\vx,
 \vy)$,
 y mediante la fórmula de Tweedie (\Cref{thm:tweedie}), podemos expresar estos \textit{denoisers} en
 términos de la función de \textit{score} de $p_{\vx_t \mid \vy}$, la cual, según la regla de Bayes,
@@ -1651,7 +1651,7 @@ una mayor fidelidad a los detalles finos de la imagen de referencia.
 La \Cref{tab:mri-reconstruction} muestra los resultados de precisión de la reconstrucción de resonancia magnética
 (medidos en términos de PSNR)
 para el enfoque desarrollado por \textcite{song2022solving}. Ofrece resultados que se comparan favorablemente con los de
-los modelos de referencia supervisados (entrenados con numerosas muestras emparejadas independientes $(\vy,
+los modelos de referencia supervisados (entrenados con numerosas muestras pareadas independientes $(\vy,
 \vx_o)$, lo cual es un requisito adicional) y con los modelos de referencia no supervisados (que
     corresponden a aproximaciones de ajuste de mediciones que precedieron al muestreo
 posterior por difusión).
@@ -1724,7 +1724,7 @@ posterior por difusión).
         de reconstrucción de resonancia magnética BraTS. Se presentan las métricas PSNR
         (cuanto más alto, mejor) junto con sus desviaciones estándar. Cascade DenseNet
         \cite{NEURIPS2019_1e48c442} y DuDoRNet \cite{9156506} son modelos de referencia supervisados
-        entrenados con muestras emparejadas a un nivel de aceleración de 8x.
+        entrenados con muestras pareadas a un nivel de aceleración de 8x.
         Los últimos
         tres métodos son enfoques basados en la difusión que utilizan
         la consistencia de las mediciones.
@@ -1732,12 +1732,12 @@ posterior por difusión).
     \label{tab:mri-reconstruction}
 \end{table}
 
-\section{Inferencia condicional con datos y mediciones emparejados}
+\section{Inferencia condicional con datos y mediciones pareadas}
 \label{sec:paired-data}
 En muchas aplicaciones prácticas, no conocemos ni la
 distribución de los datos $\x$ de interés ni la relación explícita
 entre los datos y ciertos atributos observados $\y$ de
-los datos. Solo tenemos un conjunto (grande) de muestras emparejadas $(\X, \Y) =
+los datos. Solo tenemos un conjunto (grande) de muestras pareadas $(\X, \Y) =
 \{ (\x_1, \y_1), \ldots, (\x_N, \y_N) \}$ a partir del cual necesitamos inferir
 la distribución de los datos y una aplicación que modele su relación:
 \begin{equation}
@@ -1861,7 +1861,7 @@ En otras palabras, la representación
 del \textit{denoiser} condicional óptimo es válida sea o no válido el modelo de observación explícito
 $\vy = h(\vx) + \vw$.
 Esto significa que si logramos aprender un \textit{denoiser} de este tipo
-\eqref{eq:conditional-denoising-mmse-denoiser-paired-data} en el contexto de datos emparejados,
+\eqref{eq:conditional-denoising-mmse-denoiser-paired-data} en el contexto de datos pareados,
 podremos seguir la metodología de difusión con reducción de ruido que hemos desarrollado en el
 \Cref{ch:denoising} para realizar un muestreo condicional por clase.
 
@@ -2777,7 +2777,7 @@ que debemos resolver:
         o si es necesario ajustarla de forma muy precisa para cada modalidad.
         % Using a common architecture is preferable because it allows the
         % possibility to use \textit{transfer learning}, where
-    \item \textit{Entrenamiento}: Esto supone la forma adecuada de utilizar nuestras muestras emparejadas
+    \item \textit{Entrenamiento}: Esto supone la forma adecuada de utilizar nuestras muestras pareadas
         $(\vx, \vy)$ para entrenar e implementar los \textit{denoisers} condicionales. El
         espacio de diseño es muy amplio: se podría imaginar la aplicación de diversas
         arquitecturas de codificador-decodificador específicas para cada modalidad, tal como las hemos desarrollado en
@@ -2812,7 +2812,7 @@ explorar el espacio de diseño y, cuando sea posible, directrices de uso general
 % could justify or improve the cross attention operator? }
 
 Aunque no conocemos la relación exacta entre $\vx$ y $\vy$ en el
-contexto general de datos emparejados, en todos los contextos prácticos de interés,
+contexto general de datos pareados, en todos los contextos prácticos de interés,
 existen correlaciones significativas entre ellos. Por ejemplo, cuando la señal de condicionamiento $\vy$ es
 un «pie de foto» que describe la imagen $\vx$ en lenguaje natural, es fácil
 imaginar que un artista humano sea capaz de producir un boceto preciso de $\vx$ basándose
@@ -2909,7 +2909,7 @@ propiedades estadísticas **lejos del peor caso**, tal como observamos en los ex
 \Cref{ch:lossy-compression}; y la precisión de estas aproximaciones puede
 mejorarse mediante el procesamiento incremental, tal como vimos en el \Cref{ch:deep-networks}.
 Esto hace que un criterio como el de la \Cref{eq:infomax-x} sea un fundamento excelente para
-aprender representaciones de datos emparejados $(\vx, \vy)$.
+aprender representaciones de datos pareados $(\vx, \vy)$.
 
 La segunda cuestión que hay que tener en cuenta es que, para que el objetivo \eqref{eq:infomax-x}
 constituya un criterio válido para el aprendizaje de $f$, es necesario que $f$
@@ -2972,13 +2972,13 @@ a gran escala.
 \subsubsection{Receta práctica para el aprendizaje de representaciones conjuntas: CLIP}
 
 Una realización concreta y muy influyente del aprendizaje de
-\textit{embeddings} conjuntos para datos emparejados es el método de
+\textit{embeddings} conjuntos para datos pareados es el método de
 preentrenamiento contrastivo de lenguaje e imagen (CLIP) \cite{radford2021learning}.
 Tomemos el caso simple de pares de imagen-texto $[(\x_i, \y_i)]_{i=1}^N$
 muestreados de un conjunto de datos $\mathcal{D}$, donde $\x_i$ es una imagen y
 $\y_i$ es un pie de imagen.
 CLIP entrena dos codificadores: un codificador de imagen $f_{\theta}(\x)$ y un codificador de texto
-$g_{\plainphi}(\y)$ para mapear muestras emparejadas en una esfera unitaria compartida
+$g_{\plainphi}(\y)$ para mapear muestras pareadas en una esfera unitaria compartida
 de $d$ dimensiones (es decir, $\|f_{\theta}(\x_i)\|_2 = 1$ y
 $\|g_{\plainphi}(\y_i)\|_2 = 1$).
 Para lograrlo, podemos adoptar una pérdida de entropía cruzada simétrica sencilla
@@ -3009,8 +3009,8 @@ del texto:\footnote{Este resultado se cumple bajo el supuesto de que los
     \mathcal{L}_{\mathrm{CLIP}} + \log N.
 \end{equation}
 
-Por lo tanto, CLIP ofrece una receta práctica para aprender \textit{embeddings} conjuntos de datos emparejados
-que aumenta la información mutua entre las muestras emparejadas.
+Por lo tanto, CLIP ofrece una receta práctica para aprender \textit{embeddings} conjuntos de datos pareados
+que aumenta la información mutua entre las muestras pareadas.
 Empíricamente, se ha demostrado que CLIP es eficaz para aprender \textit{embeddings} conjuntos
 para pares de imagen-texto y se ha utilizado en una variedad de aplicaciones, incluyendo
 la generación de descripciones de imágenes, la recuperación de imagen-texto, la generación de imágenes, entre otras. Veremos
@@ -3067,7 +3067,7 @@ describen el entrenamiento del modelo de difusión (latente).
     \caption{Esquema de alto nivel del entrenamiento y la aplicación de un modelo generativo de texto a imagen,
         mediante la generación condicional a partir de un \textit{prompt} de texto.
         \textbf{Izquierda:}
-        Para entrenar un modelo de texto a imagen, se utiliza un gran conjunto de datos de imágenes emparejadas con
+        Para entrenar un modelo de texto a imagen, se utiliza un gran conjunto de datos de imágenes pareadas con
         los pies de foto correspondientes. Se utiliza un codificador para
         mapear los pies de foto a
         secuencias de vectores, que se utilizan como señales de condicionamiento
@@ -3516,9 +3516,9 @@ conocimiento, este sigue siendo un problema abierto y desafiante, que probableme
 \paragraph{Comparación de mediciones sin muestras limpias.} En nuestro desarrollo del
 muestreo condicional, consideramos el ajuste de mediciones en un modelo de observación
 \eqref{eq:measurement-matching-observation}, en el que suponemos que disponemos de
-datos emparejados $(\vx, \vy)$ --- es decir, los datos de referencia para cada observación $\vy$.
+datos pareados $(\vx, \vy)$ --- es decir, los datos de referencia para cada observación $\vy$.
 En muchos problemas inversos de relevancia práctica, esto no es así: uno de los
-ejemplos más fundamentales se da en el contexto del muestreo con compresión, que
+ejemplos más fundamentales se da en el contexto de la detección comprimida, que
 recordamos en el \Cref{ch:classic-models}, donde necesitamos reconstruir
 $\vx$ a partir de $\vy$
 utilizando el conocimiento previo sobre $\vx$ (es decir, la esparcidad).

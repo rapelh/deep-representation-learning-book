@@ -1527,8 +1527,8 @@ Entrenamos CLIP utilizando un procedimiento estándar de optimización estocást
 
 En cada paso temporal \(k\), se realizan las siguientes operaciones:
 \begin{itemize}
-    \item \textbf{Submuestreo de datos emparejados.} Se toma un \textit{minibatch} de \(n\)
-    ejemplos emparejados
+    \item \textbf{Submuestreo de datos pareados.} Se toma un \textit{minibatch} de \(n\)
+    ejemplos pareados
     \[
         \{(\vX_i^{(k)}, \vT_i^{(k)})\}_{i=1}^{n} \subseteq \cX \times \cT,
     \]
@@ -1706,7 +1706,7 @@ requieren datos etiquetados para ajustar una sonda en cada \textit{benchmark}.
 Por lo tanto, los márgenes consistentes demuestran principalmente la solidez de las 
 representaciones transferibles de CLIP en el marco del protocolo «zero-shot», en lugar 
 de establecer una superioridad de ViT sobre ResNet basada únicamente en diferencias de arquitectura 
-o en un emparejamiento estricto de datos.
+o en un apareamiento de datos.
 
 \begin{table}[htbp]
 \centering
@@ -1767,7 +1767,7 @@ los mismos principios de diseño que CLIP.
 \paragraph{Metodología de evaluación.} 
 La comprensión composicional es una limitación conocida de CLIP. Evaluamos LIFT y CLIP en 
 siete tareas de SugarCrepe~\citep{hsieh2023sugarcrepe}, en las que cada imagen \(\vX\) se 
-empareja con una descripción \emph {positiva} (correcta) \(\vT_{\text{pos}}\) y una descripción \emph{negativa} 
+aparea con una descripción \emph {positiva} (correcta) \(\vT_{\text{pos}}\) y una descripción \emph{negativa} 
 \(\vT_{\text{neg}}\) construida mediante la adición, la sustitución o el intercambio de un objeto, atributo 
 o relación en \(\vT_{\text{pos}}\). Véase la Figura \ref{fig:SugarCrepe-examples} para algunos ejemplos.
 Se pide a los modelos que identifiquen la descripción correcta comparando las similitudes coseno entre la 
@@ -3852,7 +3852,7 @@ identificador único $[V]$. Los autores proponen una estrategia de selección de
 en lugar de utilizar caracteres aleatorios (que podrían tokenizarse en letras comunes con \textit{priors} 
 fuertes), el método busca en el vocabulario del tokenizador secuencias de tokens poco frecuentes (por 
 ejemplo, en el rango del tokenizador T5-XXL $\{5000, \dots, 10000\}$) que tengan asociaciones semánticas 
-débiles. Este identificador siempre se empareja con un sustantivo genérico de clase (p. ej., «un gato $[V]$») 
+débiles. Este identificador siempre se aparea con un sustantivo genérico de clase (p. ej., «un gato $[V]$») 
 en el prompt. Este «anclaje» es fundamental: aprovecha los sólidos \textit{priors} del modelo sobre 
 la clase (saber cómo representar un «gato» en diversas poses) al tiempo que vincula las características 
 de identidad específicas al identificador $[V]$.

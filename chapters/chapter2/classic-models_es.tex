@@ -23,8 +23,8 @@ muestrea, a grandes rasgos, en forma independiente a partir de una
 distribución uniforme en \([0, 1]^{3 \times H \times W}\). En teoría, el
 ruido estático \textit{podría} formar una imagen natural en cualquier fotograma,
 pero aunque alguien pase mil años mirando la pantalla del televisor,
-eso no sucederá. Esta discrepancia se explica por el hecho de que el conjunto de
-\(H \times W\) imágenes naturales ocupa una fracción infinitesimal
+eso no sucederá. Esta discrepancia se explica por el hecho de que el conjunto de las
+imágenes naturales de \(H \times W\) ocupa una fracción infinitesimal
 del hipercubo \([0, 1]^{3 \times H \times W}\). En particular,
 es de dimensión extremadamente baja, en comparación con la
 dimensión del espacio que lo rodea. Se producen fenómenos similares 
@@ -40,7 +40,7 @@ llevar a cabo esta tarea en varios modelos algo {\em idealizados} de
 la distribución, a saber, modelos geométricamente lineales o
 estadísticamente independientes. Aunque estos modelos y métodos son
 importantes y útiles por sí mismos, los analizamos aquí porque
-motivan, inspiran y sirven como precursor o análogo de métodos más
+motivan, inspiran y sirven como precursores o análogos de métodos más
 modernos para distribuciones más generales que recurren al aprendizaje profundo
 (de representaciones).
 
@@ -169,7 +169,7 @@ procesar toda la información posible a partir de estos datos, necesitamos recup
 computacionalmente viable denominada {\bf Análisis de Componentes Principales} 
 (PCA por su sigla en inglés) y ahora veremos cómo resolverla.
 
-Dados los datos \(\{\vx_{i}\}_{i = 1}^{N}\) distribuidos como en \eqref{eq:pca_dgp}, nuestro
+A partir de los datos \(\{\vx_{i}\}_{i = 1}^{N}\) distribuidos como en \eqref{eq:pca_dgp}, nuestro
 objetivo es recuperar el modelo \(\vU\). Un enfoque natural consiste en encontrar el subespacio
 \(\vU^{\star}\) y los vectores latentes \(\{\vz_{i}^{\star}\}_{i = 1}^{N}\) que
 proporcionen la mejor aproximación \(\vx_{i} \approx \vU^{\star}\vz_{i}^{\star}\). 
@@ -405,7 +405,7 @@ abarcan todo el espacio \(\R^{d}\)), entonces tendríamos una recuperación perf
         capítulo anterior, el PCA fue uno de los primeros problemas en el que se
     utilizaron redes neuronales para resolverlo \cite{Oja1982SimplifiedNM,Baldi89}.} 
     uno de los ejemplos más simples de una red neuronal no trivial. En este marco, 
-    las **representaciones aprendidas** serían simplemente \((\vU^{\star})^{\top}\vx \approx \vz\). De este modo, el PCA sirve
+    las \textit{representaciones aprendidas} serían simplemente \((\vU^{\star})^{\top}\vx \approx \vz\). De este modo, el PCA sirve
     como problema modelo para el aprendizaje de representaciones (profundas), al que
     recurriremos más adelante en la monografía. Obsérvese que, en esta
     analogía, las representaciones reflejan ---o son proyecciones de--- los
@@ -652,8 +652,8 @@ de la subsección anterior, salvo que \(\Ex[\vx\vx^{\top}]\)
 sustituye a \(\vX\vX^{\top}/N\). De hecho, esta última cantidad es una
 estimación de la primera. Ambas formulaciones hacen efectivamente lo mismo
 y tienen la misma solución práctica: calcular los vectores singulares
-izquierdos de la matriz de datos \(\vX\), o, lo que es lo mismo, los
-vectores propios superiores de la matriz de covarianza estimada \(\vX\vX^{\top}/N\).
+izquierdos de la matriz de datos \(\vX\), o, lo que es lo mismo, los primeros
+vectores propios de la matriz de covarianza estimada \(\vX\vX^{\top}/N\).
 Sin embargo, la formulación estadística tiene una
 interpretación adicional. Supongamos que \(\Ex[\vz] = \vzero\) y \(\Ex[\veps] =
 \vzero\). Tenemos que
@@ -692,7 +692,7 @@ de \(\Cov[\vx]\).
     \begin{equation}
         \vU^{\star}(\vU^{\star})^{\top} = \vU\vU^{\top}
     \end{equation}
-    y así, el verdadero subespacio de soporte, sea \(\cS \doteq
+    y así, el verdadero subespacio de soporte, digamos \(\cS \doteq
     \mathop{\mathrm{col}}(\vU)\), se
     recupera como el espacio generado por las columnas de \(\vU^{\star}\), ya que
     \begin{equation}
@@ -724,7 +724,7 @@ de \(\Cov[\vx]\).
     \approx \vU\vU^{\top}\).
 \end{theorem}
 
-\subsection{Completamiento de matrices de bajo rango con máscara}
+\subsection{Completado de matrices de bajo rango con máscara}
 
 En las subsecciones anteriores, examinamos el problema de \textit{aprender 
 una distribución geométrica o estadística de bajo rango}, en la que los 
@@ -802,7 +802,7 @@ Estos modelos implican un proceso de aprendizaje \textit{lineal} y simétrico de
 \begin{equation*}
     \vz = \cE(\vx) = \vU^\top \vx, \quad \hat{\vx} = \cD(\vz) = \vU \vz,
 \end{equation*}
-de la que se puede demostrar que se aprende a partir de un número finito de muestras de $\vx$ mediante
+de la que se puede demostrar que puede aprenderse a partir de un número finito de muestras de $\vx$ mediante
 el análisis de componentes principales (resuelto de manera eficiente, por ejemplo, con el 
 método de potencias) siempre que la distribución de $\vx$ sea realmente lineal.
 Se trata de una hipótesis restrictiva, pues, tal como objetó Harold Hotelling, el
@@ -852,7 +852,7 @@ resulta inútil, pero una \textit{mezcla} de subespacios, uno para cada región,
 ofrece unos resultados que funcionan sorprendentemente bien en la práctica, por ejemplo, para
 fines de segmentación o compresión \cite{Mobahi-IJCV2011}.\footnote{Volveremos 
     sobre esta observación en el \Cref{ch:deep-networks}, donde demostraremos que 
-    puede generalizarse de manera significativa para aprender representaciones para 
+    puede generalizarse de manera significativa con el fin de aprender representaciones para 
 conjuntos de datos modernos a gran escala.} Veremos un ejemplo concreto en un capítulo posterior
 (\Cref{eg:image-segmentation}).
 
@@ -968,7 +968,7 @@ diccionario $\vU$. En el caso de que $Kd < D$, $\vU$ se denomina
 se denomina \textit{sobrecompleta}.
 
 Ahora bien, \eqref{eq:mixture-of-subspaces-dictionary-pre} sugiere una
-relajación conveniente para la tractabilidad del análisis: en lugar de
+relajación conveniente para la tratabilidad del análisis: en lugar de
 modelar $\vx$ como procedente de una mezcla de $K$ subespacios \textit{específicos}
 $\vU_1, \dots, \vU_K$, podríamos, en su lugar, comenzar con un
 diccionario $\vU \in \R^{D \times m}$, donde $m$ puede ser menor o
@@ -1010,7 +1010,7 @@ como decodificador y $\cD = \cE^{-1}$. Como diagrama:
     \hspace{2mm}}   \hat{\vx}.
     \label{eqn:autoencoding-DL}
 \end{equation}
-Observamos que el par $(\cE, \cD)$ de autocodificadores para el aprendizaje
+Observamos que el par $(\cE, \cD)$ de autocodificación para el aprendizaje
 completo de un diccionario es simétrico, al igual que en el caso de un único
 subespacio lineal, lo que hace que la tarea computacional de codificación y decodificación no
 sea más difícil que en el caso lineal. Por otro lado, la tarea
@@ -1056,8 +1056,8 @@ calculamos $\bE\left[\norm{\vz}_0\right] = d\theta$, que es pequeño
 cuando $\theta$ es inversamente proporcional a $d$.
 
 \begin{remark}[El supuesto de ortogonalidad]
-    A primera vista, el supuesto de que el diccionario $\vU$ es
-    ortogonal podría parecer algo restrictiva. Pero en realidad,
+    A primera vista, el supuesto de que el diccionario $\vU$ sea
+    ortogonal podría parecer algo restrictivo. Pero en realidad,
     no hay ninguna pérdida de generalidad. Cualquier matriz cuadrada 
     invertible $\vU$ puede considerarse un diccionario completo. Con muestras
     generadas a partir de este diccionario: $\vX = \vU \vZ \in
@@ -1167,7 +1167,7 @@ iteración de potencias:
     \vX})^{\hada 3}\vX^\top].
 \end{equation}
 Esto se conoce como el algoritmo de {\em coincidencia, estiramiento y proyección} (MSP)
-propuesto por \cite{Zhai-2020}. Se demostró que, en condiciones generales,
+propuesto por \cite{Zhai-2020}. Se ha demostrado que, en condiciones generales,
 un algoritmo voraz de este tipo converge efectivamente hacia la solución correcta
 a una tasa superlineal.
 
@@ -1249,7 +1249,7 @@ Por lo tanto, un procedimiento natural para buscar componentes independientes no
 consiste en buscar un conjunto de direcciones mutuamente ortogonales
 $\tilde{\vU} \in \R^{d \times k}$, de tal manera que $\tilde{\vU}^\top \vX$ tenga la máxima
 curtosis, donde $\vX = \vU \vZ \in \R^{D \times N}$ es la
-matriz Bernoulli-gaussiana de datos ICA (de tal manera que $\tilde{\vU}$ aproxima
+matriz bernoulli-gaussiana de datos ICA (de tal manera que $\tilde{\vU}$ aproxima
 $\vU$ salvo permutaciones de las columnas).
 Formalmente, nuestro objetivo es resolver el problema
 \begin{equation}
@@ -1284,21 +1284,21 @@ Este objetivo es tan sencillo que podemos hacer afirmaciones contundentes
 sobre su corrección como formulación para recuperar el diccionario $\vU$.
 Por ejemplo, en el contexto poblacional donde $N \to \infty$,
 podemos utilizar las propiedades de aditividad de la curtosis
-(\Cref{exercise:kurtosis-linearity-properties}) y nuestra 
-normalización asumida de las componentes independientes para expresar el problema anterior
+(\Cref{exercise:kurtosis-linearity-properties}) y nuestra supuesta 
+normalización de las componentes independientes para expresar el problema anterior
 en forma equivalente como
 \begin{equation}\label{eq:kurtosis-maximization-sphere-population-simple}
     \max_{\norm{\tilde{\vw}}_2^2 = 1}\,
     \sum_{i=1}^d \mathrm{kurt}(z_i) \tilde{w}_i^4.
 \end{equation}
-Se puede mostrar que, bajo el supuesto Bernoulli-gaussiano, el
+Se puede mostrar que, bajo el supuesto bernoulli-gaussiano, el
 paisaje de optimización de este problema es «benigno»
 (\Cref{exercise:kurtosis-sphere-landscape}) --- lo que significa que todos los máximos locales
 de la función objetivo corresponden a la recuperación de una de
 las componentes independientes.
 
 En la práctica, no podemos calcular directamente el cambio de variables que lleva de
-$\tilde{\vu}$ a $\tilde{\vw}$, ya que requiere el diccionario de verdad
+$\tilde{\vu}$ a $\tilde{\vw}$, ya que requiere el diccionario verdadero
 $\vU$, por lo que desarrollamos directamente algoritmos para la parametrización de $\tilde{\vu}$
 y la matriz de datos $\vX$.
 Entonces, una forma eficiente y escalable de calcular uno de estos máximos es mediante
@@ -1398,15 +1398,15 @@ Como hemos visto, el aprendizaje de diccionarios completos cuenta con una elegan
 teoría computacional en la que se mantiene una estructura de autocodificación simétrica
 $\cE(\vx) = \vU^\top \vx$, $\cD(\vz) = \vU \vz$, junto con un
 algoritmo escalable similar al método de potencias (el algoritmo MSP) para aprender
-un diccionario/libro de códigos ortogonal $\vU$ a partir de los datos. No obstante, para
+un diccionario o un libro de códigos ortogonal $\vU$ a partir de los datos. No obstante, para
 aprender representaciones de distribuciones generales de datos de alta dimensión,
 es necesario ampliar el tamaño del libro de códigos más allá del
 requisito de ortogonalidad, lo que significa que debemos tener $\vA \in \R^{D
 \times m}$, con $m \gg D$, lo que corresponde al caso de un
-diccionario/libro de códigos \textit{sobrecompleto},\footnote{Cambiamos la
+diccionario o libro de códigos \textit{sobrecompleto},\footnote{Cambiamos la
     notación aquí de $\vU$ a $\vA$ para enfatizar la
     no ortogonalidad y la forma no cuadrada del diccionario sobrecompleto
-$\vA$.} y el modelo de señal
+$\vA$.} y al modelo de señal
 \begin{equation}\label{eq:model-DL-overcomplete}
     \vx =  \vA \vz + \veps,
     \quad
@@ -1554,7 +1554,7 @@ agrupar los \(\veps_{i}\) en \(\vE = \mat{\veps_{1}, \dots,
 \begin{equation}\label{eq:sparse_dl_dgp}
     \vX = \vA\vZ + \vE.
 \end{equation}
-Un enfoque natural para resolver el problema de la codificación esparsa consiste en buscar las señales más esparsas
+Una manera natural de abordar la solución del problema de la codificación esparsa consiste en buscar las señales más esparsas
 que sean consistentes con nuestras observaciones, lo que nos lleva naturalmente al
 siguiente problema de optimización:
 \begin{equation}\label{eq:sparse_dl_lasso}
@@ -1614,7 +1614,7 @@ con tamaño de paso \(\eta \geq 0\) y el operador de umbralización suave
     &=
     \sign(x) \max \set{\abs{x} - \alpha, 0},
 \end{align}
-y se aplica elemento por elemento a la matriz de entrada. Al tratarse de un 
+y aplicado elemento por elemento a la matriz de entrada. Al tratarse de un 
 algoritmo de descenso por gradiente proximal aplicado a un problema convexo, 
 la convergencia hacia un óptimo global está garantizada y es posible derivar 
 directamente una tasa de convergencia precisa \cite{Wright-Ma-2022}.
@@ -1660,7 +1660,7 @@ directamente una tasa de convergencia precisa \cite{Wright-Ma-2022}.
 Ahora nos detenemos un instante para comentar la forma funcional del operador de actualización
 en \eqref{eq:ista_update}. Adopta la forma de
 \begin{equation}
-\tilde{\vZ}_{t + 1} = \texttt{no linealidad}(\tilde{\vZ}_{t} +
+\tilde{\vZ}_{t + 1} = \texttt{no\_linealidad}(\tilde{\vZ}_{t} +
     \texttt{lineal}^{\top}(\texttt{lineal}(\tilde{\vZ}_{t}) + \texttt{sesgo})).
 \end{equation}
 Esta forma funcional es muy similar a la de una capa de red residual,
@@ -1718,7 +1718,7 @@ una restricción a la escala de las columnas del diccionario $\tilde{\vA}$.
 Por ejemplo, es habitual suponer que cada columna $\vA_j$ del
 diccionario $\vA$ en \eqref{eq:overcomplete-dl-section-data-model} tiene una norma $\ell^2$
 acotada --- digamos, sin pérdida de generalidad, por $1$.
-A continuación, lo imponemos como una restricción, estableciendo el objetivo
+A continuación, lo imponemos como restricción, estableciendo el objetivo
 \begin{equation}
     \min_{\tilde{\vZ}, \tilde{\vA} \,:\, \norm{\tilde{\vA}_j}_2 \leq 1}
     \bc{\norm{\vX - \tilde{\vA}\tilde{\vZ}}_{F}^{2} + \lambda
@@ -1727,7 +1727,7 @@ A continuación, lo imponemos como una restricción, estableciendo el objetivo
 \end{equation}
 Los problemas de optimización con restricciones, como el de la ecuación \eqref{eqn:DL-overcomplete},
 pueden resolverse mediante una gran variedad de algoritmos sofisticados
-\cite{nocedal2006numerical}. Sin embargo, un enfoque simple y escalable es, de hecho,
+\cite{nocedal2006numerical}. Sin embargo, una manera simple y escalable es, de hecho,
 la que ofrece el mismo algoritmo de descenso por gradiente proximal que
 utilizamos para resolver el problema de la codificación esparsa en la sección anterior.
 Podemos codificar cada restricción como un término de regularización adicional, mediante la
@@ -1867,7 +1867,7 @@ proceso de codificación esparsa de $\vX$ a $\vZ$. En concreto,
 se puede considerar como un \textit{algoritmo simple de aprendizaje de representaciones}.
 De hecho, esta misma metodología puede servir de base para comprender las
 representaciones calculadas en arquitecturas de red más potentes, como
-los transformers. Desarrollamos estas implicaciones en detalle en
+los Transformers. Desarrollamos estas implicaciones en detalle en
 el \Cref{ch:deep-networks}.
 
 \paragraph{Autocodificadores esparsos.}
@@ -1883,7 +1883,7 @@ modelos, el modelo de generación de datos
 ofrece una base práctica y útil
 para
 \textit{interpretar características en redes profundas preentrenadas a gran escala}, 
-tales como los transformers, siguiendo la hipótesis de que las
+tales como los Transformers, siguiendo la hipótesis de que las
 características (no interpretables, \textit{a priori}) en estas redes consisten 
 en «superposiciones» esparsas de características subyacentes, las cuales son 
 a su vez interpretables \cite{elhage2022superposition}. Estos paradigmas de 
@@ -1903,9 +1903,9 @@ las cuales se seleccionan en función de la tarea de interpretación deseada.\fo
     un mapa de características del transformer $h$ que correspondan a diferentes
     aspectos destacados de la entrada, tales como el lenguaje de programación específico (distinto entre las
     «clases» de la entrada) o la necesidad de insertar un paréntesis de cierre en la posición actual
-    (común entre las «clases» de la entrada). Analizamos el
-    uso de redes profundas, y en particular de los transformers, para el aprendizaje de representaciones de texto
-con mayor detalle en el \Cref{ch:applications}.} Para simplificar, utilizaremos $h$ para denotar el mapa de 
+    (común entre las «clases» de la entrada). En el \Cref{ch:applications} analizamos con mayor detalle el
+    uso de redes profundas, y en particular de los Transformers, para el aprendizaje de representaciones de texto.} 
+Para simplificar, utilizaremos $h$ para denotar el mapa de 
 características preseleccionado en cuestión, con características de dimensión $D$; dadas $N$ entradas de 
 muestra, sea $\vH \in \bR^{D \times N}$ la matriz completa de características de $h$.
 A continuación, se entrena un autocodificador esparso $f : \bR^D \to \bR^d$, con
@@ -1988,7 +1988,7 @@ el \Cref{ch:consistent-representations}.
 
 En el contexto supervisado, LISTA ofrece un análogo, en red neuronal profunda, de
 la iteración de codificación esparsa, con diccionarios aprendidos por capas, inspirado en
-la minimización alternada; incluso en el contexto no supervisado, se puede aplicar la misma metodología
+la minimización alternada; incluso, en el contexto no supervisado se puede aplicar la misma metodología
 al aprendizaje, al igual que con los autocodificadores esparsos.
 Pero la relación entre los algoritmos de optimización
 que buscan estructuras de baja dimensión y las arquitecturas de redes profundas es mucho más 
@@ -2015,7 +2015,7 @@ $\vA_\ell$, se actualice con el tiempo, esto da lugar a un esquema de codificaci
     - \vX)(\vZ^{\ell + 1})^\top.
 \end{align}
 Téngase en cuenta que esta iteración %
-corresponde a un reetiquetamiento de \eqref{eqn:ISTA-update} y \eqref{eqn:DL-update}
+corresponde a un reeticado de \eqref{eqn:ISTA-update} y \eqref{eqn:DL-update}
 para $T = L = 1$, a lo largo de un número infinito de bloques.
 Cada uno de los pasos «internos» que actualizan $\vZ$ puede considerarse como un paso 
 hacia adelante de una sola capa, mientras que cada uno de los pasos «externos» que 
@@ -2031,7 +2031,7 @@ el \Cref{ch:deep-networks} y el \Cref{ch:consistent-representations}.
 
 Obsérvese que el esquema por capas anterior también sugiere una alternativa plausible
 a la actual estrategia de optimización de extremo a extremo, que
-se basa principalmente en la retropropagación (BP), tal como se detalla en el
+se basa principalmente en la retropropagación (BP), tal como se detalla en la
 \Cref{app:BP-section}. Liberar el entrenamiento de redes grandes de la dependencia de BP sería
 uno de los mayores retos y oportunidades del futuro, como
 analizaremos con más detalle al final del libro en el \Cref{ch:future}.
@@ -2068,7 +2068,7 @@ como los modelos de difusión \cite{wang2024diffusion}.
 El análisis de componentes independientes fue propuesto por \textcite{Ans-1985}
 y impulsado de manera pionera por Aapo Hyv\"{a}rinen en la década de 1990 y principios 
 de la década del 2000 en una serie de trabajos de gran influencia: véase \textcite{Hyvrinen-2000} para un resumen.
-Como modelo sencillo para la estructura que surge en los datos reales, inicialmente se utilizó ampliamente en
+Como modelo sencillo para la estructura que surge en los datos reales, al principio se utilizó ampliamente en
 aplicaciones como la separación ciega de fuentes, donde cada componente independiente
 $z_i$ representa una fuente independiente (como el sonido asociado a un instrumento distinto
 en una grabación musical) que se superpone para producir la observación $\vx = \vU \vz$.
@@ -2086,7 +2086,7 @@ trabajos en este campo establecieron las bases conceptuales y algorítmicas para
 de diccionarios sobrecompletos de uso esparso, a menudo destinados a representar
 imágenes naturales
 \cite{Donoho2001-tl,DonohoD2003-PNAS,Elad2006-yi,Murray2007-cw,aharon2006k,Mairal2014-nq,Gribonval2015-fy}.
-Más tarde, el gran interés teórico que suscitó el problema, como
+Más tarde, el gran interés teórico que suscitó el problema, al ser
 un problema modelo importante y no trivial para el aprendizaje de representaciones sin supervisión,
 llevó a que fuera estudiado por las comunidades de procesamiento de señales, aprendizaje automático teórico y
 informática teórica, centrándose en particular en las condiciones
@@ -2126,8 +2126,8 @@ dificultad NP del problema en el peor caso (véase, por ejemplo, \textcite{Tillm
     }
 \end{table}
 
-Un aspecto que deseamos destacar del estudio de estos modelos analíticos clásicos
-para estructuras de baja dimensión es el papel común que desempeñan
+Un aspecto del estudio de estos modelos analíticos clásicos
+para estructuras de baja dimensión que deseamos destacar es el papel común que desempeñan
 los diversos \textit{métodos de potencia generalizados}: algoritmos que convergen muy rápidamente,
 al menos localmente, hacia diversos tipos de estructuras de baja dimensión. La terminología
 utilizada para esta clase de algoritmos se basa en el trabajo de \textcite{JourneeM2010}.
@@ -2150,18 +2150,18 @@ relevantes para aplicaciones en las que predomina el aprendizaje profundo, const
 una de las cuestiones de investigación más importantes (y aún sin resolver) que se 
 plantean en este capítulo.
 
-La relación que establecemos en la \Cref{sec:mixture-and-dict} entre la
+La relación que establecimos en la \Cref{sec:mixture-and-dict} entre la
 hipótesis de distribución de la mezcla geométrica de subespacios y la hipótesis del
 diccionario esparso, más conveniente desde el punto de vista analítico, ya ha sido mencionada en trabajos anteriores,
 especialmente en aquellos centrados en el análisis de componentes principales generalizado
 y en aplicaciones como la agrupación de subespacios; véase, por ejemplo, el trabajo de \textcite{GPCA}.
 La hipótesis de la mezcla de subespacios seguirá desempeñando un papel importante
 a lo largo de este trabajo, tanto como caso de prueba analítico para diferentes
-paradigmas algorítmicos y como base para derivar diferentes arquitecturas de redes profundas,
+paradigmas algorítmicos así como sirviendo de base para derivar diferentes arquitecturas de redes profundas,
 tal como ocurre con LISTA en la \Cref{sec:LISTA}, pero que puede extenderse a distribuciones de datos
 más complejas.
 
-\section{Ejercicios y ampliaciones}
+\section{Ejercicios y extensiones}
 
 \begin{exercise}\label{exercise:principal-components-derivation}
     Demuestre que, para cualquier matriz simétrica \(\vA\), la solución al problema

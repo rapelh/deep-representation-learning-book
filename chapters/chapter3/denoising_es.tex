@@ -1,4 +1,4 @@
-\providecommand{\toplevelprefix}{../..}  %
+\proviecommand{\toplevelprefix}{../..}  %
 \documentclass[../../book-main.tex]{subfiles}
 
 \begin{document}
@@ -98,7 +98,7 @@ Para ilustrar el carácter constructivo de la entropía, comencemos con
 el caso más sencillo. Supongamos que tenemos una variable aleatoria discreta
 que toma \(N\) valores distintos, o \textit{tokens}, \(\{\vx_{1},
 \dots, \vx_{N}\}\) con una probabilidad uniforme de \(1/N\). Podemos
-codificar cada token \(\vx_{i}\) utilizando la representación binaria de \(i\) de i
+codificar cada token \(\vx_{i}\) utilizando la representación binaria de \(i\) con
 \(\log_{2} N\) bits. Este esquema de codificación puede generalizarse para
 codificar distribuciones discretas arbitrarias~\cite{Cover-Thomas}: dada
 una distribución \(p\) tal que \(\sum_{i=1}^{N} p(\vx_{i}) = 1\), se
@@ -138,7 +138,7 @@ Más precisamente, dada una distribución de probabilidad continua \(p\) en
 centrado en \(\vx_{i}\), y definir la distribución discretizada
 \(p^{\epsilon}\) mediante \(p^{\epsilon}(\vx_{i}) = \Pr_{\vx \sim p}[\vx
 \in C_{i}^{\epsilon}]\). Entonces se puede demostrar que \(H(p^{\epsilon}) +
-\log \epsilon \approx h(p)\). Al tomar \(\epsilon\) suficientemente pequeño,
+\log \epsilon \approx h(p)\). Al tomar un \(\epsilon\) suficientemente pequeño,
 observamos que la entropía diferencial \(h(p)\) puede ser negativa.
 Los lectores interesados pueden consultar \cite{Cover-Thomas} para obtener una explicación más
 detallada. Al igual que con la entropía discreta, a menudo
@@ -223,7 +223,7 @@ La pregunta es: ¿qué interpretación es mejor y en qué sentido? Supongamos
 que creemos que estos datos \(\vX\) provienen de una distribución concreta
 \(q(\vx)\), que podría ser una de las anteriores. Entonces podríamos
 codificar los puntos de datos con el libro de códigos óptimo para la distribución
-\(q(\vx)\). Entonces, a medida que el número de muestras \(N\) aumenta, la
+\(q(\vx)\). Luego, a medida que el número de muestras \(N\) aumenta, la
 longitud media requerida de codificación (o tasa de codificación) viene dada por la
 denominada \textit{entropía cruzada}:
 \begin{equation}
@@ -302,7 +302,7 @@ distribución de los datos. Aquí describimos un posible enfoque, quizá el más
 Primero, ideamos un método para \textit{aumentar gradualmente} la entropía de
 las muestras ya extraídas de la distribución de datos. A continuación, buscamos una
 \textit{inversa aproximada} de este proceso. En general, el aumento de
-la entropía no tiene inverso, ya que parte de la información de la distribución original
+la entropía no tiene inversa, ya que parte de la información de la distribución original
 puede destruirse. Por lo tanto, nos limitamos a un caso especial en el que (1) la 
 operación que aumenta la entropía es simple, computable y reversible, así como (2) 
 contamos con una codificación (paramétrica) de la distribución de los datos, tal como 
@@ -509,7 +509,7 @@ respecto a la distancia \(\ell^{2}\)) de la variable aleatoria original sin ruid
             &\qquad \qquad \qquad \qquad   \cdot \bp{\vmu_{k} +
         \vSigma_{k}(\vSigma_{k} + t^{2}\vI)^{-1}(\vx_{t} - \vmu_{k})}\Bigg\}.
     \end{align}
-    Este ejemplo es especialmente importante, y varios casos particulares
+    Este ejemplo es especialmente importante y varios casos particulares
     nos proporcionarán una profunda comprensión conceptual más adelante. Por ahora, intentemos
     extraer alguna intuición geométrica a partir de la forma funcional
     del \textit{denoiser} óptimo \eqref{eq:gmm_bayes_optimal_denoiser}.
@@ -526,14 +526,14 @@ respecto a la distancia \(\ell^{2}\)) de la variable aleatoria original sin ruid
         t^{2})}\vV^{\top}(\vx_{t} - \vmu),\label{eq:gaussian_denoiser}
     \end{align}
     donde \(\lambda_{1}, \dots, \lambda_{D}\) son los valores propios de
-    \(\vSigma\). Se observa que este filtro de reducción de ruido consta de tres pasos:
+    \(\vSigma\). Se observa que este \textit{denoiser} consta de tres pasos:
     \begin{itemize}
         \item Trasladar la entrada \(\vx_{t}\) por \(\vmu\). 
         \item Contraer la entrada (trasladada) \(\vx_{t} - \vmu\) en
             cada dirección de vector propio por un factor de
             \(\lambda_{i}/(\lambda_{i} + t^{2})\). Si la entrada trasladada
             es de bajo rango y algunos valores propios de \(\vSigma\) son
-            cero, el filtro de reducción de ruido contrae inmediatamente estas direcciones hasta
+            cero, el \textit{denoiser} contrae inmediatamente estas direcciones hasta
             \(0\), lo que garantiza que la salida de la
             contracción sea igualmente de bajo rango.
         \item Trasladar el resultado hacia atrás por \(\vmu\). 
@@ -556,7 +556,7 @@ respecto a la distancia \(\ell^{2}\)) de la variable aleatoria original sin ruid
     \caption{\small \textbf{\textit{Denoiser} óptimo de Bayes y \textit{score} de un
         modelo de mezcla gaussiana.} En el mismo contexto que en la
         \Cref{fig:ve_forward_density}, mostramos el efecto del
-        \{textit{denoiser} óptimo de Bayes \(\bar{\vx}^{\star}\) graficando
+        \textit{denoiser} óptimo de Bayes \(\bar{\vx}^{\star}\) graficando
         \(\vx_{t}\) (rojo) y \(\bar{\vx}^{\star}(t, \vx_{t})\) (verde)
         para una elección concreta de \(t\) y \(\vx_{t}\). Según la fórmula de Tweedie,
         \Cref{thm:tweedie}, el residuo entre ambos es proporcional al llamado
@@ -573,7 +573,7 @@ hacia los modos de la distribución de \(\vx\). Resulta que podemos
 cuantificar esto mostrando que el \textit{denoiser} óptimo de Bayes
 \textit{da un paso de ascenso por gradiente} en la log-densidad 
 de \(\vx_{t}\), que (recordemos) hemos denotado como \(p_{t}\). Es decir,
-seguir al \textit{denoiser} implica pasar de la iteración de entrada a una
+seguir al \textit{denoiser} implica pasar del iterato de entrada a una
 región de mayor probabilidad dentro de esta distribución (perturbada). Para valores 
 pequeños de \(t\), la perturbación es pequeña, por lo que nuestra intuición inicial 
 es, por lo tanto, casi exactamente correcta. La imagen se muestra en la
@@ -657,7 +657,7 @@ en el siguiente ejemplo.
     Sea \(x\) una variable aleatoria uniforme en el conjunto de dos puntos \(\{-1, +1\}\) y sea
     \((x_{t})_{t \in [0, T]}\) una variable aleatoria que sigue
     la ecuación \eqref{eq:additive_gaussian_noise_model}. Se trata precisamente de un
-    modelo de mezcla gaussiana degenerada con probabiidades a priori iguales a
+    modelo de mezcla gaussiana degenerada con probabilidades a priori iguales a
     \(\frac{1}{2}\), medias \(\{-1, +1\}\) y covarianzas ambas iguales
     a \(0\). Para un valor fijo de \(t > 0\), podemos utilizar el cálculo del
     \textit{denoiser} óptimo de Bayes en \eqref{eq:gmm_bayes_optimal_denoiser}
@@ -679,7 +679,7 @@ en el siguiente ejemplo.
     diferente de la distribución de \(x\).
 \end{example}
 
-\subsubsection{Eliminación de ruido incremental}
+\subsubsection{Eliminación incremental de ruido}
 Por lo tanto, para eliminar el ruido de la muestra muy ruidosa \(\vx_{T}\) (donde,
 recordemos, \(T\) es el tiempo máximo), no podemos utilizar el \textit{denoiser} solo
 una vez. En cambio, debemos aplicarlo muchas veces, en forma análoga al descenso por gradiente
@@ -726,7 +726,7 @@ iterado actual y conservamos únicamente la salida del \textit{denoiser}.
     \centering
     \includegraphics[width=\textwidth]{\toplevelprefix/chapters/chapter3/figs/ve_gmm_denoising.png}
     \caption{\small\textbf{Eliminación del ruido en una mezcla de gaussianas
-        de rango bajo.} Cada figura muestra muestras de la distribución real de los datos
+        de rango bajo.} En cada figura se visualizan muestras de la distribución real de los datos
         (gris, naranja, rojo) y muestras sometidas al
         proceso de eliminación de ruido \eqref{eq:denoising-iteration-basic} (celeste). 
         En la parte superior izquierda, el proceso acaba de comenzar y el ruido
@@ -788,14 +788,14 @@ proceso iterativo de reducción de ruido aplicado a la reducción de ruido en un
     Si cada paso de reducción de ruido tuviera propiedades similares a las de una
     contracción, entonces \(\prod_{\ell = 1}^{L}c_{\ell, L}\) tendería a
     \(0\) cuando \(L \to \infty\) y el iterado convergería a
-    \(\vmu\) extremadamente rápido, lo que haría que el muestreador fuera completamente inútil
+    \(\vmu\) extremadamente rápido, lo que haría que el muestreado fuera completamente inútil
     o vacuo. Pero, en realidad, la iteración de reducción de ruido
     \textit{no es, en efecto, una contracción}, ya que \(c_{\ell, L}\)
     varía con ambos índices \(\ell\) y \(L\), de modo que \(\prod_{\ell =
     1}^{L}c_{\ell, L}\) no tiende a \(0\) cuando \(L \to \infty\), como
     se demuestra en la \Cref{fig:not_contraction_mapping} (también es
     posible calcular el límite analíticamente). En realidad, el
-    muestreador garantiza que los términos finales de la secuencia se dispersen a lo largo del
+    muestreado garantiza que los términos finales de la secuencia se dispersen a lo largo del
     soporte de la distribución de datos, lo que permite un muestreo real a partir de
     la distribución de datos, algo muy distinto del objetivo de
     la iteración de potencias (por ejemplo).
@@ -904,14 +904,14 @@ Esto implica
     &= \frac{1}{1 +
     t^{2}}\vU\vU^{\top}.\label{eq:gaussian_lowrank_denoiser_simplified}
 \end{align}
-Nuestro filtro de reducción de ruido óptimo es una proyección lineal (reescalada) sobre el
+Nuestro filtro óptimo de reducción de ruido es una proyección lineal (reescalada) sobre el
 subespacio de rango bajo en el que se apoya la distribución de nuestros datos. Esto es
 básicamente lo mismo que el PCA probabilístico del
 \Cref{ch:classic-models} (véase ~\Cref{subsec:probabilistic PCA}). Podemos
 formalizar esta intuición considerando una clase de
 \textit{denoisers} parametrizados por subespacios:
 \begin{equation}\label{eq:optimal nn}
-    \bar{\vx}_{\vV}(t, \vx_{t}) = \frac{1}{1 + t^{2}}\vV\vV^{\top}\vx_{t},
+    \bar{\vx}_{\vV}(t, \vx_{t}) = \frac{1}{1 + t^{2}}\vV\vV^{\top}\vx_{t}
 \end{equation}
 y mostrando que el problema de reducción de ruido \(\min_{\vV \in \O(D,
     P)}\Ex\norm{\bar{\vx}_{\vV}(t, \vx_{t}) -
@@ -997,7 +997,7 @@ al \Cref{example:denoising_gaussian_mixture})
         \cdot\bp{\vU_{k}\vU_{k}^{\top}(\vU_{k}\vU_{k}^{\top} +
     t^{2}\vI)^{-1}\vx_{t}}\Bigg\}.
 \end{align}
-Al aplicar la misma identidad de Sherman-Morrison-Woodbury que en
+Al aplicar la misma identidad de Sherman-Morrison-Woodbury igual que en
 \eqref{eq:gaussian_lowrank_inverse_perturbation_simplified}, obtenemos
 \begin{equation}
     (\vU_{k}\vU_{k}^{\top} + t^{2}\vI)^{-1} = \frac{1}{t^{2}}\bp{\vI
@@ -1065,7 +1065,7 @@ esquema de codificación (paramétrico implícito) de los datos en cuestión, ya
 utilizarse para eliminar el ruido o proyectar sobre la distribución de los datos. Entrenar un
 \textit{denoiser} equivale a encontrar un mejor esquema de codificación, lo que
 implementa parcialmente el enfoque A2 (es decir, buscar una
-distribución mediante la exploración de esquemas con mejores tasas de codificación) al
+distribución mediante la exploración de esquemas con mejores tasas de codificación) del
 final de la \Cref{sub:min_entropy}. A continuación, discutimos cómo
 implementar el otro enfoque.
 
@@ -1127,7 +1127,7 @@ una forma posible de obtener muestras a partir de ruido puro es:
     \item Output \(\hat{\vx} = \hat{\vx}_{0}\).
 \end{itemize}
 Conceptualmente, esto es todo lo que hay detrás de los \textit{modelos de difusión},
-que transforman el ruido en muestras de datos de acuerdo con el primera \textit{desideratum}.
+que transforman el ruido en muestras de datos de acuerdo con el primer \textit{desideratum}.
 Sin embargo, aún quedan algunos pasos por dar antes de obtener modelos que
 puedan realmente tomar muestras de distribuciones de datos reales, como imágenes, bajo
 restricciones prácticas de recursos. En lo que sigue, presentamos y
@@ -1171,7 +1171,7 @@ con \(\hat{\vx}_{t_{L}} \sim \dNorm(\vzero, t_{L}^{2}\vI)\).
     \label{fig:vp_gmm_denoising}
 \end{figure}
 
-\paragraph{Paso 2: Modelos de ruido diferentes.} El segundo paso consiste en
+\paragraph{Paso 2: Diferentes modelos de ruido.} El segundo paso consiste en
 considerar modelos ligeramente distintos a los de
 \eqref{eq:additive_gaussian_noise_model}. La motivación fundamental para
 esto es la siguiente. En la práctica, la distribución del ruido
@@ -1254,7 +1254,7 @@ resumimos en el \Cref{alg:iterative_denoising}.
     \begin{algorithmic}[1]
         \Require{Una lista ordenada de pasos de tiempo \(0 \leq t_{0} < \cdots
         < t_{L} \leq T\) que se utilizarán para el muestreo.}
-        \Require{Un filtro de reducción de ruido \(\bar{\vx} \colon \{t_{\ell}\}_{\ell =
+        \Require{Un \textit{denoiser} \(\bar{\vx} \colon \{t_{\ell}\}_{\ell =
         1}^{L} \times \R^{D} \to \R^{D}\).}
         \Require{Funciones de escala y de nivel de ruido \(\alpha, \sigma
         \colon \{t_{\ell}\}_{\ell = 0}^{L} \to \R_{\geq 0}\).}
@@ -1433,7 +1433,7 @@ Hemos introducido muchos cambios en nuestro proceso platónico original de gener
 Para asegurarnos de que el nuevo proceso sigue funcionando en
 la práctica, podemos calcular ejemplos numéricos (como
 en la \Cref{fig:vp_gmm_denoising}). Para asegurarnos de que es
-teóricamente sólido, podemos establecer una \textit{cota de la tasa de error}
+teóricamente sólido, podemos probar una \textit{cota de la tasa de error}
 para el algoritmo de muestreo, lo que muestra que la tasa de error es pequeña.
 A continuación, presentamos una cota de este tipo tomada de la literatura, que muestra que la
 distribución de la salida del muestreador converge, en la denominada
@@ -1456,7 +1456,7 @@ un ejercicio.)
     simplificado]\label{thm:diffusion_sampler_convergence}
     Supongamos que \(\Ex\norm{\vx}_{2} < \infty\). Si se elimina el ruido de \(\vx\) 
     según el proceso VP con una discretización
-    exponencial\footnote{La definición exacta es bastante extensa
+    exponencial \footnote{La definición exacta es bastante extensa
         en nuestra notación y solo se define salvo diversas
         constantes absolutas, por lo que la omitimos aquí por brevedad. Se encuentra en el
     artículo original \citep{li2024d}.} como en
@@ -1675,7 +1675,7 @@ final del muestreo, la iteración \(\hat{\vx}\) es (casi) igual a una
 muestra de entrenamiento  \(\vx^{(i)}\). Reafirmemos una vez más este punto:
 \textit{si utilizamos el \textit{denoiser} \eqref{eq:memorizing_denoiser} y un
 buen muestreador, nuestras muestras regenerarán los datos de entrenamiento}. Esto
-queda confirmado por nuestra garantía teórica sobre el muestreo
+queda confirmado por nuestra garantía teórica sobre el muestreo del 
 \Cref{thm:diffusion_sampler_convergence}, que, cuando se aplica en
 este contexto, establece que si llevamos el número de pasos de muestreo a
 \(\infty\) y utilizamos la programación de pasos de tiempo prescrito, el modelo de difusión
@@ -1740,7 +1740,7 @@ razón de memorización como la probabilidad de memorización:
     \mathrm{DM}(\bar{\vx})}[\hat{\vx}\ \text{está memorizado}],
 \end{equation}
 donde \(\mathrm{DM}(\bar{\vx})\) es la distribución inducida por el
-modelo de difusión que utiliza el \textit{denoiser} \(\bar{\vx}\), y la muestra
+modelo de difusión que utiliza el \textit{denoiser} \(\bar{\vx}\) y la muestra
 \(\hat{\vx}\) se memoriza utilizando el siguiente criterio:
 \begin{equation}\label{eq:diffusion_euclidean_memorization_criterion}
     \hat{\vx}\ \text{está memorizado}\ \iff \frac{\norm{\hat{\vx} -
@@ -1984,7 +1984,7 @@ modelos de difusión. Destacamos tres: la edición de imágenes
 \citep{chen2024exploring}, el marcado de agua \citep{li2024shallow} y
 el «desaprendizaje» \citep{chen2025dual}, aunque esta lista no es exhaustiva.
 
-\section{Ejercicios y ampliaciones}
+\section{Ejercicios y estenciones}
 
 \begin{exercise}
     Mostrar que \eqref{eq:optimal_denoiser} es la solución óptima del
@@ -1994,7 +1994,7 @@ el «desaprendizaje» \citep{chen2025dual}, aunque esta lista no es exhaustiva.
 \begin{exercise}\label{exercise:conditional_gaussian}
     Consideremos vectores aleatorios $\vx \in \bR^D$ y $\vy \in \bR^d$,
     de tal manera que el
-    par $(\vx, \vy) \in \bR^{D + d}$ sea gaussiano en conjunto. Esto significa que
+    par $(\vx, \vy) \in \bR^{D + d}$ sea gaussiano en su conjunto. Esto significa que
     \begin{equation*}
         \begin{bmatrix}
             \vx \\

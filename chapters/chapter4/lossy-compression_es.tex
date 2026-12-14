@@ -124,8 +124,8 @@ Como también veremos, para una distribución arbitraria, la medida de informaci
 (tasa de codificación) no se puede calcular (fácilmente). Sin embargo,
 en el caso de una mezcla de subespacios o gaussianas de bajo rango, derivar obtener una
 fórmula cerrada precisa para la medida. Al optimizar esta medida,
-podremos encontrar la representación óptima. Como veremos en
-el siguiente \Cref{ch:deep-networks}, la optimización de la medida también nos permite
+podremos encontrar la representación óptima. Como veremos en el siguiente capítulo,
+el \Cref{ch:deep-networks}, la optimización de la medida también nos permite
 derivar formas explícitas del operador que realiza la
 transformación $f(\vx,\theta)$ de la manera más eficiente. Esto
 dará lugar a una explicación basada en principios sobre la arquitectura de las redes profundas,
@@ -150,7 +150,7 @@ una aproximación ajustada en forma cerrada de la tasa de codificación con pér
 distribuciones gaussianas de baja dimensión (\Cref{sec:clustering-Gaussians}), que se
 generalizará a distribuciones no lineales en la siguiente sección.
 
-\subsection{La necesidad de codificación con pérdida}
+\subsection{La necesidad de la codificación con pérdida}
 \label{sub:rate-dist}
 
 Ya hemos abordado en varias ocasiones una dificultad: si al final
@@ -181,7 +181,7 @@ algunas de las dificultades conceptuales y técnicas con ejemplos concretos.
 \end{example}
 
 \begin{example}[Densidad]\label{eg:density} Consideremos los dos conjuntos de
-    puntos de datos muestreados que se muestran en la \Cref{fig:1d-line}. Geométricamente,
+    puntos de datos muestreados que se visualizan en la \Cref{fig:1d-line}. Geométricamente,
     son esencialmente iguales: cada conjunto consta de ocho puntos
     y cada punto ha aparecido con una frecuencia de 1/8. La
     única diferencia es que, en el segundo conjunto de datos, algunos puntos están
@@ -435,7 +435,7 @@ no creciente} en $\epsilon$.
     \caption{\small\textbf{La aproximación de una distribución de baja dimensión
         mediante bolas de radio \(\epsilon\).} Podemos observar que, a medida que el parámetro \(\epsilon\)
         se reduce, la unión de las bolas de radio \(\epsilon\) se aproxima cada vez mejor al soporte de la
-        distribución real (negra). Además, los
+        distribución real (negro). Además, los
         \textit{denoisers} asociados (cuyo mapeo entrada-salida viene dado por las flechas proporcionadas)
         obtenidos al aproximar la distribución real mediante una mezcla
         de distribuciones gaussianas,
@@ -454,7 +454,7 @@ no creciente} en $\epsilon$.
 \end{figure}
 
 Resulta notoriamente difícil obtener expresiones en forma cerrada
-para la función de tasa-distorsión \eqref{eqn:rate-distortion-general} para distribuciones arbitrarias
+de la función de tasa-distorsión \eqref{eqn:rate-distortion-general} para distribuciones arbitrarias
 $p(\vx)$. Sin embargo, como
 sugiere el \Cref{example:sphere-covering-rate-distortion}, existen casos especiales importantes
 en los que la \textit{geometría} del soporte de la distribución
@@ -474,7 +474,7 @@ propiedad para un caso especial.
     de bolas de radio \(\epsilon\) que pueden cubrir \(K\), es decir,
     \begin{equation}
         \cN_{\epsilon}(K) \doteq \min\left\{n \in \bN \colon \exists
-            \vp_{1}, \dots, \vp_{n} \in K\ \text{sujeto a}\ K \subseteq
+            \vp_{1}, \dots, \vp_{n} \in K\ \text{sujeto a} \ K \subseteq
         \bigcup_{i = 1}^{n}B_{\epsilon}(\vp_{i})\right\},
     \end{equation}
     donde \(B_{\epsilon}(\vp) = \{\vxi \in \R^D \mid \norm{\vxi -
@@ -541,7 +541,7 @@ capítulo.
     la teoría de la información conocido como el \textit{límite inferior de Shannon} para la 
     tasa-distorsión, que lleva el nombre de Claude Shannon, quien lo derivó por primera vez en un
     caso especial
-    \cite{shannon1959coding}. Éste establece la siguiente estimación para la función de tasa-distorsión
+    \cite{shannon1959coding}. Establece la siguiente estimación para la función de tasa-distorsión
     para cualquier variable aleatoria
     $\vx$ con
     densidad $p(\vx)$ y norma al cuadrado de esperanza finita \cite{Linder1994-ej}:
@@ -643,7 +643,7 @@ podrían considerarse ellos mismos como una distribución (empírica).} Nos gust
 elaborar un esquema constructivo que pueda codificar los datos
 hasta cierta precisión, digamos
 \begin{equation}
-    \vx_i \mapsto \hat \vx_i, \quad \mbox{sujeto a} \quad \|\vx_i -
+    \vx_i \mapsto \hat \vx_i, \quad \text{sujeto a} \quad \|\vx_i -
     \hat \vx_i\|_2 \le \epsilon.
 \end{equation}
 Nótese que se trata de una condición suficiente, explícita e interpretable que
@@ -702,7 +702,7 @@ proporcional a
 \begin{figure}
     \centering
     \includegraphics[width=\linewidth]{\toplevelprefix/chapters/chapter4/figs/Gaussian-compression.png}
-    \caption{Cubrir la región generada por los vectores de datos utilizando
+    \caption{Cobertura de la región generada por los vectores de datos utilizando
         bolas de radio $\epsilon$. Cuanto mayor sea el volumen del espacio, más
         bolas se necesitarán y, por lo tanto, más bits se necesitarán para codificar y
         enumerar las bolas. Cada vector de valor real $\vx$ puede codificarse
@@ -850,7 +850,7 @@ y eficiente esas componentes de baja dimensión a partir de un conjunto de muest
 \begin{equation}
     \vX = \left[\vx_1, \vx_2, \ldots, \vx_N\right],
 \end{equation}
-extraído de ellos? En otras palabras, dado el conjunto de datos completo $\vX$,
+extraído de ellas? En otras palabras, dado el conjunto de datos completo $\vX$,
 queremos dividirlo, o agruparlo, en varios ---degamos $K$--- subconjuntos:
 \begin{equation}
     \vX\bm \Pi = [\vX_1, \vX_2, \dots, \vX_K],
@@ -1006,7 +1006,7 @@ fines de aprendizaje, nos interesa cómo aprovechar este fenómeno para
 diseñar algoritmos capaces de encontrar la distribución correcta.
 
 Utilicemos el sencillo ejemplo que se muestra en la \Cref{fig:two-subspaces} para
-ilustrar las ideas básicas. Si se pueden particionar todas las muestras **de** $\vX$ 
+ilustrar las ideas básicas. Si se pueden particionar todas las muestras de $\vX$ 
 en dos grupos, $\vX_1$ y $\vX_2$, con $N_1$ y $N_2$ muestras 
 respectivamente, entonces la tasa de codificación asociada sería\footnote{Aquí
     ignoramos algunos bits de sobrecarga necesarios para codificar la pertenencia de
@@ -1050,7 +1050,7 @@ El primer enfoque no resulta tan atractivo desde el punto de vista computacional
 de particiones posibles que hay que probar es exponencial con respecto al
 número de muestras. Por ejemplo, el número de particiones de $\vX$ en
 dos subconjuntos de igual tamaño es $N \choose N/2$, lo cual se dispara a medida que $N$
-aumenta. Analizaremos el tercer enfoque en el próximo
+aumenta. Analizaremos el tercer enfoque en el próximo capítuñp, el
 \Cref{ch:deep-networks}. Allí veremos cómo el papel de las
 redes neuronales profundas, en particular los transformers, está relacionado con el
 objetivo de la tasa de codificación.
@@ -1302,13 +1302,13 @@ como vectores en \(\R^{K}\).}
 Los parámetros óptimos $\theta$ de la red suelen obtenerse
 optimizando el objetivo anterior mediante un método eficiente de descenso por gradiente,
 en el que los gradientes se calculan por retropropagación, tal como
-se describe en la Sección \ref{app:BP-section} del \Cref{app:optimization}.
+se describe en la Sección \ref{app:BP-section} del Apéndice \ref{app:optimization}.
 
 A pesar de su eficacia y su enorme popularidad, este enfoque presenta dos
 limitaciones graves: (1) Su único objetivo es predecir
 las etiquetas $\y$, incluso si estas pudieran estar mal etiquetadas. Los estudios empíricos
 muestran que las redes profundas, utilizadas como una «caja negra», pueden incluso ajustarse a etiquetas aleatorias
-~\cite{zhang2017understanding}. (2) Con este tipo de ajuste extremo a extremo de los datos,
+~\cite{zhang2017understanding}. (2) Con este tipo de ajuste de extremo a extremo a los datos,
 a pesar de los numerosos esfuerzos empíricos por interpretar las características así aprendidas, %
 no queda claro hasta qué punto las características intermedias aprendidas por
 la red captan las estructuras intrínsecas de los datos que hacen
@@ -1370,8 +1370,8 @@ Si se logran superar algunas limitaciones asociadas a este marco
 la información mutua con un número finito de muestras provenientes de distribuciones degeneradas,
 este marco puede resultar útil para explicar ciertos
 comportamientos de las redes profundas.
-Por ejemplo, un trabajo reciente \cite{papyan2020prevalence} demuestra, de hecho,
-que las representaciones aprendidas mediante la pérdida de entropía cruzada
+Por ejemplo, un trabajo reciente \cite{papyan2020prevalence} demuestra que, de hecho,
+las representaciones aprendidas mediante la pérdida de entropía cruzada
 \eqref{chap4-eqn:cross-entropy} presentan un fenómeno de \emph{colapso neuronal}.
 Es decir, las características de cada clase se mapean a un vector unidimensional,
 mientras que el resto de la información de la clase se suprime, como
@@ -1396,8 +1396,8 @@ en el \Cref{eg:Rate-Reduction-CIFAR10}.}
     \label{remark:neural-collapse}
 \end{remark}
 
-A partir del ejemplo de clasificación anterior, vemos que la representación así
-aprendida $\vz$ de $\vx$ da lugar a un codificador muy sencillo que,
+A partir del ejemplo de clasificación anterior, vemos que la representación $\vz$ así
+aprendida de $\vx$ da lugar a un codificador muy sencillo que,
 en esencia, asigna a cada clase de datos una sola palabra de código: el
 vector «one-hot» que representa cada clase. Desde el punto de vista de la compresión con pérdidas,
 un codificador de este tipo presenta demasiadas pérdidas como para conservar la información en
@@ -1428,7 +1428,7 @@ representación de características aprendida $\vz$ sea consistente. Por lo tant
 debería fijarse un objetivo de aprendizaje (consistente) de representaciones (RL):
 \begin{eqnarray}
     \max_{\theta,\eta}\; \mbox{RL}(\vx, \y, \vz) \doteq I(\vz; \y) - \beta
-    I(\vx; \vz) \nonumber \\ \mathrm{sujeto a}\quad  \vz = f(\vx,\theta),\quad
+    I(\vx; \vz) \nonumber \\ \text{sujeto a}\quad  \vz = f(\vx,\theta),\quad
     \|\vx - g(\vz, \eta) \|_2 \le \epsilon.
     \label{chap4-eqn:representation-learning}
 \end{eqnarray}
@@ -1456,7 +1456,7 @@ de cada clase presenta estructuras intrínsecas
 de {\em dimensión} relativamente {\em baja}. Por lo tanto, podemos suponer que la distribución $\mathcal{D}_k$
 de cada clase tiene su soporte en una subvariedad de baja dimensión, digamos
 $\mathcal{M}_k$ con dimensión $d_k \ll D$, y que la distribución
-$\mathcal D$ de $\vx$ tiene su soporte en** la unión de esas 
+$\mathcal D$ de $\vx$ tiene su soporte en la unión de esas 
 subvariedades, $\mathcal M = \cup_{k=1}^K \mathcal{M}_k$,  en el
 espacio ambiental de alta dimensión $\Re^D$, como se ilustró anteriormente en la
 \Cref{fig:representation-learning}.
@@ -1564,13 +1564,13 @@ subvariedades acaben convirtiéndose en subespacios lineales mutuamente incohere
     \vz(\tau(\vx_i))\rangle$ sea grande y $\langle \vz_i, \vz_j\rangle$ sea
     pequeño para $i \neq j$. Dicha pérdida contrastiva y muchas de sus
     variantes se han utilizado ampliamente en métodos populares de aprendizaje autosupervisado de características, 
-    como las características de tipo DINO
+    como las características tipo DINO
     \cite{caron2021unsupervisedlearningvisualfeatures,DINOv2} para datos visuales.
     Como veremos, basándonos en el marco de codificación con pérdida estudiado en
     la sección anterior, podremos llegar a una función objetivo fundamentada
     que promueva ambas propiedades y, al mismo
     tiempo, simplifique significativamente prácticas como el aprendizaje de
-    las características de tipo DINO (como lo expondremos con gran detalle en el
+    las características tipo DINO (como lo expondremos con gran detalle en el
     \Cref{ch:applications}).
 \end{remark}
 
@@ -1612,7 +1612,7 @@ subespacios múltiples resultantes $\{\mathcal{S}_k\}$ pueden considerarse como
 si son ortogonales, {\em componentes independientes}
 \cite{hyvarinen2000independent} de las características resultantes $\vz$ para
 los datos originales $\bm x$.
-Como veremos en el siguiente \Cref{ch:deep-networks}, las redes profundas
+Como veremos en el siguiente capítulo, el \Cref{ch:deep-networks}, las redes profundas
 desempeñan precisamente la función de modelar y llevar a cabo esta transformación no lineal
 de la distribución de los datos a representaciones discriminantes lineales.
 
@@ -1661,13 +1661,13 @@ f(\vX_k)$ y $\vZ = f(\vX)$. Por lo tanto, tenemos $\vZ = [\bm
 Z_1,\dots,\bm Z_K]$ y $\vZ = [\vz_1,\dots\vz_N]$.
 
 Por un lado, para que las características aprendidas sean discriminativas, es preferible que las características de
-las diferentes clases o clúster sean {\em lo más
+las diferentes clases o clústeres sean {\em lo más
 incoherentes posible} entre sí. Por lo tanto, en conjunto deberían abarcar un espacio
 del mayor volumen (o dimensión) posible y la tasa de codificación
 de todo el conjunto $\vZ$ debería ser lo más alta posible. Por otro lado,
 las características aprendidas de una misma clase o clúster deberían estar muy
 correlacionadas y ser coherentes. Por lo tanto, cada clase o grupo solo debería abarcar un
-espacio (o subespacio) de un volumen muy reducido y la tasa de codificación debe
+espacio (o subespacio) de un volumen muy reducido y la tasa de codificación debería
 ser lo más baja posible. A continuación, explicaremos cómo medir la
 tasa de codificación de las características aprendidas.
 
@@ -1820,7 +1820,7 @@ problemas de aprendizaje no supervisado se formula de la siguiente manera:
 \begin{align}\label{eq:MCR pi}
     \max_{\bm \Pi, \theta} & \  \Delta R_{\epsilon}\big(\vZ  \mid \bm \Pi)
     \doteq R_{\epsilon}(\bm Z) - R_{\epsilon}^c(\vZ \mid \bm \Pi) \notag \\
-    \mathrm{sujeto a}  & \ \ \ \bm Z = f(\bm X, \theta),\ \|\bm Z \bm
+    \text{sujeto a}  & \ \ \ \bm Z = f(\bm X, \theta),\ \|\bm Z \bm
     \Pi_k\|_F^2 = N_k,\ k = 1,\dots,K,\ \bm\Pi \in \Omega.
 \end{align}
 En comparación con \eqref{eqn:maximal-rate-reduction}, la formulación aquí presentada
@@ -1987,7 +1987,7 @@ caracterizar explícitamente sus óptimos locales y globales de la siguiente man
             \frac{d(\sqrt{N/N_{\max}}-1)}{N(\sqrt{N/N_{\max}}+1)\epsilon^2}
         \right],
     \end{align}
-    en consecuencia se cumplen las siguientes afirmaciones: \\
+    se cumplen las siguientes afirmaciones: \\
     (i) ({\bf Maximizadores locales}) $\bm Z^* = \left[\bm Z_1^*,\dots,\bm
     Z_K^* \right]$ es un maximizador local del problema \eqref{eq:MCR-reg} si
     y solo si el $k$-ésimo bloque admite la siguiente descomposición
@@ -2014,7 +2014,7 @@ caracterizar explícitamente sus óptimos locales y globales de la siguiente man
     \centering
     \includegraphics[width=0.9\linewidth]{\toplevelprefix/chapters/chapter4/figs/mcr2-global-local_es.png}
     \caption{{\bf Paisaje de optimización global:} Según
-        \cite{sun2015nonconvex,lee2016gradient}, los
+        \cite{sun2015nonconvex,lee2016gradient}, 
         \Cref{thm:mcr-global-opt,thm:mcr-benign-opt-landscape}, tanto los máximos globales
         como los locales del objetivo de reducción de la tasa (regularizado)
         corresponden a una solución con subespacios mutuamente incoherentes. Todos
@@ -2110,8 +2110,7 @@ ajustarse a las etiquetas de las muestras individuales.
 
 \begin{figure}
     \centering
-    \includegraphics[width=0.6\textwidth]{\toplevelprefix/chapters/chapter4/figs/loss_log.png-1_es.png}
-
+    \includegraphics[width=0.66\textwidth]{\toplevelprefix/chapters/chapter4/figs/loss_log.png-1_es.png}
     \caption{Evolución de $R_\epsilon$, $R^c_\epsilon$ y $\Delta
     R_\epsilon$ durante el proceso de entrenamiento.}
     \label{fig:train-test-loss}
@@ -2280,7 +2279,7 @@ Para evaluar la calidad de las representaciones aprendidas y verificar
 si presentan buenas estructuras de subespacios, adoptamos un algoritmo
 de agrupamiento de subespacios denominado EnSC \cite{you2016oracle}. Como métricas de evaluación,
 tenemos en cuenta la información mutua normalizada (NMI), la precisión
-de agrupamiento (ACC) y el índice de Rand ajustado (ARI) \footnote {Consulte el
+de agrupamiento (ACC) y el índice de Rand ajustado (ARI)\footnote {Consulte el
 apéndice en \cite{yu2020learning} para ver sus definiciones específicas.}.
 A modo de comparación, consideramos métodos como JULE
 \cite{yang2016joint}, RTM \cite{nina2019decoder}, DEC
@@ -2357,7 +2356,7 @@ Como mostraremos más adelante en la
 \eqref{eqn:maximal-rate-reduction-unsupervised-simdino} puede
 implementarse de manera muy eficiente para aprender una representación
 altamente estructurada $\vZ$ que es muy lineal y discriminativa.
-La representación de características aprendida ofrece un desempeño del estado del arte 
+La representación de características aprendida ofrece un desempeño de vanguardia
 en grandes conjuntos de datos del mundo real, comparable o incluso superior
 al de las características aprendidas por DINO, pero sin los considerables esfuerzos de ingeniería
 que requiere DINO. Por ello, denominamos a este objetivo {\em
@@ -2411,8 +2410,8 @@ la segmentación de instancias.}, como se ilustra en la
 	\section{Resumen y notas}
 
 	\paragraph{Mensajes clave.}
-	En este capítulo, hemos estudiado los conceptos e ideas básicos subyacentes al proceso de
-	aprender una distribución a partir de un número finito de muestras y obtener un esquema de codificación y decodificación {\em
+	En este capítulo, hemos estudiado los conceptos e ideas básicos subyacentes al aprendizaje
+	de una distribución a partir de un número finito de muestras y obtener un esquema de codificación y decodificación {\em
 	computable} para dicha distribución. En el caso de
 	las distribuciones continuas y, posiblemente, de baja dimensión, hemos
 	argumentado que dicho esquema es necesariamente {\em con pérdidas}; de ahí
@@ -2452,7 +2451,7 @@ introducido es una materialización natural y computable de estos requisitos. En
 objetivo a un contexto mucho más amplio, en el que $\y$ podría ser un código con pérdida más general
 (por ejemplo, un pie de imagen) o una variable aleatoria relacionada con $\vx$.
 
-\section{Ejercicios y ampliaciones}
+\section{Ejercicios y extensiones}
 
 \begin{exercise}
     Demuestre las siguientes propiedades de la función  $\log\det(\cdot)$.

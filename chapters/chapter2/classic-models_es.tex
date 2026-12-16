@@ -62,7 +62,7 @@ que abordamos en este capítulo.
         procedentes de una distribución con soporte en en {\em una unión (que no
         es el espacio generado) de unos cuantos subespacios de baja dimensión}, obtener una
         estimación de las muestras verdaderas.
-    \item \Cref{sec:dictionary_learning} --- Codificación esparsa y
+    \item \Cref{sec:dictionary_learning} --- Codificación dispersa y
         aprendizaje de diccionarios: Dadas unas muestras ruidosas procedentes de {\em una
             distribución con soporte en combinaciones de unos pocos vectores incoherentes}, 
         como por ejemplo los ejes de coordenadas, obtener una estimación de
@@ -874,14 +874,14 @@ simplemente lo representamos mediante
 \begin{equation}\label{eq:mixture-subspaces-decoder-first-cut}
     \hat{\x} = \cD(\vz) = \left( \sum_{k=1}^K \pi_k(\vz)\vU_k \right) \vz,
 \end{equation}
-donde $\pi_k : \R^d \to \{0,1\}$ es un conjunto de variables aleatorias de ponderación \textit{esparsas},
+donde $\pi_k : \R^d \to \{0,1\}$ es un conjunto de variables aleatorias de ponderación \textit{dispersas},
 de tal manera que en la suma solo se selecciona un único subespacio $\mathcal{S}_k
 = \mathop{\mathrm{col}}(\vU_k)$. Sin embargo, la tarea de codificar dichos datos $\vx$ en representaciones adecuadas
 $\vz$ y de aprender dicho par codificador-decodificador a partir de los datos, resultará más compleja.
 
-Veremos cómo las ideas que provienen de la amplia bibliografía sobre \textit{representación esparsa}
+Veremos cómo las ideas que provienen de la amplia bibliografía sobre \textit{representación dispersa}
 y \textit{análisis de componentes independientes} conducen a una reformulación natural de
-la arquitectura del decodificador descrita anteriormente desde la perspectiva de la esparcidad, la arquitectura
+la arquitectura del decodificador descrita anteriormente desde la perspectiva de la dispersión, la arquitectura
 correspondiente del codificador (obtenida mediante un algoritmo similar al método de potencias, análogo
 al del análisis de componentes principales) y garantías sólidas de corrección
 y eficiencia para el aprendizaje de dichos pares codificador-decodificador a partir de los datos.
@@ -890,7 +890,7 @@ componentes conceptuales clave del aprendizaje de representaciones estructuradas
 desarrollaremos con una generalidad mucho mayor en este libro.
 
 \subsection{Mezclas de subespacios y diccionarios
-con codificación esparsa}
+con codificación dispersa}
 \label{sec:mixture-and-dict}
 
 Sea $\vU_1, \dots, \vU_K$, cada uno de tamaño $D \times d$, una 
@@ -932,7 +932,7 @@ Por ahora, nos centramos en la perspectiva geométrica que ofrece
 Existe una alternativa algebraicamente conveniente a esta
 representación condicional. Consideremos un vector de representación \textit{elevado} $\vz
 = [\vz_1^\top, \dots, \vz_K^\top]^\top \in \R^{dK}$, tal que $\vz$
-es \textit{$d$-esparso} y tiene su soporte en uno de los $K$ bloques consecutivos
+es \textit{$d$-disperso} y tiene su soporte en uno de los $K$ bloques consecutivos
 y disjuntos de $d$ coordenadas de entre las $dK$. Entonces, 
 \eqref{eq:mixture-of-subspaces-geometric} puede escribirse de forma equivalente como
 \begin{equation}\label{eq:mixture-of-subspaces-dictionary-pre}
@@ -954,7 +954,7 @@ y disjuntos de $d$ coordenadas de entre las $dK$. Entonces,
         \end{bmatrix}
     }_0 = 1.
 \end{equation}
-Aquí, la «norma» $\ell^0$ $\norm{\,\cdot\,}_0$ mide la esparcidad
+Aquí, la «norma» $\ell^0$ $\norm{\,\cdot\,}_0$ mide la dispersión
 contando el número de entradas distintas de cero:
 \begin{equation}\label{eq:ell-zero-norm}
     \norm{\vz}_0 = \abs*{\set{i \given z_i \neq 0}},
@@ -973,8 +973,8 @@ modelar $\vx$ como procedente de una mezcla de $K$ subespacios \textit{específi
 $\vU_1, \dots, \vU_K$, podríamos, en su lugar, comenzar con un
 diccionario $\vU \in \R^{D \times m}$, donde $m$ puede ser menor o
 mayor que $D$, y simplemente intentar representar $\vx = \vU \vz$ con
-la esparcidad $\norm{\vz}_0$ suficientemente pequeña.
-Esto nos lleva al \textit{modelo de diccionario esparso} para $\vx$:
+la dispersión $\norm{\vz}_0$ suficientemente pequeña.
+Esto nos lleva al \textit{modelo de diccionario disperso} para $\vx$:
 \begin{equation}\label{eq:mixture-of-subspaces-dictionary}
     \vx =  \vU \vz + \veps,
     \quad
@@ -987,19 +987,19 @@ lo que constituye una instancia del modelo de mezcla de subespacios
 \eqref{eq:mixture-of-subspaces-geometric} con un valor muy elevado de
 $K$ y correlaciones específicas entre los subespacios $\vU_k$.
 
-\paragraph{Diccionario ortogonal para una codificación esparsa.}
+\paragraph{Diccionario ortogonal para una codificación dispersa.}
 Ahora podemos formular el problema del aprendizaje de representaciones estructuradas
 para mezclas de subespacios de baja dimensión que estudiaremos en esta sección.
 Suponemos que disponemos de muestras $\vX = [\vx_1, \dots, \vx_N]$ procedentes de un
-modelo de diccionario esparso desconocido
+modelo de diccionario disperso desconocido
 \eqref{eq:mixture-of-subspaces-dictionary}, posiblemente con
 ruido añadido $\veps_i$.
 Comencemos suponiendo que el diccionario $\vU$ en el modelo de diccionario
-esparso \eqref{eq:mixture-of-subspaces-dictionary} es completo y
+disperso \eqref{eq:mixture-of-subspaces-dictionary} es completo y
 ortogonal,\footnote{Se puede demostrar que, para el caso completo,
     no se pierde generalidad al hacer la suposición de ortogonalidad
 (\Cref{exercise:whitening}).} y que cada vector de coeficientes $\vz$
-es $d$-esparso, con $d \ll D$.
+es $d$-disperso, con $d \ll D$.
 En este contexto, el aprendizaje de representaciones equivale a
 aprender correctamente el diccionario ortogonal $\vU$ mediante optimización:
 entonces podemos tomar $\cE(\vx) = \vU^\top \vx$ como codificador y $\cD(\vz) = \vU \vz$
@@ -1022,10 +1022,10 @@ función de pérdida que dio origen al PCA, es decir, \eqref{eq:pca_equals_denoi
 completamente invariante ante las rotaciones de las filas de la matriz $\vU$: o, lo que es equivalente, si
 $\vQ$ es cualquier matriz ortogonal $d \times d$, entonces tanto $\vU$ como $\vU \vQ$ son
 viables y tienen una pérdida idéntica para \eqref{eq:pca_equals_denoising}. El
-modelo de diccionario esparso no es, en absoluto, invariante ante tales transformaciones: si
+modelo de diccionario disperso no es, en absoluto, invariante ante tales transformaciones: si
 reemplazáramos $\vU$ por $\vU \vQ$ y realizáramos la rotación correspondiente $\vQ^\top \vz$
 de los coeficientes de representación $\vz$, en general destruiríamos
-la estructura de esparcidad de $\vz$, lo que violaría la suposición del modelo.
+la estructura de dispersión de $\vz$, lo que violaría la suposición del modelo.
 Por lo tanto, necesitamos nuevos algoritmos para aprender diccionarios ortogonales.
 
 \subsection{Aprendizaje de diccionarios completos}
@@ -1051,7 +1051,7 @@ es el producto de una variable aleatoria de Bernoulli con probabilidad
 con varianza $1/\theta$. Esta distribución se conoce formalmente como distribución {\em de Bernoulli-Gauss}.
 La normalización se elige de tal manera que $\Var(z_i) = 1$ y, por lo tanto,
 $\bE[\norm{\vz}_2^2]=d$. Este supuesto de modelado implica que el vector de componentes independientes
-$\vz$ suele ser muy esparso:
+$\vz$ suele ser muy disperso:
 calculamos $\bE\left[\norm{\vz}_0\right] = d\theta$, que es pequeño
 cuando $\theta$ es inversamente proporcional a $d$.
 
@@ -1077,7 +1077,7 @@ cuando $\theta$ es inversamente proporcional a $d$.
     \centering
     \includegraphics[width=0.6\linewidth]{\toplevelprefix/chapters/chapter2/figs/2DL4Sphere.png}\vspace{-0.1in}
     \caption{Maximizar la norma $\ell^4$ o minimizar la norma $\ell^1$ 
-    promueve la esparcidad (para vectores sobre la esfera).}
+    promueve la dispersión (para vectores sobre la esfera).}
     \label{fig:L4-sphere}
 \end{figure}
 
@@ -1093,14 +1093,14 @@ toda matriz ortogonal $\vA \in \O(D)$,
 \begin{equation}
     \vA\vx_i = \vA\vU \vz_i + \vA\veps_i
 \end{equation}
-sería casi esparsa si $\vA = \vU^\top$ (puesto que, por hipótesis, el ruido
+sería casi dispersa si $\vA = \vU^\top$ (puesto que, por hipótesis, el ruido
 $\veps_i$ es de pequeña magnitud).
 
 Además, dado que $\vU$ es ortogonal y que $\veps$ es pequeño, el
 vector $\vx$ tiene una norma esperada predecible, es decir,
 $\bE[\norm{\vx}_2^2] \approx \bE[\norm{\vz}_2^2]=d$. Es un hecho
 conocido que, para vectores en una esfera, maximizar la norma $\ell^4$ es
-equivalente a minimizar la norma $\ell^0$ (para favorecer la esparcidad),
+equivalente a minimizar la norma $\ell^0$ (para favorecer la dispersión),
 \begin{equation}
     \argmax_{\vz \in
     \mathbb{S}^n}\|\vz\|_{4}\quad\Leftrightarrow\quad \argmin_{\vz
@@ -1126,7 +1126,7 @@ encontramos la solución \(\vA^{\star}\), podemos obtener la transpuesta \(\vU^{
 \begin{remark}
     También se sabe que, para vectores sobre una esfera, minimizar la
     norma $\ell^1$ equivale a minimizar la norma $\ell^0$ (para
-    favorecer la esparcidad),
+    favorecer la dispersión),
     \begin{equation*}
         \argmin_{\vz \in
         \mathbb{S}^n}\|\vz\|_{1}\quad\Leftrightarrow\quad
@@ -1224,7 +1224,7 @@ pueden utilizarse para resolver el otro.\footnote{Analizamos este tema con
     establece una relación entre la naturaleza no gaussiana de las componentes independientes y
     el concepto puramente geométrico de simetría. Este asunto está
     relacionado con nuestra observación anterior de que el PCA no sirve para
-    recuperar diccionarios ortogonales de uso esparso: en el contexto
+    recuperar diccionarios ortogonales de uso disperso: en el contexto
     estadístico, puede relacionarse con la invariancia rotacional de la distribución gaussiana
 (\Cref{exercise:gaussian-rot-invar}).}
 
@@ -1415,7 +1415,7 @@ $\vA$.} y al modelo de señal
 Existen motivos tanto geométricos como físicos y de modelado para
 pasar al caso sobrecompleto.
 Desde el punto de vista geométrico, recordemos que en nuestra reducción original del modelo de datos de mezcla
-de subespacios al modelo de diccionario esparso, una mezcla de
+de subespacios al modelo de diccionario disperso, una mezcla de
 $K$ subespacios en $\R^D$, cada uno de dimensión $d$, dio lugar a un diccionario
 de forma $\vA \in \R^{D \times Kd}$. 
 En otras palabras, los diccionarios sobrecompletos corresponden a
@@ -1440,22 +1440,22 @@ una representación sobrecompleta.
     \caption{Comparación de los átomos de diccionario aprendidos para diccionarios completos (ortogonales)
         y sobrecompletos, entrenados para reconstruir fragmentos de $8 \times 8$ tomados de los dígitos del MNIST.
         Ambos diccionarios se entrenan durante $6000$ épocas en $10^4$ fragmentos aleatorios con
-        contenido no trivial y los códigos esparsos se calculan con el objetivo LASSO
+        contenido no trivial y los códigos dispersos se calculan con el objetivo LASSO
         y $\lambda=0.1$ (véase \eqref{eq:sparse_dl_lasso}). Las escalas de colores
         utilizan el negro para los valores negativos y el blanco para
         los valores positivos. \textbf{En la parte superior:} Un diccionario ortogonal aprendido con el
         algoritmo MSP \eqref{eq:msp_iteration} está limitado a
         tener un máximo de $64$ átomos; los átomos aprendidos se corresponden aproximadamente con
         un diccionario de tipo «pico y placa», y alcanzan niveles relativamente bajos
-        de esparcidad en la reconstrucción
-        en los datos de prueba apartados (los códigos son aproximadamente $17$-esparsos
+        de dispersión en la reconstrucción
+        en los datos de prueba apartados (los códigos son aproximadamente $17$-dispersos
         en promedio, con respecto a un umbral de $10^{-1}$). \textbf{En la parte inferior:} Por el contrario, un diccionario sobrecompleto
         (en este caso, con $8^3$
         átomos; visualizamos un subconjunto aleatorio de 64) aprende
         átomos de diccionario semánticamente significativos correspondientes a
         aristas orientadas con signo,
         que pueden ensamblarse para crear fragmentos de dígitos y lograr
-        niveles superiores de reconstrucción y esparcidad. Los códigos son aproximadamente $20$-esparsos
+        niveles superiores de reconstrucción y dispersión. Los códigos son aproximadamente $20$-dispersos
         en promedio, aunque son $8$ veces más grandes que los del
         diccionario ortogonal. Para calcular el
         diccionario, utilizamos un optimizador basado en la minimización linealizada
@@ -1471,7 +1471,7 @@ una representación sobrecompleta.
     Por el contrario, la \Cref{fig:ReconMNIST}(b) muestra el resultado de aplicar un 
     algoritmo de optimización para el aprendizaje de diccionarios sobrecompletos (que
     presentaremos en detalle más adelante en este capítulo) a estas muestras.
-    Nótese que las representaciones se vuelven mucho más esparsas y los
+    Nótese que las representaciones se vuelven mucho más dispersas y los
     libros de códigos mucho más interpretables: consisten en primitivas fundamentales
     para los trazos que componen los dígitos, es decir, aristas orientadas.
 \end{example}
@@ -1484,11 +1484,11 @@ los estímulos visuales \cite{Olshausen1996-ap,Olshausen1997-yv}.
 En el resto de esta sección, expondremos los fundamentos conceptuales y
 computacionales del aprendizaje de diccionarios sobrecompletos.
 Suponiendo que el modelo \eqref{eq:model-DL-overcomplete} se cumple con
-códigos esparsos \(\vz\), un diccionario sobrecompleto \(\vA\) y un nivel de esparcidad \(d\),
+códigos dispersos \(\vz\), un diccionario sobrecompleto \(\vA\) y un nivel de dispersión \(d\),
 y dadas las muestras \(\vX = [\vx_1, \dots, \vx_N]\) de \(\vx\), queremos aprender
-un codificador \(\cE : \R^D \to \R^m\) que asigne a cada \(\vx\) su {código esparso}
+un codificador \(\cE : \R^D \to \R^m\) que asigne a cada \(\vx\) su {código disperso}
 \(\vz\), y un decodificador \(\cD(\vz) = \vA \vz\) que reconstruya cada \(\vx\) a partir de
-su código esparso. %
+su código disperso. %
 En forma de diagrama:
 \begin{equation}
     \x \xrightarrow{\hspace{4mm} \mathcal{E} \hspace{4mm}}  \z
@@ -1498,9 +1498,9 @@ En forma de diagrama:
 
 Comenzaremos por la construcción del codificador $\cE$.
 Trabajaremos por etapas: en primer lugar, \textit{dado el diccionario verdadero
-$\vA$}, mostraremos cómo el problema de la \textit{codificación esparsa} ofrece
+$\vA$}, mostraremos cómo el problema de la \textit{codificación dispersa} ofrece
 un algoritmo elegante, escalable y de corrección demostrable para recuperar
-el código esparso $\vz$ de $\vx$.
+el código disperso $\vz$ de $\vx$.
 Aunque este problema es NP-difícil en el peor de los casos, puede resolverse
 de manera eficiente y escalable para diccionarios $\vA$ que sean
 \textit{incoherentes}, es decir, que tengan columnas que no estén demasiado correlacionadas.
@@ -1511,31 +1511,31 @@ primitiva, que depende del diccionario $\vA$.
 A continuación, pasaremos a la tarea de aprender el decodificador $\cD$, o
 lo que es lo mismo, el diccionario sobrecompleto $\vA$.
 Derivaremos un algoritmo para el aprendizaje de diccionarios sobrecompletos que nos permita
-aprender simultáneamente el libro de códigos $\vA$ y los códigos esparsos
-$\vz$, utilizando ideas de la codificación esparsa.
+aprender simultáneamente el libro de códigos $\vA$ y los códigos dispersos
+$\vz$, utilizando ideas de la codificación dispersa.
 Por último, analizaremos una perspectiva más moderna sobre la codificación
-esparsa aprendible que nos lleva a una estructura de codificador-decodificador
+dispersa aprendible que nos lleva a una estructura de codificador-decodificador
 totalmente asimétrica, como alternativa a \eqref{eqn:autoencoding-DL-overcomplete}.
 En este caso, el decodificador corresponderá a una solución incremental al
-problema del aprendizaje de diccionarios esparsos y dará como resultado una pareja de
+problema del aprendizaje de diccionarios dispersos y dará como resultado una pareja de
 codificador y decodificador del tipo de red profunda para el aprendizaje de 
-diccionarios esparsos. Esta estructura anticipará muchos de los avances que se 
+diccionarios dispersos. Esta estructura anticipará muchos de los avances que se 
 tratarán en el resto de la monografía, a medida que pasemos de los modelos 
 analíticos a las redes neuronales modernas.
 
-\subsection{Codificación esparsa con diccionario sobrecompleto}
+\subsection{Codificación dispersa con diccionario sobrecompleto}
 
 En esta sección, analizaremos el modelo de datos
-\eqref{eq:model-DL-overcomplete}, que da cabida a combinaciones lineales esparsas
+\eqref{eq:model-DL-overcomplete}, que da cabida a combinaciones lineales dispersas
 de numerosos motivos, o \textit{átomos}. Dados los datos \(\{\vx_{i}\}_{i =
     1}^{N} \subseteq
 \R^{D}\) que satisfacen este modelo, es decir, que pueden expresarse como
 \begin{equation}\label{eq:vectorized_sparse_dl_dgp}
     \vx_{i} = \vA\vz_{i} + \veps_{i}, \qquad \forall i \in [N]
 \end{equation}
-para algún diccionario $\vA \in \bR^{D \times m}$ con $m$ átomos, códigos esparsos
+para algún diccionario $\vA \in \bR^{D \times m}$ con $m$ átomos, códigos dispersos
 $\vz_i$ tales que $\norm{\vz_i}_0 \leq d$ y pequeños errores $\veps_i$,
-el problema de la codificación esparsa consiste en recuperar los códigos $\vz_i$ con la mayor precisión
+el problema de la codificación dispersa consiste en recuperar los códigos $\vz_i$ con la mayor precisión
 posible a partir de los datos $\vx_i$, dado el diccionario $\vA$.
 Los algoritmos eficientes para resolver este problema tienen éxito cuando
 el diccionario \(\vA\) es \textit{incoherente} en el sentido de que los
@@ -1554,7 +1554,7 @@ agrupar los \(\veps_{i}\) en \(\vE = \mat{\veps_{1}, \dots,
 \begin{equation}\label{eq:sparse_dl_dgp}
     \vX = \vA\vZ + \vE.
 \end{equation}
-Una manera natural de abordar la solución del problema de la codificación esparsa consiste en buscar las señales más esparsas
+Una manera natural de abordar la solución del problema de la codificación dispersa consiste en buscar las señales más dispersas
 que sean consistentes con nuestras observaciones, lo que nos lleva naturalmente al
 siguiente problema de optimización:
 \begin{equation}\label{eq:sparse_dl_lasso}
@@ -1563,7 +1563,7 @@ siguiente problema de optimización:
     \lambda \norm{\tilde{\vZ}}_{1}},
 \end{equation}
 donde se sabe que la norma \(\ell^1\) \(\norm{\tilde{\vZ}}_{1}\), tomada elemento por elemento,
-fomenta la esparcidad de la solución \cite{Wright-Ma-2022}.
+fomenta la dispersión de la solución \cite{Wright-Ma-2022}.
 Este problema de optimización se conoce como el problema LASSO.
 
 Sin embargo, a diferencia del PCA o del problema del aprendizaje de diccionarios completos, 
@@ -1686,7 +1686,7 @@ Recordemos que tenemos el modelo de datos
 \begin{equation}\label{eq:overcomplete-dl-section-data-model}
     \vX = \vA\vZ + \vE,
 \end{equation}
-donde \(\vZ\) es un vector esparso y nuestro objetivo anterior era estimar
+donde \(\vZ\) es un vector disperso y nuestro objetivo anterior era estimar
 \(\vZ\) a partir de los datos \(\vX\) y los átomos del 
 diccionario \(\vA\).
 Ahora pasamos al caso más práctico y más difícil, en el que no conocemos
@@ -1729,7 +1729,7 @@ Los problemas de optimización con restricciones, como el de la ecuación \eqref
 pueden resolverse mediante una gran variedad de algoritmos sofisticados
 \cite{nocedal2006numerical}. Sin embargo, una manera simple y escalable es, de hecho,
 la que ofrece el mismo algoritmo de descenso por gradiente proximal que
-utilizamos para resolver el problema de la codificación esparsa en la sección anterior.
+utilizamos para resolver el problema de la codificación dispersa en la sección anterior.
 Podemos codificar cada restricción como un término de regularización adicional, mediante la
 función característica del conjunto de restricciones---los detalles se exponen en el
 \Cref{example:prox-of-characteristic-function}.
@@ -1740,8 +1740,8 @@ conjunto de restricciones.
 
 \begin{remark}[Maximización de $\ell^4$ vs minimización de $\ell^1$]
     Cabe señalar que la formulación del problema anterior se deriva naturalmente de la formulación LASSO
-    \eqref{eq:sparse_dl_lasso} para la codificación esparsa. Promovemos la
-    esparcidad de la solución mediante la norma \(\ell^1\).
+    \eqref{eq:sparse_dl_lasso} para la codificación dispersa. Promovemos la
+    dispersión de la solución mediante la norma \(\ell^1\).
     No obstante, si solo nos interesa recuperar el
     diccionario sobrecompleto \(\vA\), el esquema de maximización de \(\ell^4\)
     introducido en la \Cref{sec:complete-dictionary} también
@@ -1803,7 +1803,7 @@ A modo de demostración práctica, se utilizó el algoritmo anterior (con $L = T
 1$) para generar los resultados del aprendizaje de diccionarios sobrecompletos que se muestran en
 la \Cref{fig:ReconMNIST}.
 
-\subsection{Codificación esparsa profunda aprendida}
+\subsection{Codificación dispersa profunda aprendida}
 \label{sec:LISTA}
 La idea principal del algoritmo de minimización alternada para
 el aprendizaje de diccionarios sobrecompletos en la sección anterior
@@ -1816,7 +1816,7 @@ el aprendizaje de diccionarios sobrecompletos en la sección anterior
 y la estimación actual $\vA_+$ podría ser errónea. Por lo tanto, es 
 necesario actualizarla más utilizando \eqref{eqn:DL-update} a partir del 
 residuo obtenido al utilizar la estimación actual de los
-códigos esparsos $\vZ^+$ para reconstruir $\vX$. El algoritmo de minimización alternada
+códigos dispersos $\vZ^+$ para reconstruir $\vX$. El algoritmo de minimización alternada
 repite estos dos procedimientos hasta alcanzar la convergencia. Pero en su lugar,
 podemos extrapolar y diseñar otros procedimientos de aprendizaje combinando
 estas ideas con técnicas del aprendizaje profundo. Esto da lugar a arquitecturas 
@@ -1830,7 +1830,7 @@ a partir de \(\vX\). El problema puede simplificarse considerablemente y las ite
 anteriores pueden hacerse mucho más eficientes en el contexto \textit{supervisado}, donde
 disponemos de un conjunto de datos de pares de entrada y salida \((\vX, \vZ)\) distribuidos 
 según \eqref{eq:overcomplete-dl-section-data-model} y solo buscamos aprender
-\(\vA^\ell\) para las iteraciones por capas de codificación esparsa aprendible 
+\(\vA^\ell\) para las iteraciones por capas de codificación dispersa aprendible 
 \eqref{eq:ISTA-update-layerwise}:\footnote{Omitimos los acentos de «tilde»
     aquí por motivos de concisión, ya que la indexación deja
 clara la dependencia de la optimización.}
@@ -1863,18 +1863,18 @@ la verdad de referencia $\vZ$ (\textit{ground truth}):
 Esta es la base del algoritmo Learned ISTA (LISTA)
 \cite{gregor2010learning}, que puede considerarse como el algoritmo de aprendizaje
 de una red neuronal profunda, cuyo objetivo es emular el
-proceso de codificación esparsa de $\vX$ a $\vZ$. En concreto,
+proceso de codificación dispersa de $\vX$ a $\vZ$. En concreto,
 se puede considerar como un \textit{algoritmo simple de aprendizaje de representaciones}.
 De hecho, esta misma metodología puede servir de base para comprender las
 representaciones calculadas en arquitecturas de red más potentes, como
 los Transformers. Desarrollamos estas implicaciones en detalle en
 el \Cref{ch:deep-networks}.
 
-\paragraph{Autocodificadores esparsos.}
+\paragraph{Autocodificadores dispersos.}
 La motivación original del aprendizaje de diccionarios sobrecompletos era proporcionar
 un modelo generativo sencillo para datos de alta dimensión. Hemos visto
 con LISTA que, además, los algoritmos iterativos para el aprendizaje de diccionarios sobrecompletos
-utilizados de manera esparsa ofrecen una interpretación de las redes profundas de tipo ReLU, que
+utilizados de manera dispersa ofrecen una interpretación de las redes profundas de tipo ReLU, que
 generalizaremos en capítulos posteriores a distribuciones de datos más complejas que
 \eqref{eq:overcomplete-dl-section-data-model}.
 Pero también cabe señalar que, incluso en la era moderna de los grandes
@@ -1885,7 +1885,7 @@ para
 \textit{interpretar características en redes profundas preentrenadas a gran escala}, 
 tales como los Transformers, siguiendo la hipótesis de que las
 características (no interpretables, \textit{a priori}) en estas redes consisten 
-en «superposiciones» esparsas de características subyacentes, las cuales son 
+en «superposiciones» dispersas de características subyacentes, las cuales son 
 a su vez interpretables \cite{elhage2022superposition}. Estos paradigmas de 
 aprendizaje \textit{sin supervisión} suelen ser también más eficientes en 
 cuanto al uso de datos que LISTA, que requiere grandes cantidades
@@ -1908,28 +1908,28 @@ las cuales se seleccionan en función de la tarea de interpretación deseada.\fo
 Para simplificar, utilizaremos $h$ para denotar el mapa de 
 características preseleccionado en cuestión, con características de dimensión $D$; dadas $N$ entradas de 
 muestra, sea $\vH \in \bR^{D \times N}$ la matriz completa de características de $h$.
-A continuación, se entrena un autocodificador esparso $f : \bR^D \to \bR^d$, con
+A continuación, se entrena un autocodificador disperso $f : \bR^D \to \bR^d$, con
 un decodificador $g : \bR^d \to \bR^D$, mediante la función de pérdida 
 LASSO \eqref{eq:sparse_dl_lasso}:
 \begin{equation}\label{eq:sae-loss}
     \min_{f, g} \| \vH - g(f(\vH))) \|_F^2 + \lambda \|f(\vH)\|_1 ,
 \end{equation}
-donde el autocodificador esparso $f$ adopta la forma de una red neuronal de una sola capa,
+donde el autocodificador disperso $f$ adopta la forma de una red neuronal de una sola capa,
 es decir, $f(\vh_i) = \sigma(\vW_{\mathrm{enc}}(\vh_i - \vb)
 + \vb_{\mathrm{enc}})$, donde $\sigma(x) = \max \{x, 0\}$ es la función de activación ReLU
 y el decodificador $g$ es lineal, de modo que $g(\vz_i)
 = \vW_{\mathrm{dec}}\vz + \vb$.\footnote{Dado que \(f\) es un operador de
-    esparcificación, lo denotamos de manera análoga al \(f\) utilizado anteriormente, por ejemplo,
+    dispersión, lo denotamos de manera análoga al \(f\) utilizado anteriormente, por ejemplo,
     en LISTA, donde \(f\) denota un algoritmo de optimización para codificar en forma
-    esparsa la entrada. A lo largo del libro, se utilizará \(f\) para referirse a
-    esas transformaciones esparsas o ---en general--- estructuradas, incluidas las
+    dispersa la entrada. A lo largo del libro, se utilizará \(f\) para referirse a
+    esas transformaciones dispersas o ---en general--- estructuradas, incluidas las
     de los \textit{codificadores de redes profundas}
 (\Cref{ch:lossy-compression,ch:deep-networks}).}
 
 El procedimiento de parametrización y entrenamiento \eqref{eq:sae-loss} puede parecer inicialmente
 una aplicación arbitraria del aprendizaje profundo al problema de la codificación
-esparsa, pero en realidad está muy en consonancia con los algoritmos que hemos estudiado
-anteriormente para la codificación esparsa por capas con un diccionario aprendido.
+dispersa, pero en realidad está muy en consonancia con los algoritmos que hemos estudiado
+anteriormente para la codificación dispersa por capas con un diccionario aprendido.
 En particular, repasemos la arquitectura LISTA %
 $\vZ^{L} = f(\vA^L, f(\vA^{L-1}, \cdots, f(\vA^1, \vX) \cdots )$.
 En el caso especial de $L=2$, tenemos
@@ -1937,14 +1937,14 @@ En el caso especial de $L=2$, tenemos
     \vZ^2 = f(\vA^1, \vX)
     =S_{\eta\lambda}\rp{\vZ^{1} - 2\eta(\vA^{1})^{\top}(\vA^1\vZ^{1} - \vX)}.
 \end{equation}
-Supongamos que los códigos esparsos $\vZ$ en cuestión son no negativos, es decir,
+Supongamos que los códigos dispersos $\vZ$ en cuestión son no negativos, es decir,
 que $\vZ \geq \Zero$.\footnote{En el modelo de generación de datos
     \eqref{eq:overcomplete-dl-section-data-model}, un par arbitrario
-    de diccionario y código esparsos $(\vA, \vZ)$ puede sustituirse por uno en el que
+    de diccionario y código dispersos $(\vA, \vZ)$ puede sustituirse por uno en el que
     $\vZ \geq \Zero$ simplemente duplicando el número de columnas en $\vA$, por lo que,
 desde el punto de vista del modelado, se trata de una suposición muy moderada.}
 Entonces (véase el \Cref{example:prox-of-nonnegative-l1}), podemos considerar una arquitectura LISTA equivalente
-obtenida a partir del objetivo de codificación esparsa con una restricción adicional
+obtenida a partir del objetivo de codificación dispersa con una restricción adicional
 de no negatividad sobre $\vZ$ como
 \begin{equation}
     \vZ^2 = f(\vA^1, \vX)
@@ -1962,11 +1962,11 @@ y, tras algunas operaciones algebraicas, expresarlo como
         \right), 0
     }.
 \end{equation}
-Dada la posibilidad de modificar la inicialización del código esparso $\vZ^1$ como
+Dada la posibilidad de modificar la inicialización del código disperso $\vZ^1$ como
 un parámetro aprendible (que, en el marco actual, debe tener todas las columnas
 iguales al mismo vector aprendible), esto adopta la forma de una red neuronal ReLU
-con sesgo aprendible, ¡idéntica al autocodificador esparso $f$!
-Además, para \textit{decodificar} los códigos esparsos aprendidos $\vZ^2$, lo más natural es
+con sesgo aprendible, ¡idéntica al autocodificador disperso $f$!
+Además, para \textit{decodificar} los códigos dispersos aprendidos $\vZ^2$, lo más natural es
 aplicar el diccionario aprendido $\vZ^2 \mapsto \vA^1 \vZ^2$. Entonces, la única
 diferencia entre esto y el decodificador SAE $g$ es el sesgo adicional $\vb$,
 que técnicamente puede absorberse en $\vH$ y $f$ en el objetivo de entrenamiento
@@ -1977,19 +1977,19 @@ el entrenamiento de LISTA con $L=1$ y un objetivo de entrenamiento modificado --
 objetivo LASSO \eqref{eq:sparse_dl_lasso}, que sigue siendo {\em no supervisado}, en lugar 
 de la pérdida de reconstrucción supervisada \eqref{eq:lista-training} utilizada en el método
 LISTA estándar. En concreto, podemos entender la arquitectura SAE a partir de nuestra
-interpretación de la arquitectura LISTA en términos de codificación esparsa por capa, tal 
+interpretación de la arquitectura LISTA en términos de codificación dispersa por capa, tal 
 y como se describe en \eqref{eq:ISTA-update-layerwise}. Esta conexión sugiere una gran variedad de nuevas
 estrategias de diseño para mejorar la metodología de interpretabilidad práctica, muchas de
 las cuales siguen siendo tentadoramente inexploradas. Comenzamos a esbozar 
 algunas conexiones con la metodología más amplia de la autocodificación en 
 el \Cref{ch:consistent-representations}.
 
-\paragraph{¿Codificación esparsa aprendida capa por capa?}
+\paragraph{¿Codificación dispersa aprendida capa por capa?}
 
 En el contexto supervisado, LISTA ofrece un análogo, en red neuronal profunda, de
-la iteración de codificación esparsa, con diccionarios aprendidos por capas, inspirado en
+la iteración de codificación dispersa, con diccionarios aprendidos por capas, inspirado en
 la minimización alternada; incluso, en el contexto no supervisado se puede aplicar la misma metodología
-al aprendizaje, al igual que con los autocodificadores esparsos.
+al aprendizaje, al igual que con los autocodificadores dispersos.
 Pero la relación entre los algoritmos de optimización
 que buscan estructuras de baja dimensión y las arquitecturas de redes profundas es mucho más 
 profunda que eso y sugiere un abanico de arquitecturas de aprendizaje neuronal escalables 
@@ -2001,8 +2001,8 @@ Este esquema reinicializa aleatoriamente el diccionario $\vA_1$ en cada una de e
 Una mejora utiliza en su lugar el «arranque en caliente», en el que el residuo
 se genera utilizando la estimación anterior $\vA_+$ para el diccionario.
 Si consideramos entonces cada actualización ISTA \eqref{eqn:ISTA-update} como una capa y permitimos
-que el diccionario asociado, ahora acoplado a las actualizaciones del código esparso como
-$\vA_\ell$, se actualice con el tiempo, esto da lugar a un esquema de codificación esparsa
+que el diccionario asociado, ahora acoplado a las actualizaciones del código disperso como
+$\vA_\ell$, se actualice con el tiempo, esto da lugar a un esquema de codificación dispersa
 «aprendible por capas»:
 \begin{align}
     & \vZ^{1}
@@ -2083,7 +2083,7 @@ solo podía realizarse en una base distinta de la de Fourier (por ejemplo, las o
 los diccionarios sobrecompletos, solo se puso de relieve tras el trabajo pionero de
 Olshausen y Field \cite{Olshausen1996-ap,Olshausen1997-yv}. Los primeros
 trabajos en este campo establecieron las bases conceptuales y algorítmicas para el aprendizaje
-de diccionarios sobrecompletos de uso esparso, a menudo destinados a representar
+de diccionarios sobrecompletos de uso disperso, a menudo destinados a representar
 imágenes naturales
 \cite{Donoho2001-tl,DonohoD2003-PNAS,Elad2006-yi,Murray2007-cw,aharon2006k,Mairal2014-nq,Gribonval2015-fy}.
 Más tarde, el gran interés teórico que suscitó el problema, al ser
@@ -2152,7 +2152,7 @@ plantean en este capítulo.
 
 La relación que establecimos en la \Cref{sec:mixture-and-dict} entre la
 hipótesis de distribución de la mezcla geométrica de subespacios y la hipótesis del
-diccionario esparso, más conveniente desde el punto de vista analítico, ya ha sido mencionada en trabajos anteriores,
+diccionario disperso, más conveniente desde el punto de vista analítico, ya ha sido mencionada en trabajos anteriores,
 especialmente en aquellos centrados en el análisis de componentes principales generalizado
 y en aplicaciones como la agrupación de subespacios; véase, por ejemplo, el trabajo de \textcite{GPCA}.
 La hipótesis de la mezcla de subespacios seguirá desempeñando un papel importante

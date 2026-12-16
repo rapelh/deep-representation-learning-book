@@ -896,7 +896,7 @@ mezcla de componentes de baja dimensión (subespacios o gaussianas de baja dimen
 como en el análisis de componentes independientes (ICA)
 \cite{Ans-1985}, el aprendizaje de diccionarios (DL), el análisis de componentes principales
 generalizado (GPCA) \cite{Vidal-GPCA} o la clase más general
-de modelos esparsos de baja dimensión que se han estudiado
+de modelos dispersos de baja dimensión que se han estudiado
 extensivamente en los últimos años en campos como el sensado compresivo
 \cite{Wright-Ma-2022}.
 
@@ -1139,15 +1139,15 @@ Hyv\"{a}rinen propuso el método general de \textit{score matching} en 2005
 gaussianas, como en el ICA. Abordaremos este tema con mayor detalle más adelante y
 de nuevo en el \ref{ch:denoising}.
 
-\paragraph{Estructuras esparsas y sensado compresivo.}
+\paragraph{Estructuras dispersas y sensado compresivo.}
 Si \(p\) en \eqref{eqn:ICA-modes} es muy pequeño, la probabilidad de que
 cualquier componente sea distinto de cero es baja. En este caso, decimos que \(\vx\) es
-un vector generado de manera esparsa y que se concentra en una unión de subespacios lineales
+un vector generado de manera dispersa y que se concentra en una unión de subespacios lineales
 cuya dimensión es \(k = p \cdot d\). Podríamos, por tanto, ampliar el modelo ICA
 a una familia más general de estructuras de baja dimensión conocidas como
-modelos esparsos.
+modelos dispersos.
 
-Un modelo \(k\)-esparso es el conjunto de todos los \textit{vectores \(k\)-esparsos}:
+Un modelo \(k\)-disperso es el conjunto de todos los \textit{vectores \(k\)-dispersos}:
 \begin{equation}
     \cZ = \{\vz \in \R^{n} \mid \|\vz\|_{0} \leq k\},
 \end{equation}
@@ -1155,7 +1155,7 @@ donde \(\|\cdot\|_{0}\) cuenta el número de entradas distintas de cero. En cons
 \(\cZ\) es la unión de todos los subespacios de dimensión \(k\) alineados con
 los ejes de coordenadas, tal como se ilustra en la \Cref{fig:mixture-models}
 (a la izquierda). Un problema fundamental en el procesamiento de señales y en estadística consiste en
-recuperar un vector esparso \(\vz\) a partir de sus observaciones lineales
+recuperar un vector disperso \(\vz\) a partir de sus observaciones lineales
 \begin{equation}
     \vx = \vA \vz + \vepsilon, \quad \vA \in \R^{m\times n},
     \label{eqn:sparse-model}
@@ -1173,15 +1173,15 @@ principios de la década de 2000, cuando matemáticos como David Donoho, Emmanue
 Candés y Terence Tao
 \cite{donoho2005neighborly,Candes2005,CandesE2005-IT} establecieron un
 marco teórico riguroso que caracteriza las condiciones precisas
-bajo las cuales el problema de la recuperación esparsa puede resolverse de manera efectiva y
+bajo las cuales el problema de la recuperación dispersa puede resolverse de manera efectiva y
 eficiente mediante la minimización convexa de \(\ell^{1}\):
 \begin{equation}
     \min \|\vz\|_{1} \quad \text{subject to} \quad \|\vx -
     \vA\vz\|_{2} \leq \epsilon,
 \end{equation}
-donde \(\|\cdot\|_{1}\) es la norma \(\ell^{1}\) que promueve la esparcidad
+donde \(\|\cdot\|_{1}\) es la norma \(\ell^{1}\) que promueve la dispersión
 de un vector y \(\epsilon\) es una constante pequeña. Cualquier solución genera
-una (auto)codificación esparsa
+una (auto)codificación dispersa
 \begin{equation}
     \vx \xrightarrow{\hspace{2mm} \cE \hspace{2mm}} \vz
     \xrightarrow{\hspace{2mm} \vA \hspace{2mm}} \hat{\vx}.
@@ -1189,8 +1189,8 @@ una (auto)codificación esparsa
 \end{equation}
 Describiremos dicho algoritmo (y, por lo tanto, dicha correspondencia) en el
 \Cref{ch:classic-models}, revelando conexiones fundamentales entre la codificación
-esparsa y el aprendizaje profundo.\footnote{Ya en 2010 se señalaron similitudes 
-    entre los algoritmos de codificación esparsa
+dispersa y el aprendizaje profundo.\footnote{Ya en 2010 se señalaron similitudes 
+    entre los algoritmos de codificación dispersa
     y las redes profundas
 \cite{gregor2010learning}.}
 
@@ -1223,7 +1223,7 @@ sabemos que ambos enfoques comparten un objetivo común: la búsqueda
 de estructuras de baja dimensión en espacios de alta dimensión.
 
 \paragraph{Aprendizaje de diccionarios.}
-Desde el punto de vista conceptual, surge un problema aún más complejo que el de la codificación esparsa
+Desde el punto de vista conceptual, surge un problema aún más complejo que el de la codificación dispersa
 \eqref{eqn:sparse-model} cuando la matriz de observación \(\vA\)
 es desconocida y debe aprenderse a partir de un conjunto de observaciones, posiblemente ruidosas
 \(\vX = [\vx_{1}, \vx_{2}, \ldots, \vx_{n}]\):
@@ -1234,11 +1234,11 @@ es desconocida y debe aprenderse a partir de un conjunto de observaciones, posib
 Aquí solo se nos da \(\vX\), no el correspondiente \(\vZ =
 [\vz_{1}, \vz_{2}, \ldots, \vz_{n}]\) ni el término de ruido \(\vE =
 [\vepsilon_{1}, \vepsilon_{2}, \ldots, \vepsilon_{n}]\), salvo que
-se sabe que los \(\vz_{i}\) son esparsos. Este es el
+se sabe que los \(\vz_{i}\) son dispersos. Este es el
 \textit{problema del aprendizaje de diccionarios}, que generaliza el problema del ICA
 \eqref{eqn:ICA-model} comentado anteriormente. En otras palabras,
 dado que la distribución de los datos \(\vX\) es la imagen de una
-distribución esparsa estándar \(\vZ\) bajo una transformación lineal
+distribución dispersa estándar \(\vZ\) bajo una transformación lineal
 \(\vA\), deseamos aprender tanto \(\vA\) como su mapeo «inverso»
 \(\cE\) para obtener un autocodificador:
 \begin{equation}
@@ -1778,7 +1778,7 @@ datos \(\vX\) y codificarla en una representación específica para cada tarea
 \(\vZ\) (supongamos que \(\vZ\) denota las etiquetas de clase en tareas de clasificación
     \footnote{Esta es una notación muy atípica para las etiquetas --- la
         notación habitual es \(\vy\) --- pero resulta útil para nuestros propósitos
-        considerar las etiquetas como representaciones muy comprimidas y esparsas de
+        considerar las etiquetas como representaciones muy comprimidas y dispersas de
         los datos. Véase el \Cref{example:image_classification_feature_learning}
 para más detalles.}):
 \begin{equation}

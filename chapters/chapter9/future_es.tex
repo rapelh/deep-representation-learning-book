@@ -181,7 +181,7 @@ todos los parámetros del modelo de manera simultánea (mediante BP).
 El marco fundamentado y el enfoque que se exponen en este libro pueden servirnos de guía
 para descubrir esas nuevas arquitecturas de optimización y mecanismos de aprendizaje. Estas nuevas
 arquitecturas y mecanismos deberían permitir el aprendizaje continuo en línea
-y deberían poder actualizarse mediante una optimización, altamente localizada y esparsa, 
+y deberían poder actualizarse mediante una optimización, altamente localizada y dispersa, 
 hacia adelante o hacia atrás.\footnote{Para aprender una distribución, una
     instanciación sencilla de estas propiedades deseadas se da en el caso más simple del
     PCA, con el método de PCA en línea presentado en el
@@ -206,7 +206,7 @@ Tal como nos ha enseñado la neurociencia, la corteza de nuestro cerebro
 está formada por decenas de miles de columnas corticales
 \citep{Hawkins-2021}. Todas las columnas corticales tienen estructuras
 físicas y ---por tanto--- probablemente funciones similares. Son altamente paralelas y están distribuidas,
-aunque están interconectadas en forma esparsa. Por lo tanto, creemos que para desarrollar un
+aunque están interconectadas en forma dispersa. Por lo tanto, creemos que para desarrollar un
 sistema más eficiente y escalable para lograr representaciones más estructuradas (una memoria) del mundo, debemos considerar
 arquitecturas que emulen las de la corteza. La \Cref{fig:loops}
 muestra una arquitectura hipotética de este tipo: un sistema masivamente distribuido y
@@ -221,7 +221,7 @@ proyecciones de datos de cada modalidad sensorial. Nuestro análisis en la
 \Cref{ch:conditional-inference} sugiere que dicha detección
 y aprendizaje paralelos de una distribución de baja dimensión en un espacio de alta dimensión son teóricamente
 posibles. Luego se pueden entrenar autocodificadores de nivel superior (con pérdida) basándose
-en las salidas de los de nivel inferior para desarrollar «abstracciones» más esparsas ---incluso discretas--- y
+en las salidas de los de nivel inferior para desarrollar «abstracciones» más dispersas ---incluso discretas--- y
 de nivel más alto, tales como el lenguaje, que las representaciones aprendidas por los niveles inferiores.
 
 La arquitectura de sistemas distribuida, jerárquica y de bucle cerrado ilustrada en 

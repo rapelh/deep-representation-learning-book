@@ -56,7 +56,7 @@ en una amplia gama de datos y aplicaciones. Una red neuronal
 puede aprender características o representaciones efectivas para aplicaciones aguas abajo.
 Por ejemplo, una red neuronal profunda entrenada $f(\cdot,
 \bm \theta)$ puede aplicarse para mapear imágenes a vectores de características, es
-decir, $\bm{z}_i = f(\bm{x}_i,\bm \theta)$, mientras que se puede entrenar un clasificador lineal
+decir, $\bm{z}_i = f(\bm{x}_i,\bm \theta)$, y es posible entrenar un clasificador lineal
 a partir de dichas representaciones $\{\bm{z}_i\}$. Un
 avance notable es AlexNet~\cite{krizhevsky2012imagenet}, una red neuronal
 convolucional profunda entrenada con más de un millón de imágenes
@@ -64,9 +64,9 @@ naturales, que superó (en tareas de predicción) a todos los enfoques
 anteriores basados en características definidas manualmente. Una de las diferencias clave
 entre AlexNet y los enfoques anteriores es que el
 primero \textit{aprende los parámetros de la transformación no lineal a partir de
-enormes cantidades de datos} entrenando mediante retropropagación (BP)
-\cite{Back-Prop}, tal como se detalla en la Sección \ref{app:BP-section} del
-\Cref{app:optimization}.
+enormes cantidades de datos} entrenándose mediante retropropagación (BP)
+\cite{Back-Prop}, como se detalla en la Sección \ref{app:BP-section} del
+Apéndice \ref{app:optimization}.
 
 En la práctica corriente posterior, se modela el mapeo $f$ con otras
 redes neuronales artificiales profundas diseñadas empíricamente y se aprenden los
@@ -79,7 +79,7 @@ Arquitecturas de red como VGG \cite{simonyan2014very}, ResNet
 \cite{LSTM}, Transformer \cite{vaswani2017attention} y mezclas
 de expertos (MoE) \cite{MoE,Fedus-2022}, etc., han seguido ampliando
 los límites del rendimiento. Como parte del esfuerzo por mejorar el
-rendimiento de las redes profundas, se ha examinado empíricamente casi todas las componentes de las redes
+desempeño de las redes profundas, se ha examinado empíricamente casi todas las componentes de las redes
 y se han propuesto diversas revisiones y mejoras. No se limitan a funciones de activación no lineales
 \cite{maas2013rectifier,klambauer2017self,xu2015empirical,nwankpa2018activation},
 conexiones de salto \cite{ronneberger2015u,he2016deep}, normalizaciones
@@ -95,7 +95,7 @@ a gran escala, como ''Neural Architecture Search'' (Búsqueda de Arquitectura Ne
 Aprender)\cite{andrychowicz2016learning}.
 
 A pesar de la amplia aplicación de las redes neuronales profundas, no está claro
-cuáles son los principios de diseño subyacentes de una red construida de este modo.
+cuáles son los principios de diseño subyacentes a una red construida de este modo.
 En particular, no está claro qué función matemática desempeña cada
 capa de la red. En este capítulo, basándonos en los resultados
 de los capítulos anteriores, desarrollamos un marco teórico fundamentado en principios que
@@ -125,7 +125,7 @@ que modela todos los datos como una gran
 distribución gaussiana.\footnote{que hemos visto en el capítulo anterior como una
 opción concreta de interpretación del conjunto de datos muestreado.} En
 particular, si \textit{utilizamos una mezcla de gaussianas
-    (subespacios)\footnote{que hemos estudiado a fondo en el capítulo
+    (o subespacios)\footnote{que hemos estudiado a fondo en el capítulo
     anterior} como distribuciones prototípicas para aproximar la distribución no lineal
 que nos interesa}, entonces podemos medir de manera eficiente la tasa de codificación
 de dicha representación utilizando la (suma de las) funciones de tasa-distorsión
@@ -138,10 +138,10 @@ maximizar esta ganancia de información, también conocida como el objetivo de r
 
 Como veremos en este capítulo, una vez que el objetivo del aprendizaje de representaciones
 queda claro, la función de una red neuronal profunda consiste precisamente en
-ayudar a optimizar ese objetivo de modo iterativo. Cada capa de una red neuronal profunda
-puede derivarse en forma natural como un paso de optimización iterativo destinado a
+ayudar a optimizar ese objetivo de manera iterativa. Cada capa de una red neuronal profunda
+puede derivarse en forma natural como un paso iterativo de optimización destinado a
 maximizar de manera incremental la ganancia de información, incluyendo las populares
-arquitecturas de ResNet, CNN y Transformadores, así como otras variantes más
+arquitecturas de ResNet, CNN y Transformers, así como otras variantes más
 avanzadas. En particular, este capítulo tiene como objetivo responder a las
 siguientes preguntas sobre las redes profundas:
 \begin{itemize}
@@ -164,8 +164,8 @@ desenrollada}\label{sec:chap4-white-box-model-via-unrolling}
 Ahora bien, si estamos de acuerdo en que maximizar la reducción de tasa o la ganancia de información
 conduce a la representación deseada, tal como se analizó en la
 \Cref{sec:chap4-representation-learning-problem}, la pregunta que queda por resolver
-es cómo construir y aprender un mapeo (no lineal) desde los
-datos $\X$ hacia la representación óptima $\Z^*$. Esto implica
+es cómo construir y aprender un mapeo (no lineal) de los
+datos $\X$ a la representación óptima $\Z^*$. Esto implica
 diseñar una arquitectura de red y un algoritmo de aprendizaje que puedan
 captar de manera eficaz las estructuras subyacentes de los datos y
 materializar fielmente la representación óptima.
@@ -183,7 +183,7 @@ ResNet, para implementar $f(\x, \bm \theta)$. Como hemos visto en el
 razonable en la práctica. No obstante, siguen existiendo varios problemas sin resolver
 al adoptar una red profunda arbitraria. Aunque la
 representación de características aprendida es ahora más interpretable, la red
-en sí misma sigue {\em sin} serlo. No está claro por qué cualquier red de «black-box»
+en sí misma sigue {\em sin} serlo. No está claro por qué cualquier red de «\textit{black-box}»
 elegida es capaz siquiera de optimizar el objetivo MCR$^2$ deseado. Los
 buenos resultados empíricos (por ejemplo, con una ResNet) no justifican necesariamente
 la elección concreta de arquitecturas y operadores de la red: 
@@ -196,7 +196,7 @@ En este capítulo, demostramos que el uso del ascenso por gradiente para maximiz
 reducción de la tasa $\Delta R_{\epsilon}(\Z \mid \bm \Pi)$, tal como se define en
 \eqref{eqn:maximal-rate-reduction}, conduce de manera natural a una red profunda transparente tipo \textit{white-box}
 que realiza el mapeo deseado. Todas las capas de la red, los operadores lineales y no lineales, 
-así como los parámetros se {\em construyen explícitamente en un esquema puramente de 
+así como los parámetros se {\em construyen explícitamente en un esquema de 
 propagación puramente hacia adelante}. Además, estas
 arquitecturas de red se asemejan a las redes profundas existentes diseñadas
 empíricamente, lo que proporciona justificaciones fundamentadas para su diseño.
@@ -219,8 +219,8 @@ maximice el siguiente objetivo de reducción de la tasa de codificación (véase
                 \log\det\Big(\I + {\alpha_{k}} \Z \bm{\Pi}_{k} \Z^{\top}
     \Big)}_{R_{\epsilon}^c(\Z \mid \bm \Pi)}\)},
 \end{equation}
-donde $\epsilon > 0$ es un error de cuantización prescrito y denotamos
-por brevedad\footnote{Obsérvese que utilizamos una notación ligeramente simplificada
+donde $\epsilon > 0$ es un error de cuantización prescrito y 
+por brevedad denotamos\footnote{Obsérvese que utilizamos una notación ligeramente simplificada
 en comparación con el \Cref{ch:denoising}.}
 \begin{equation}
     \alpha \doteq \frac{d}{N\epsilon^2}, \quad \alpha_{k} \doteq
@@ -229,7 +229,7 @@ en comparación con el \Cref{ch:denoising}.}
     = 1,\ldots, K.
 \end{equation}
 
-La pregunta se colapsa, en realidad, a si existe una forma {\em
+La pregunta se reduce, en realidad, a si existe una forma {\em
 constructiva} de encontrar una aplicación continua de este tipo $f(\cdot,\bm
 \theta)$ de $\bm x$ a $\bm z$. Para ello, consideremos
 la maximización incremental del objetivo $\Delta R_{\epsilon}$ como una
@@ -578,7 +578,7 @@ ilustrarse mediante un diagrama en la \Cref{fig:arch-ReduNet}(a).
 \end{algorithm}
 
 \paragraph{Red profunda para optimizar la reducción de tasa} Obsérvese que
-el incremento está construido para emular el ascenso de gradiente para la
+el incremento se ha construido con el fin de emular el ascenso de gradiente para la
 reducción de tasa $\Delta R_\epsilon$. Por lo tanto, al transformar las
 características en forma iterativa mediante el proceso anterior, esperamos que la
 reducción de tasa aumente, como veremos en la sección experimental.
@@ -598,7 +598,7 @@ capa tiene la estructura que se muestra en la \Cref{fig:arch-ReduNet} a la izqui
     \dots, \bm{C}^{\ell}_{K} \z^{\ell}]\big).
 \end{align}
 Dado que esta red profunda se deriva de la maximización de la tasa
-de \textbf{de redu}cción, la denominamos \textbf{ReduNet}. Al comparar
+de \textbf{redu}cción, la denominamos \textbf{ReduNet}. Al comparar
 la arquitectura de ReduNet con las de redes populares diseñadas empíricamente,
 \textbf{ResNet} y \textbf{ResNeXt}, tal como se muestra en la
 \Cref{fig:arch-ReduNet}, la similitud resulta casi inquietante.
@@ -613,13 +613,13 @@ entrenado para cada clase de objetos.
     \hspace{5mm}
     \includegraphics[width=0.45\linewidth]{\toplevelprefix/chapters/chapter5/figs/switched-transformer_es.png}
     \caption{Izquierda: una red profunda de mezcla de expertos (MoE)
-        \cite{MoE}. Derecha: un Switch Transformer que fomenta la esparcidad
+        \cite{MoE}. Derecha: un Switch Transformer que fomenta la dispersión
     \cite{Fedus-2022}, utilizado para implementar MoE con 1,7 billones de parámetros.}
     \label{fig:enter-label}
 \end{figure}
 
-Resumimos el entrenamiento y la evaluación de ReduNet en 
-\Cref{alg:redunet_training} y \Cref{alg:redunet_evaluation},
+Resumimos el entrenamiento y la evaluación de ReduNet en el
+\Cref{alg:redunet_training} y en el \Cref{alg:redunet_evaluation},
 respectivamente. Nótese que todos los parámetros de la red se
 construyen explícitamente capa por capa siguiendo un esquema de {\em propagación hacia adelante}.
 ¡Esta construcción no requiere retropropagación! Las características así 
@@ -683,14 +683,14 @@ un clasificador de subespacio más cercano.
     Hacemos esto únicamente para demostrar que nuestro enfoque conduce a
     redes profundas estables incluso con miles de capas.
     En la práctica, puede que no sean necesarias miles de capas y se puede
-    detener el proceso cuando la incorporación de nuevas capas empiece a dar resultados cada vez menores.
+    detener el proceso cuando la incorporación de nuevas capas empiece a dar mejoras cada vez menores.
     Para este ejemplo, bastan unas doscientas capas.
     Por lo tanto, el objetivo de optimización bien definido proporciona un criterio natural
     para determinar la profundidad necesaria de la red.
 
     Como se muestra en la \Cref{fig:redu-3d-gaussian-diagram}, podemos observar
     que, tras la aplicación del mapeo $f(\cdot, \theta)$, las muestras de la
-    misma clase se comprimen en gran medida y convergen en un único grupo (\textit{clúster}),
+    misma clase se comprimen en gran medida, convergiendo en un único grupo (\textit{clúster}),
     y que el ángulo entre dos grupos diferentes es aproximadamente
     $\pi/2$, lo cual concuerda adecuadamente con la solución óptima
     $\Z^{\star}$ de la pérdida MCR$^2$ en $\mathbb{S}^2$.
@@ -739,7 +739,7 @@ un clasificador de subespacio más cercano.
 
 \end{example}
 
-\subsection{Redes convolucionales a partir de la reducción invriante de tasa}\label{sec:shift-invariant}
+\subsection{Redes convolucionales a partir de la reducción invariante de tasa}\label{sec:shift-invariant}
 
 En la sección anterior, derivamos la arquitectura por capas de una
 red profunda, la ReduNet, utilizando la optimización desenrollada para el objetivo
@@ -929,7 +929,7 @@ Gracias a las propiedades de los datos, ReduNet ha adoptado la forma
 de una red convolucional, {\em ¡sin necesidad de elegir explícitamente
 esta estructura!}
 
-\paragraph{Un compromiso fundamental entre invariancia y esparcidad.}
+\paragraph{Un compromiso fundamental entre invariancia y dispersión.}
 Sin embargo, hay un problema: en general, el conjunto de todas las
 permutaciones circulares de un vector $\z$ da lugar a una matriz de rango completo. Es decir, las
 $d$ características «aumentadas» asociadas a cada muestra (y, por lo tanto, a cada
@@ -996,54 +996,54 @@ a la misma clase.}
     \centerline{
     \includegraphics[width=0.9\textwidth]{\toplevelprefix/chapters/chapter5/figs/sparse-representation_es.pdf}}
     \caption{Cada señal de entrada $\bm x$ (en este caso, una imagen) puede
-        representarse como una superposición de convoluciones esparsas con
+        representarse como una superposición de convoluciones dispersas con
     múltiples núcleos $\bm d_c$ en un diccionario $\bm D$.}
     \label{fig:multi-channel-sparse-representation}
 \end{figure}
 Una manera de resolver este conflicto consiste en aprovechar una
-estructura adicional dentro de cada clase, en forma de {\em esparcidad}: las señales
+estructura adicional dentro de cada clase, en forma de {\em dispersión}: las señales
 dentro de cada clase no se generan como una superposición lineal
-arbitraria de ciertos átomos (o motivos) básicos, sino únicamente como combinaciones {\em esparsas}
+arbitraria de ciertos átomos (o motivos) básicos, sino únicamente como combinaciones {\em dispersas}
 de estos y sus versiones desplazadas, tal como se muestra en la
 \Cref{fig:multi-channel-sparse-representation}. Más concretamente, sea
 $\bm D_k = [\bm d_{k,1}, \ldots, \bm d_{k,c}]$ una matriz con un
 conjunto de átomos asociados a la clase $k$, también conocido como
-diccionario; entonces, cada señal $\x$ de esta clase se genera de forma esparsa como:
+diccionario; entonces, cada señal $\x$ de esta clase se genera de forma dispersa como:
 \begin{equation}
     \x = \bm d_{k,1} \circledast z_1 + \ldots + \bm d_{k,c}
     \circledast z_c = \circm(\bm{D}_k)\z,
 \end{equation}
-para algún vector esparso $\z$. Las señales de las diferentes clases se
+para algún vector disperso $\z$. Las señales de las diferentes clases se
 generan entonces mediante diccionarios distintos cuyos átomos (o motivos) son
 incoherentes entre sí. Debido a esta incoherencia, es poco probable que las señales de una clase
-sean representadas en forma esparsa por átomos de cualquier otra clase.
+sean representadas en forma dispersa por átomos de cualquier otra clase.
 Por lo tanto, todas las señales pueden representarse como
 \begin{equation}
     \x = \big[\circm(\bm{D}_1), \circm(\bm{D}_2), \ldots,
     \circm(\bm{D}_K)\big] \bar \z,
 \end{equation}
-donde $\bar \z$ es un vector esparso.\footnote{Cabe señalar que desde hace tiempo se han propuesto y utilizado modelos similares de representación esparsa
+donde $\bar \z$ es un vector disperso.\footnote{Cabe señalar que desde hace tiempo se han propuesto y utilizado modelos similares de representación dispersa
     con fines de clasificación en aplicaciones como el reconocimiento facial,
     demostrando una eficacia excelente
-    \cite{Wright:2009,wagner2012toward}. Recientemente, el modelo de codificación esparsa convolucional
+    \cite{Wright:2009,wagner2012toward}. Recientemente, el modelo de codificación dispersa convolucional
     ha sido propuesto por \cite{papyan2017convolutional} como un
     marco para interpretar las estructuras de las redes convolucionales 
 profundas.} Existe una amplia bibliografía sobre cómo aprender los
-diccionarios esparcificadores más compactos y óptimos a partir de datos de muestra, por ejemplo,
+diccionarios dispersores más compactos y óptimos a partir de datos de muestra, por ejemplo,
 \cite{li2019multichannel,qu2019nonconvex}, y posteriormente resolver el
-problema inverso y calcular el código esparso asociado $\z$ o $\bar
+problema inverso y calcular el código disperso asociado $\z$ o $\bar
 \z$. Estudios recientes de \cite{qu2020nonconvex,Qu2020Geometric} incluso
-demuestran que, en condiciones generales, el problema del aprendizaje de diccionarios convolucionales
+demuestran que, bajo condiciones amplias, el problema del aprendizaje de diccionarios convolucionales
 puede resolverse de manera eficaz y eficiente.
 
 No obstante, para tareas como la clasificación, no nos
 interesa necesariamente el diccionario óptimo exacto ni el
-código esparso exacto para cada señal individual. Lo que nos
-interesa principalmente es que, en conjunto, el conjunto de códigos esparsos de cada clase sea
+código disperso exacto para cada señal individual. Lo que nos
+interesa principalmente es que, colectivamente, el conjunto de códigos dispersos de cada clase sea
 suficientemente separable del conjunto de las demás clases. Bajo el
-supuesto del modelo generativo esparso, si los núcleos de convolución
+supuesto del modelo generativo disperso, si los núcleos de convolución
 $\{\bm k_c\}_{c=1}^C$  se ajustan bien a la «transpuesta» o
-«inversa» de los diccionarios esparcificadores anteriores $\bm D = [\bm D_1,
+«inversa» de los diccionarios dispersores anteriores $\bm D = [\bm D_1,
 \ldots, \bm D_K]$, también conocidos como los {\em filtros de análisis}
 \cite{Cosparse-Nam,Analysis-Filter}, las señales de una clase solo
 tendrán respuestas altas a un pequeño subconjunto de esos filtros y respuestas bajas
@@ -1071,14 +1071,14 @@ de baja dimensión (incluida la separabilidad) de los datos
 \begin{figure}[t]
     \centerline{
     \includegraphics[width=0.95\textwidth]{\toplevelprefix/chapters/chapter5/figs/sparse-lifting_es.pdf}}
-    \caption{Estimación del código esparso $\bar{\bm z}$ de una señal de entrada
+    \caption{Estimación del código disperso $\bar{\bm z}$ de una señal de entrada
         $\bm x$ (en este caso, una imagen) mediante convoluciones con
-    múltiples núcleos $\bm k_c$ y, a continuación, la esparcificación.}
+    múltiples núcleos $\bm k_c$ y, a continuación, la dispersión.}
     \label{fig:multi-channel-sparse-lifting}
 \end{figure}
-Las respuestas multicanal $\bar \z$ deben ser esparsas. Por lo tanto, para
-aproximar el código esparso $\bar \z$, podemos aplicar un \textit{umbral no lineal 
-elemento por elemento que promueva la esparcidad}, por ejemplo, $\bm \tau(\cdot)$, a
+Las respuestas multicanal $\bar \z$ deben ser dispersas. Por lo tanto, para
+aproximar el código disperso $\bar \z$, podemos aplicar un \textit{umbral no lineal 
+elemento por elemento que promueva la dispersión}, por ejemplo, $\bm \tau(\cdot)$, a
 las salidas del filtro anterior, estableciendo que las respuestas bajas (por ejemplo, 
 con valor absoluto inferior a $\epsilon$) o negativas sean cero:
 \begin{equation}
@@ -1088,11 +1088,11 @@ con valor absoluto inferior a $\epsilon$) o negativas sean cero:
 \end{equation}
 La \Cref{fig:multi-channel-sparse-lifting} ilustra las ideas básicas.
 Se puede consultar \cite{Analysis-Filter} para un estudio más sistemático
-sobre el diseño del operador de umbralización esparcificante. Sin embargo,
-aquí no nos interesa tanto obtener los mejores códigos esparsos,
+sobre el diseño del operador de umbralización dispersora. Sin embargo,
+aquí no nos interesa tanto obtener los mejores códigos dispersos,
 basta con que los códigos sean suficientemente separables. Por lo tanto, el operador no lineal
 $\bm \tau$ puede ser simplemente un umbral blando o una función ReLU.
-Se puede suponer que estas características presumiblemente esparsas $\bar \z$ se encuentran en una
+Se puede suponer que estas características presumiblemente dispersas $\bar \z$ se encuentran en una
 subvariedad (no lineal) de dimensión inferior de $\mathbb{R}^{dC}$, la cual
 puede linealizarse y separarse de las otras clases mediante capas
 ReduNet posteriores, como se ilustra más adelante en la \Cref{fig:learn-to-classify-diagram}.
@@ -1173,18 +1173,18 @@ datos darían lugar a convoluciones separables en profundidad.}
 A partir de la derivación anterior, observamos que, para encontrar una
 representación lineal discriminante (LDR) para múltiples clases de
 señales o imágenes que sea invariante ante traslaciones, la codificación
-esparsa, una arquitectura multicapa con convoluciones multicanal, diferentes
+dispersa, una arquitectura multicapa con convoluciones multicanal, diferentes
 funciones de activación no lineales y el cálculo del espectro se convierten en componentes {\em
 necesarios} para alcanzar el objetivo de manera eficaz y
 eficiente. La \Cref{fig:learn-to-classify-diagram} ilustra el
 proceso general de aprendizaje de dicha representación mediante la reducción invariante de tasas 
-sobre los códigos esparsos de entrada.
+sobre los códigos dispersos de entrada.
 
 \begin{figure}[t]
     \centering
     \includegraphics[width=0.98\linewidth]{\toplevelprefix/chapters/chapter5/figs/learn_to_classify_diagram_updated_es.png}
     \caption{El proceso general para clasificar señales multiclase
-        con invariancia al desplazamiento: elevación multicanal, codificación esparsa,
+        con invariancia al desplazamiento: elevación multicanal, codificación dispersa,
         seguida de una ReduNet de convolución multicanal para la reducción de tasa
         invariante. Estas componentes son {\em necesarias} para
         mapear señales multiclase invariantes al desplazamiento a subespacios incoherentes (lineales)
@@ -1303,7 +1303,7 @@ Como hemos visto en la sección anterior, utilizamos el problema de la
 clasificación para ofrecer una interpretación rigurosa de las principales
 características arquitectónicas de redes profundas populares como la
 ResNet y las CNN: cada capa de estas redes puede considerarse como
-una imitación de un paso de gradiente que aumenta el objetivo de
+una imitación de un paso de gradiente que amplía el objetivo de
 reducción de tasa (o ganancia de información). Esta perspectiva también lleva a un
 hecho algo sorprendente: los parámetros y operadores  de las
 capas de una red tan profunda, la ReduNet, pueden calcularse mediante una propagación 
@@ -1331,7 +1331,7 @@ de reducción de ruido que hemos visto en el capítulo anterior.
 Además, la arquitectura resultante se asemeja a la popular
 arquitectura de Transformer.
 
-\subsection{Optimización desenrollada para la reducción esparsa de la tasa de codificación}
+\subsection{Optimización desenrollada para la reducción dispersa de la tasa de codificación}
 
 En los últimos años, a medida que la cantidad y la calidad de los datos
 disponibles para entrenar redes profundas han aumentado de manera espectacular,
@@ -1350,11 +1350,11 @@ contexto del marco de reducción de tasa, la falta de etiquetas para cada token)
 Formalmente, sea \(\X = \mat{\x_{1}, \dots, \x_{N}} \in \bR^{D \times
 N}\) un conjunto de variables aleatorias que representan nuestra fuente de datos. En tareas de visión,
 cada \(\x_{i} \in \bR^{D}\) se interpreta como un
-\textit{token}, que suele corresponder a un fragmento de imagen. En
+\textit{token}, que suele corresponder a un fragmento de imagen (parche). En
 tareas de lenguaje, cada \(\x_{i} \in \bR^{D}\) se interpreta como una
 \textit{incrustación de token}, es decir, una representación vectorial continua de
 un token discreto, como una palabra o subpalabra.\footnote{Con un ligero
-    desvío terminológico, a lo largo de este capítulo nos referiremos tanto a los tokens discretos como a sus
+    abuso terminológico, a lo largo de este capítulo nos referiremos tanto a los tokens discretos como a sus
     \textit{embeddings} asociados simplemente como «tokens» por
 conveniencia.}  %
 Los \(\x_{i}\) pueden tener estructuras de correlación arbitrarias. Utilizamos
@@ -1368,7 +1368,7 @@ las variables aleatorias que definen nuestras representaciones, donde \(\z_{i}
     secuencia de {\em tokens}. Un token es una unidad básica de información
     derivada de la entrada cruda: en el procesamiento del lenguaje natural,
     los tokens suelen ser palabras o subpalabras; en la visión artificial,
-    corresponden a fragmentos de imagen (parches); y en otras modalidades, pueden
+    corresponden a fragmentos de imagen (parches); y en otras modalidades pueden
     representar pasos de tiempo, ubicaciones espaciales u otras unidades
     específicas del dominio. Un {\em \textit{embedding} de token} es una representación vectorial continua
     de un token que sirve como entrada para un
@@ -1472,12 +1472,12 @@ del libro de códigos $\bm U_{[K]}$, que se expresa como
     los modelos de Transformer se encuentran en subespacios lineales de baja dimensión que
     codifican características semánticas. De manera similar, la hipótesis de la superposición
     sugiere que estas representaciones pueden expresarse aproximadamente 
-    como una combinación lineal esparsa de estos vectores de características. Como veremos en
+    como una combinación lineal dispersa de estos vectores de características. Como veremos en
     la \Cref{fig:crate_segmentation_specialization} más adelante en este
     capítulo, la base del subespacio $\bm U_k$ puede interpretarse como un conjunto
     de características semánticas, donde cada característica corresponde a un
     aspecto específico del significado del token. Las representaciones de los tokens se
-    expresan entonces, aproximadamente, como combinaciones lineales esparsas de
+    expresan entonces, aproximadamente, como combinaciones lineales dispersas de
     estas bases del subespacio, capturando las componentes semánticas esenciales
     del token e ignorando las dimensiones irrelevantes.
 \end{remark}
@@ -1486,7 +1486,7 @@ del libro de códigos $\bm U_{[K]}$, que se expresa como
     \centering
     \includegraphics[width=0.95\textwidth]{\toplevelprefix/chapters/chapter5/figs/coding-transform.png}
     \caption{ \small\textbf{Comparación de tres conjuntos de
-        representaciones mediante la reducción de tasa y la esparcidad.} Cada $S_i$
+        representaciones mediante la reducción de tasa y la dispersión.} Cada $S_i$
         representa un subespacio lineal y el número de bolas azules
         representa la diferencia entre las tasas de codificación $\Delta
         R_{\epsilon}(\vZ \mid \vU_{[K]}) = R_\epsilon(\vZ) -
@@ -1494,17 +1494,17 @@ del libro de códigos $\bm U_{[K]}$, que se expresa como
     \label{fig:sparse-rate-reduction-diagram}
 \end{figure}
 
-\paragraph{Reducción esparsa de la tasa de codificación.} Tenga en cuenta que el objetivo de reducción de tasa
+\paragraph{Reducción dispersa de la tasa de codificación.} Tengamos en cuenta que el objetivo de reducción de tasa
 \eqref{eq:rate reduction} es invariante ante rotaciones conjuntas arbitrarias
 de las representaciones y los subespacios. En particular,
 la optimización del objetivo de reducción de tasa puede no conducir en forma natural a
-representaciones alineadas con los ejes (es decir, \textit{esparsas}). {Por ejemplo,
+representaciones alineadas con los ejes (es decir, \textit{dispersas}). {Por ejemplo,
     considere los tres conjuntos de representaciones aprendidas en la
     \Cref{fig:sparse-rate-reduction-diagram}. La reducción de la tasa de codificación aumenta
 de (a) a (b), pero como es invariante ante rotaciones, se mantiene igual
 de (b) a (c).} Por lo tanto, nos gustaría transformar las representaciones (y sus subespacios
 de soporte) de tal manera que las representaciones $\vZ$ acaben siendo
-esparsas\footnote{Concretamente, con pocas entradas distintas de cero.} con respecto
+dispersas\footnote{Concretamente, con pocas entradas distintas de cero.} con respecto
 a las coordenadas estándar del espacio de representaciones resultante {como
 en la \Cref{fig:sparse-rate-reduction-diagram}(c)}. 
 Desde el punto de vista computacional, podríamos combinar los dos objetivos anteriores en un único
@@ -1515,14 +1515,14 @@ objetivo de optimización:
     \label{eq:sparse-rr}
 \end{equation}
 donde $\mathcal{F}$ denota una clase general de funciones y la norma $\ell_0$
-$\|\Z\|_0$ promueve la esparcidad de las representaciones finales de tokens
+$\|\Z\|_0$ promueve la dispersión de las representaciones finales de tokens
 \(\Z = f(\X)\).%
 
 En la práctica, la norma $\ell_0$ suele relajarse a la norma $\ell_1$
 para mejorar la tratabilidad computacional y permitir el uso de técnicas
 de optimización convexa \cite{Wright-Ma-2022}. Motivados por esto, relajamos el Problema
 \eqref{eq:sparse-rr} en consecuencia, lo que da lugar a una formulación que
-se mantiene fiel al objetivo de esparcidad original, al tiempo que resulta más
+se mantiene fiel al objetivo de dispersión original, al tiempo que resulta más
 apta para algoritmos eficientes, tal como se muestra a continuación:
 \begin{equation}
     \begin{aligned}
@@ -1532,7 +1532,7 @@ apta para algoritmos eficientes, tal como se muestra a continuación:
     \end{aligned}
 \end{equation}
 Aunque se trate de un ligero abuso de la terminología, a menudo también nos referimos a esta función objetivo
-como la \textit{reducción esparsa de la tasa}.
+como la \textit{reducción dispersa de la tasa}.
 
 \paragraph{Arquitectura de red transparente \textit{white-box} mediante optimización desenrollada}
 
@@ -1541,7 +1541,7 @@ plantea un desafío computacional \cite{Wright-Ma-2022}. Por lo tanto,
 es natural adoptar un enfoque de aproximación que realice la
 transformación global $f$ para optimizar 
 \eqref{eq:sparse-rr} mediante una concatenación de múltiples, digamos $L$,
-operaciones simples \textit{incrementales y locales} $f^\ell$ que empujan
+operaciones simples \textit{incrementales y locales} $f^\ell$ que empujen
 la distribución de la representación hacia la distribución deseada del modelo parsimonioso:
 \begin{equation}
     f\colon \X \xrightarrow{\hspace{1mm} f^{\mathrm{pre}} \hspace{1mm}}
@@ -1555,14 +1555,14 @@ que transforma cada token de entrada $\x_{i} \in \bR^{D}$ en las
 representaciones iniciales a nivel de token $\z_{i}^{1} \in \bR^{d}$.
 Cada \textit{mapeo hacia adelante} incremental $\Z^{\ell + 1} =
 f^\ell(\Z^\ell)$, o una «capa», transforma la distribución de tokens
-para \textit{optimizar} el objetivo de reducción esparsa de tasa mencionado anteriormente
+para \textit{optimizar} el objetivo de reducción dispersa de tasa mencionado anteriormente
 \eqref{eq:sparse-rr}, condicionado a la distribución de su entrada $\Z^\ell$.
 
 \begin{remark}
     A diferencia de otros enfoques de optimización desenrollada, como el
     ReduNet (véase la \Cref{sec:chap4-white-box-model-via-unrolling}), aquí
     lo \textit{modelamos explícitamente} la distribución de $\Z^\ell$ en cada
-    capa, por ejemplo, como una mezcla de subespacios lineales o generada en forma esparsa
+    capa, por ejemplo, como una mezcla de subespacios lineales o generada en forma dispersa
     a partir de un diccionario. Los parámetros del modelo se aprenden a partir de los datos
     (por ejemplo, mediante la \textit{retropropagación} con entrenamiento de extremo a extremo).
     Esta separación entre la «optimización» hacia adelante y el
@@ -1588,17 +1588,17 @@ $R^c_\epsilon$ con una tasa de aprendizaje $\kappa$ de la siguiente manera:
     \bm Z^{\ell+1/2} = \bm Z^\ell - \kappa \nabla_{\bm Z}
     R^c_\epsilon (\vZ \mid \vU_{[K]}^\ell).
 \end{align}
-A continuación, \textit{esparsificamos} los tokens comprimidos, generando
+Acto seguido, \textit{dispersamos} los tokens comprimidos, generando
 \(\vZ^{\ell + 1}\) mediante un paso de gradiente proximal adecuadamente relajado para
 minimizar el término restante $\lambda \norm{\vZ}_{1} -
 R_{\epsilon}(\vZ)$. Como argumentaremos en detalle más adelante, podemos encontrar
-dicho $\bm Z^{\ell+1}$ resolviendo un problema de representación esparsa con
+dicho $\bm Z^{\ell+1}$ resolviendo un problema de representación dispersa con
 respecto a un diccionario ortogonal completo $\bm D^\ell$:
 \begin{equation}\label{eq:Z l+1}
     \vZ^{\ell+1} = \argmin_{{\vZ}}  \bigg\{\lambda \norm{\vZ}_1 +
     \frac{1}{2}\norm{\vZ^{\ell + 1/2} - \vD^{\ell} {\vZ}}_F^2\bigg\}.
 \end{equation}
-A continuación, presentamos los detalles técnicos de cada uno de los dos
+En lo que sigue, presentamos los detalles técnicos de cada uno de los dos
 pasos anteriores y derivamos actualizaciones eficientes para su implementación.
 
 \paragraph{La autoatención como descenso por gradiente en la tasa de codificación de las representaciones 
@@ -1624,17 +1624,14 @@ el gradiente \eqref{eq:rate-gradient} utilizando la serie de Neumann de primer o
     por capas»). No la incluimos aquí por razones de
     conveniencia notacional, aunque el operador de normalización por capas correspondiente sí
     se incluye en la arquitectura final.}
-\begin{align}
-\nabla_{\bm Z} R_{\epsilon}^{c}(\vZ \mid \vU_{[K]})
-    &\approx \frac{p}{N\epsilon^2}
-    \sum_{k = 1}^{K}
-    \vU_{k}\vU_{k}^\top\vZ
-    \left(\vI - \frac{p}{N\epsilon^2}\,
+\begin{align}\label{eq:gd_rc_neumann}
+    &\nabla_{\bm Z} R_{\epsilon}^{c}(\vZ \mid \vU_{[K]}) \\
+    &\approx \frac{p}{N\epsilon^2} \sum_{k =
+    1}^{K}\vU_{k}\vU_{k}^\top\vZ\left(\vI - \frac{p}{N\epsilon^2}
     (\vU_{k}^\top\vZ)^\top(\vU_{k}^\top\vZ)\right) \\
-    &= \frac{p}{N\epsilon^2}
-    \left(\sum_{k = 1}^{K} \vU_{k}\vU_{k}^\top\right)\vZ
-    - \left(\frac{p}{N\epsilon^2}\right)^{\!2}
-    \sum_{k = 1}^{K}
+    &= \frac{p}{N\epsilon^2} \left(\sum_{k = 1}^{K}
+    \vU_{k}\vU_{k}^\top\right)\vZ -  \left(
+    \frac{p}{N\epsilon^2}\right)^2\sum_{k = 1}^{K}
     \vU_{k}(\vU_{k}^\top\vZ)(\vU_{k}^\top\vZ)^\top(\vU_{k}^\top\vZ).
 \end{align}
 
@@ -1713,7 +1710,7 @@ una expresión que puede aproximarse naturalmente mediante
     en los Transformers.
 \end{remark}
 
-\paragraph{MLP como descenso por gradiente proximal para la codificación esparsa de
+\paragraph{El MLP como descenso por gradiente proximal para la codificación dispersa de
 representaciones de tokens.} Para el segundo paso de la minimización
 alternante, necesitamos minimizar $\lambda \norm{\vZ}_{1} -
 R_{\epsilon}(\vZ)$. Obsérvese que el gradiente \(\nabla
@@ -1721,12 +1718,12 @@ R_{\epsilon}(\vZ)\) requiere una inversa de matriz y, por lo tanto, el
 gradiente proximal ingenuo (véase \Cref{subsec:pgd}) para optimizar este problema
 se vuelve inmanejable en problemas a gran escala. %
 Por lo tanto, adoptamos un enfoque diferente para equilibrar
-la diversidad representativa y el esparzamiento: postulamos un
+la diversidad representativa y la dispersión: postulamos un
 diccionario (completo) incoherente u ortogonal $\vD^{\ell} \in \bR^{d
 \times d}$ y procedemos a ralear los iterados intermedios $\vZ^{\ell
 + 1/2}$ con respecto a \(\vD^{\ell}\). Es decir, $\vZ^{\ell + 1/2}
 \approx \vD^{\ell} \vZ^{\ell + 1}$ donde $\vZ^{\ell + 1}$ es más
-esparso; es decir, es una \textit{codificación esparsa} de \(\vZ^{\ell +
+disperso; es decir, es una \textit{codificación dispersa} de \(\vZ^{\ell +
 1/2}\). El diccionario \(\vD^{\ell}\) se utiliza para ralear todos los tokens
 simultáneamente.
 Dado el supuesto de incoherencia, tenemos que $(\vD^{\ell})^\top(\vD^{\ell})
@@ -1741,7 +1738,7 @@ el siguiente problema de optimización:
     \vZ^{\ell + 1} \approx \argmin_{\vZ}  \norm{\vZ}_1 \quad
     \mbox{sujeto a} \quad \vZ^{\ell + 1/2} = \vD^{\ell}\vZ.
 \end{align*}
-{El programa anterior de representación esparsa suele resolverse
+{El programa anterior de representación dispersa suele resolverse
     relajándolo en un programa convexo sin restricciones, conocido como LASSO
 \citep{Wright-Ma-2022}:}
 \begin{equation}
@@ -1787,7 +1784,7 @@ combinar los dos pasos anteriores, \eqref{eq:gd-mcr-parts} y \eqref{eq:ista-bloc
         estructura de mezcla de subespacios, generando el bloque de autoatención multi-cabezal de subespacios
         -- \text{MSSA};
     \item Esparcificación global de conjuntos de tokens en todas las muestras
-        mediante codificación esparsa, generando el bloque de esparcidad --
+        mediante codificación dispersa, generando el bloque de dispersión --
         \text{ISTA};
 \end{enumerate}
 podemos obtener la siguiente capa Transformer basada en la reducción de tasa,
@@ -1801,7 +1798,7 @@ que se ilustra en la \Cref{fig:crate_backbone},
 Al componer varias capas de este tipo siguiendo la construcción incremental
 de nuestra representación en \eqref{eq:incremental}, obtenemos una
 arquitectura transparente \textit{white-box} de Transformer que proyecta los tokens de datos
-hacia una unión compacta y esparsa de subespacios incoherentes, donde
+hacia una unión compacta y dispersa de subespacios incoherentes, donde
 $f^{\pre}: \bR^{D \times N} \rightarrow \bR^{d \times N}$ es el
 mapeo de preprocesamiento que convierte los tokens de entrada $\vX \in
 \bR^{D \times N}$ en representaciones de la primera capa $\vZ^{1} \in \bR^{d
@@ -1820,7 +1817,7 @@ mapeo de preprocesamiento que convierte los tokens de entrada $\vX \in
         datos en una configuración canónica de subespacios de baja dimensión
         mediante sucesivas {\textit{\textbf{compresiones}}}
         frente a un modelo local de la distribución, generando
-        $\vZ^{\ell+1/2}$ y sucesivas {\textit{\textbf{esparcificaciones}}}
+        $\vZ^{\ell+1/2}$ y sucesivas {\textit{\textbf{dispersiones}}}
         frente a un diccionario global, generando $\vZ^{\ell+1}$.
         Al apilar repetidamente estos bloques y entrenar los parámetros del modelo
         mediante retropropagación, se obtiene una representación potente e
@@ -1833,7 +1830,7 @@ mapeo de preprocesamiento que convierte los tokens de entrada $\vX \in
     A diferencia de otros enfoques de optimización desenrollada, como el
     ReduNet \cite{chan2021redunet}, \textit{modelamos explícitamente} la
     distribución de cada $\vZ^\ell$ y $\vZ^{\ell + 1/2}$ en cada
-    capa, ya sea mediante una mezcla de subespacios lineales o generada en forma esparsa
+    capa, ya sea mediante una mezcla de subespacios lineales o generada en forma dispersa
     a partir de un diccionario. Hemos presentado la siguiente interpretación:
     en cada capa \(\ell\), las bases aprendidas para los subespacios
     \(\vU_{[K]}^{\ell}\) y los diccionarios aprendidos \(\vD^{\ell}\)
@@ -1869,7 +1866,7 @@ mapeo de preprocesamiento que convierte los tokens de entrada $\vX \in
 Hay tres preguntas que surgen de manera natural sobre CRATE:
 \begin{itemize}
     \item ¿Aprenden los modelos CRATE construidos de esta manera características útiles mediante
-        la optimización de la reducción de la tasa de esparcidad?
+        la optimización de la reducción de la tasa de dispersión?
 
     \item ¿Usan los modelos CRATE construidos de esta manera sus características de alta calidad
         para funcionar bien en tareas de predicción? 
@@ -1880,8 +1877,8 @@ Hay tres preguntas que surgen de manera natural sobre CRATE:
 \end{itemize}
 Sostenemos que la respuesta a cada pregunta es «sí». En primer lugar, en
 la \Cref{fig:crate_compression_sparsity} se analiza cómo la red
-optimiza cada término de la reducción de la tasa de esparcidad; cada capa
-disminuye de manera consistente la medida de compresión y las medidas de esparcidad
+optimiza cada término de la reducción de la tasa de dispersión; cada capa
+disminuye de manera consistente la medida de compresión y las medidas de dispersión
 de las características durante la propagación hacia adelante. En segundo lugar, en la
 \Cref{tab:crate_comparison_with_sota} mostramos que CRATE presenta
 una precisión de clasificación «top-1», comparable, en configuraciones de aprendizaje por transferencia,
@@ -1909,7 +1906,7 @@ el análisis de los resultados experimentales en la \Cref{sec:image_classificati
     \caption{\small {\bf Los roles de la pasada hacia adelante y de la retropropagación 
         en CRATE}. (a) Dados subespacios y
         diccionarios fijos $\{(\bm U_{[K]}^{\ell}, \bm D^{\ell})\}_{\ell=1}^L$,
-        cada capa optimiza de manera incremental la reducción de la tasa de esparcidad de las
+        cada capa optimiza de manera incremental la reducción de la tasa de dispersión de las
         representaciones en la pasada hacia adelante; (b) La retropropagación aprende
         subespacios y diccionarios $\{(\bm U_{[K]}^{\ell}, \bm
     D^{\ell})\}_{\ell=1}^L$ a partir de los datos de entrenamiento. }
@@ -1927,13 +1924,13 @@ el análisis de los resultados experimentales en la \Cref{sec:image_classificati
         \includegraphics[width=\textwidth]{\toplevelprefix/chapters/chapter5/figs/crate_sparsity_layer_es.pdf}
         \caption{}
     \end{subfigure}
-    \caption{\small\textbf{Optimización de las medidas de compresión y esparcidad
+    \caption{\small\textbf{Optimización de las medidas de compresión y dispersión
         mediante la pasada hacia adelante de CRATE.} Medimos la
-        compresión \(R_{\epsilon}^{c}(\vZ^{\ell + 1/2})\) (a) y la esparcidad
+        compresión \(R_{\epsilon}^{c}(\vZ^{\ell + 1/2})\) (a) y la dispersión
         \(\norm{\vZ^{\ell + 1}}_{1}\) (b) en la salida de cada capa. Observamos
         que ambas medidas disminuyen a lo largo de la
         pasada hacia adelante, como predice la teoría, y que en casi todas las capas
-        se observa una disminución monótona de cada medida. (La excepción es la esparcidad de la última
+        se observa una disminución monótona de cada medida. (La excepción es la dispersión de la última
     capa, ya que las características densas son importantes para la predicción.)}
     \label{fig:crate_compression_sparsity}
 \end{figure}
@@ -2626,7 +2623,7 @@ métodos. Aquí presentaremos un método sencillo que se basa en nuestro
 marco anterior de optimización desenrollada. Específicamente, calculamos
 las características \(\vz_{1}, \dots, \vz_{N}\) correspondientes a los primeros
 \(N\) tokens de la entrada \textit{uno por uno} para optimizar el
-objetivo de aprendizaje de representaciones, como la reducción esparsa de la tasa de codificación 
+objetivo de aprendizaje de representaciones, como la reducción dispersa de la tasa de codificación 
 \eqref{eq:sparse-rr-1}:
 \begin{equation}
     \max_{\vz_{i}}\ \Delta R(\vZ_{1:i} \mid \vU_{[K]}) - \lambda
@@ -2783,7 +2780,7 @@ sigue existiendo. A continuación, analizamos dos estrategias que podrían
 cerrar esta brecha; ambas son objeto de líneas de investigación activas.
 
 \begin{example}[Mejores objetivos y estrategias de desenrollado]
-    Una vía a considerar es que el objetivo de la reducción de la tasa de esparcidad
+    Una vía a considerar es que el objetivo de la reducción de la tasa de dispersión
     no sea el más adecuado para los datos de secuencias causales. Por ejemplo,
     podríamos querer asegurarnos de que las características tengan algún tipo de
     relación o estructura temporal, como por ejemplo, que sean generadas por un
@@ -2859,7 +2856,7 @@ trabajos fundamentales o se inspiran en ellos.
 La idea de «desenrollar» un algoritmo de optimización para construir una red neuronal
 se remonta al trabajo pionero \cite{gregor2010learning}. En
 este trabajo, los autores demostraron que los algoritmos de codificación
-esparsa ---como el algoritmo de contracción y umbralización iterativa
+dispersa ---como el algoritmo de contracción y umbralización iterativa
 (ISTA)--- pueden desenrollarse para formar perceptrones multicapa (MLPs),
 uniendo de manera efectiva la optimización iterativa y el diseño de redes neuronales.
 Cabe destacar que \cite{monga2019algorithm} demostró que estas
@@ -2870,7 +2867,7 @@ En este capítulo, partimos de esta perspectiva para desarrollar arquitecturas d
 redes profundas transparentes \textit{white-box} basadas en principios,
 mediante el desenrollamiento de algoritmos de optimización
 diseñados para minimizar objetivos bien fundamentados,
-como el objetivo de reducción (esparsa) de la tasa, presentado
+como el objetivo de reducción (dispersa) de la tasa, presentado
 anteriormente. Este enfoque no solo aclara la función de cada capa en
 la red, sino que también proporciona una base teórica para las decisiones
 arquitectónicas, alejándonos desde el ensayo y error empírico hacia un diseño

@@ -278,7 +278,7 @@ manera autosupervisada; la reconstrucción de los datos originales constituye la
 tarea de autosupervisión. Sin embargo, precisamente ese concepto mismo de buscar una
 representación compacta y coherente tiene sus raíces en muchos estudios clásicos.
 Como ya hemos visto en el \Cref{ch:classic-models}, el PCA clásico,
-el ICA y el aprendizaje de diccionarios esparsos comparten un objetivo similar.
+el ICA y el aprendizaje de diccionarios dispersos comparten un objetivo similar.
 La única diferencia radica en que, cuando la distribución subyacente de los datos es
 simple (lineal e independiente), los mapeos de codificación o 
 decodificación resultan fáciles de representar y aprender: no es necesario 
@@ -570,7 +570,7 @@ una aplicabilidad limitada a distribuciones de datos de alta dimensión, como
 las imágenes, debido a una escalabilidad desfavorable, lo que ha motivado el desarrollo de métodos más
 flexibles para la autocodificación incremental.
 
-\subsection{Autocodificación esparsa}
+\subsection{Autocodificación dispersa}
 En los esquemas de autocodificación mencionados anteriormente, la dimensión del espacio de características
 $d$ suele elegirse de modo que sea mucho menor que la del espacio de datos
 original $D$, con el fin de imponer o promover explícitamente que la representación aprendida
@@ -582,34 +582,34 @@ la distribución de los datos puede ser una mezcla de unos pocos subespacios
 o subvariedades de baja dimensión. En estos casos, ya no es viable
 imponer un único espacio de baja dimensión para todas las características en conjunto.
 
-El autocodificador esparso está diseñado para resolver algunas de estas limitaciones. En
+El autocodificador disperso está diseñado para resolver algunas de estas limitaciones. En
 particular, la dimensión del espacio de características puede ser igual o
 incluso mayor que la del espacio de datos, tal como se ilustra en la
 \Cref{fig:SAE}. Sin embargo, se requiere que las características sean muy
-esparsas en el espacio de características. Por lo tanto, si imponemos la esparcidad, 
+dispersas en el espacio de características. Por lo tanto, si imponemos la dispersión, 
 junto con la reducción de la tasa, como medida de parsimonia en el objetivo
 \eqref{eqn:autoencode-objective-ch5}, obtenemos un nuevo objetivo para
-la autocodificación esparsa:
+la autocodificación dispersa:
 \begin{equation}
     \min_{f, g}
     [\|\Z\|_0 - \Delta R_{\epsilon}(\Z) + d(\X, \hat \X)],
     \label{eqn:autoencode-sparse}
 \end{equation}
-donde se sabe que la «norma» $\ell^0$ $\|\spcdot\|_0$ promueve la esparcidad.
-Esto es muy similar al objetivo de reducción esparsa de la tasa 
+donde se sabe que la «norma» $\ell^0$ $\|\spcdot\|_0$ promueve la dispersión.
+Esto es muy similar al objetivo de reducción dispersa de la tasa 
 \eqref{eq:sparse-rr} que utilizamos en el anterior
 \Cref{ch:deep-networks} para derivar la arquitectura CRATE transparente \textit{white-box}.
 
 \begin{figure}
     \centering
     \includegraphics[width=0.5\linewidth]{\toplevelprefix/chapters/chapter6/figs/SAE_diagram_es.png}
-    \caption{Ilustración de un autocodificador esparso (SAE), en comparación con
+    \caption{Ilustración de un autocodificador disperso (SAE), en comparación con
     la de un autocodificador típico (AE) en la \Cref{fig:AE}. }
     \label{fig:SAE}
 \end{figure}
 
 Como método para aprender pares de autocodificación de extrtemo a extremo, la autocodificación
-esparsa se ha utilizado en el pasado
+dispersa se ha utilizado en el pasado
 \cite{Ranzato2006-oq,10.5555/3042573.3042641}, pero casi todos los marcos modernos
 de autocodificación se basan, en cambio, en un marco de autocodificación probabilística
 diferente, que estudiaremos a continuación.
@@ -979,7 +979,7 @@ sin dejar de proporcionar representaciones latentes eficaces para las tareas de 
 Los enfoques anteriores para entrenar pares codificador-decodificador con el fin de aprender representaciones
 comparten una limitación común: no \textit{organizan explícitamente} el
 espacio de representaciones $\vZ$, sino que solo lo fomentan de manera indirecta (por ejemplo, imponiendo
-la esparcidad en el autocodificador esparso o la gaussianidad en el VAE).
+la dispersión en el autocodificador disperso o la gaussianidad en el VAE).
 Como insinuamos al principio del capítulo, ya hemos visto anteriormente (en el \Cref{ch:lossy-compression}) 
 cómo obtener resultados mucho mejores, aprendiendo una representación $\vZ$ mediante la maximización de 
 la reducción de la tasa de codificación $\Delta

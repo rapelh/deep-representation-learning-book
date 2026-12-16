@@ -1706,7 +1706,7 @@ requieren datos etiquetados para ajustar una sonda en cada \textit{benchmark}.
 Por lo tanto, los márgenes consistentes demuestran principalmente la solidez de las 
 representaciones transferibles de CLIP en el marco del protocolo «zero-shot», en lugar 
 de establecer una superioridad de ViT sobre ResNet basada únicamente en diferencias de arquitectura 
-o en un apareamiento de datos.
+o en un apareamiento estricto de datos.
 
 \begin{table}[htbp]
 \centering
@@ -1933,7 +1933,7 @@ son los descritos en el \Cref{ch:deep-networks}, a saber:
     denominado así porque la función \(\vX \mapsto \ReLU(\vX - \beta
             \vD^{\top}(\vD\vX - \vZ) + \beta  \lambda
     \vone_{d}\vone_{n}^{\top})\) constituye un paso del reconocido algoritmo ISTA
-    para hallar una representación esparsa, no negativa elemento a elemento,
+    para hallar una representación dispersa, no negativa elemento a elemento,
     de \(\vZ\) con respecto al diccionario completo
     \(\vD\) (véase \Cref{sec:dictionary_learning}).
 \end{itemize}
@@ -4172,7 +4172,7 @@ Sin embargo, la aplicación directa de las modernas arquitecturas de aprendizaje
 ---en concreto, los Transformers--- a estas representaciones sin procesar
 plantea importantes retos. A diferencia de las imágenes 2D, que poseen una
 estructura de cuadrícula regular que se divide fácilmente en parches, los datos 3D suelen ser
-esparsos, no estructurados e irregulares. Para aprovechar todo el potencial del
+dispersos, no estructurados e irregulares. Para aprovechar todo el potencial del
 modelado de secuencias y los mecanismos de autoatención en 3D, debemos salvar
 la brecha entre los datos geométricos sin procesar y las secuencias discretas y ordenadas
 que requieren los Transformers. Este proceso se conoce como
@@ -5133,13 +5133,13 @@ tokens de forma directamente con los píxeles de la imagen. Al establecer esta c
 espacial, podemos aprovechar la información local de los píxeles para mejorar los detalles de 
 la generación. En consecuencia, \textbf{Cupid} adopta un enfoque de representación latente y 
 tokenización basado en vóxeles 3D, tal como se describe en la Sección \ref{sec:3d_tokenization}. 
-Aquí representamos una forma mediante vóxeles esparsos acompañados de características, que 
+Aquí representamos una forma mediante vóxeles dispersos acompañados de características, que 
 suelen definirse mediante el color RGB o características DINO más avanzadas~\citep{DINOv2} 
 procedentes de modelos de fundación 2D. A continuación, entrenamos un decodificador para que mapee 
 dicha representación a la forma, parametrizada por la SDF y a la apariencia, 
 parametrizada por los «splats» gaussianos~\citep{kerbl20233d}.
 
-En concreto, dado un conjunto de características esparsas de vóxeles 
+En concreto, dado un conjunto de características dispersas de vóxeles 
 $\boldsymbol{F} = \{\boldsymbol{f}_i\}_{i=1}^N$ ubicadas en las coordenadas 
 $\boldsymbol{x}_i$, empleamos dos decodificadores distintos, 
 $\mathcal{D}_{geo}$ y $\mathcal{D}_{app}$, para desacoplar la geometría de la 
@@ -5150,7 +5150,7 @@ s_i = \mathcal{D}_{geo}(\boldsymbol{f}_i), \quad \mathcal{G}i = \mathcal{D}_{app
 donde $s_i \in \mathbb{R}$ representa el valor del campo de distancia con signo (SDF) utilizado para la reconstrucción de 
 la superficie y $\mathcal{G}_i = \{\boldsymbol{c}_i, \alpha_i, \boldsymbol{s}_i, \boldsymbol{q}_i\}$ denota el conjunto 
 de parámetros gaussianos 3D ---color, opacidad, escala y rotación--- necesarios para el renderizado volumétrico. 
-A continuación, utilizaremos las características de vóxeles esparsos como representación latente para \textit{latent flow matching}~\citep{rombach2022high}.
+A continuación, utilizaremos las características de vóxeles dispersos como representación latente para \textit{latent flow matching}~\citep{rombach2022high}.
 
 \subsection{Arquitectura e implementación}
 \label{sub:3d_reconstruction_architecture}
@@ -5168,7 +5168,7 @@ generativo. El \textit{pipeline} general se ilustra en la \Cref{fig:cupid_archit
 \paragraph{Representación desacoplada de objetos y poses.}
 
 Como se explica en la Sección~\ref{sec:3D representation}, el objeto 3D $\object$ se 
-tensoriza en una representación esparsa basada en vóxeles:
+tensoriza en una representación dispersa basada en vóxeles:
 \begin{equation}
     \object \triangleq \{\point_i, \feat_i\}_{i=1}^{\numpts},
 \end{equation}
@@ -6708,7 +6708,7 @@ f_{\theta}^{\emb}(\vX) \doteq [\vE_{\vx_{1}}, \dots, \vE_{\vx_{N}}] +
 \vE_{:N}^{\pos}
 \end{equation}
 Los parámetros \(\vE\) y \(\vE^{\pos}\) se pueden entrenar directamente.
-Dado que \(\vE\) es tan grande (y la actualización del gradiente es muy esparsa
+Dado que \(\vE\) es tan grande (y la actualización del gradiente es muy dispersa
 con respecto a él, ya que solo se utiliza una pequeña fracción del vocabulario en
 cada muestra), se utiliza software especializado para garantizar que las actualizaciones de memoria
 no sean demasiado onerosas. Obsérvese también que no utilizamos un token de clase
@@ -6981,16 +6981,16 @@ optimizar eficazmente la función objetivo. Entonces, ¿cómo es posible que fun
 \item Los algoritmos de optimización suelen converger muy rápidamente si y
 solo si cuentan con una buena inicialización, o un \textit{warm start}. El
 bloque ISTA posee un \textit{warm start}: trata las características de entrada como una
-inicialización para los códigos esparsos resultantes.
-\item Esto impone que las características de entrada y los códigos esparsos tengan la
-misma dimensión. Es decir, ISTA aprende un diccionario de esparcidura completo
+inicialización para los códigos dispersos resultantes.
+\item Esto impone que las características de entrada y los códigos dispersos tengan la
+misma dimensión. Es decir, ISTA aprende un diccionario dispersor completo
 (véase el \Cref{ch:classic-models}).
 \end{itemize}
 Por consiguiente, si deseamos emplear un diccionario ancho, necesitamos que ISTA realice
 el aprendizaje de diccionarios \textit{sobrecompletos}. Esto implica que no podemos mantener
-el mismo «warm start», ya que los códigos esparsos resultantes tienen una dimensión mayor que
-las características de entrada; por tanto, requiriremos más iteraciones para converger a un código esparso.
-En consecuencia, el paso de las características \(\vZ_{\theta}^{\ell + 1/2}\) hacia los códigos esparsos
+el mismo «warm start», ya que los códigos dispersos resultantes tienen una dimensión mayor que
+las características de entrada; por tanto, requiriremos más iteraciones para converger a un código disperso.
+En consecuencia, el paso de las características \(\vZ_{\theta}^{\ell + 1/2}\) hacia los códigos dispersos
 \(\vZ_{\theta}^{\ell + 1}\) ya no se definiría como
 \begin{equation}
 \vZ_{\theta}^{\ell + 1} = \ISTA_{\theta}^{\ell}(\vZ_{\theta}^{\ell +
@@ -7055,7 +7055,7 @@ en el diseño de la red; \textit{no es posible} satisfacer simultáneamente
 \begin{enumerate}
 \item La dimensión de las características es constante en todas las capas.
 \item El diccionario es ancho, es decir, sobrecompleto.
-\item La salida de la no linealidad corresponde a los códigos esparsos de 
+\item La salida de la no linealidad corresponde a los códigos dispersos de 
       la entrada respecto al diccionario.
 \end{enumerate}
 En la práctica, renunciar a (1) resulta menos tratable por razones de eficiencia.
@@ -7068,11 +7068,11 @@ siguiente no linealidad para pasar de \(\vZ^{\ell + 1/2}\) a \(\vZ^{\ell + 1}\):
 \ISTA_{\theta}^{\ell}(\vA_{\theta}^{\ell, t} \mid \vZ_{\theta}^{\ell
 + 1/2}); \qquad \vA_{\theta}^{\ell, 0} = \vzero,
 \end{equation}
-es decir, se toman los códigos esparsos resultantes del descenso de gradiente proximal 
+es decir, se toman los códigos dispersos resultantes del descenso de gradiente proximal 
 y se multiplican por el diccionario para obtener una versión de la entrada sin ruido.
 Por consiguiente, la nolinealidad de CRATE-\(\alpha\) calcula una
-versión sin ruido de la entrada que es apta para la codificación esparsa, en lugar
-de los códigos esparsos reales en si mismos. El mapeo desde \(\vZ_{\theta}^{\ell
+versión sin ruido de la entrada que es apta para la codificación dispersa, en lugar
+de los códigos dispersos reales en si mismos. El mapeo desde \(\vZ_{\theta}^{\ell
 + 1/2}\) a \(\vZ_{\theta}^{\ell + 1}\) se denomina aquí
 bloque de aprendizaje de diccionarios sobrecompletos (ODL - Overcomplete Dictionary Learning) y se denota
 \(\operatorname{ODL}_{\theta}^{\ell}\), es decir,
@@ -7454,7 +7454,7 @@ Demuestre que \eqref{eq:linear_probing} y
 \item Compare su interpretabilidad de dos maneras:
 Compare their interpretability in two ways:
     \begin{itemize}
-        \item La esparcidad \(\norm{\vZ}_{0}\) de la representación \(\vZ\)
+        \item La dispersión \(\norm{\vZ}_{0}\) de la representación \(\vZ\)
         \item Los mapas de atención \(\va_{\theta}^{k, \ell}\)
     \end{itemize}
 \end{enumerate}

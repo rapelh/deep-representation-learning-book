@@ -1613,9 +1613,9 @@ uno de los \(K\) subespacios con base \(\vU_{k}^{\ell}\):
     \label{eq:rate-gradient}
 \end{equation}
 A continuación demostramos que este gradiente puede aproximarse en forma natural
-utilizando el denominado operador de autoatención de múltiples cabezas para subespacios (MSSA),
-que tiene una forma funcional similar a la del operador de autoatención de múltiples cabezas
-\citep{vaswani2017attention} con \(K\) cabezas (es decir, una para
+utilizando el denominado operador de autoatención de múltiples cabezales para subespacios (MSSA),
+que tiene una forma funcional similar a la del operador de autoatención de múltiples cabezales
+\citep{vaswani2017attention} con \(K\) cabezales (es decir, una para
 cada subespacio, procedente de cada inversa de matriz). Aquí, aproximamos 
 el gradiente \eqref{eq:rate-gradient} utilizando la serie de Neumann de primer orden
 (véase \Cref{ex:neumannn}):\footnote{Esta aproximación solo
@@ -1759,7 +1759,7 @@ el paso ISTA \citep{beck2009fast}, con lo que se obtiene la actualización:
 \begin{align}\label{eq:ista-block}
     \vZ^{\ell + 1}
     &= \mathrm{ISTA}({\vZ^{\ell + 1/2} \mid \vD^{\ell}}), \\
-    \text{where} \quad \mathrm{ISTA}({\vZ \mid \vD})
+    \text{donde} \quad \mathrm{ISTA}({\vZ \mid \vD})
     &\doteq \operatorname{ReLU}(\vZ - \eta \vD^\top(\vD\vZ - \vZ) -
     \eta \lambda \bm{1}).
 \end{align}
@@ -1783,7 +1783,7 @@ combinar los dos pasos anteriores, \eqref{eq:gd-mcr-parts} y \eqref{eq:ista-bloc
     \item Compresión local de tokens dentro de una muestra hacia una
         estructura de mezcla de subespacios, generando el bloque de autoatención multi-cabezal de subespacios
         -- \text{MSSA};
-    \item Esparcificación global de conjuntos de tokens en todas las muestras
+    \item Dispersión global de conjuntos de tokens en todas las muestras
         mediante codificación dispersa, generando el bloque de dispersión --
         \text{ISTA};
 \end{enumerate}
@@ -1865,13 +1865,13 @@ mapeo de preprocesamiento que convierte los tokens de entrada $\vX \in
 
 Hay tres preguntas que surgen de manera natural sobre CRATE:
 \begin{itemize}
-    \item ¿Aprenden los modelos CRATE construidos de esta manera características útiles mediante
+    \item ¿Los modelos CRATE construidos de esta manera aprenden características útiles mediante
         la optimización de la reducción de la tasa de dispersión?
 
-    \item ¿Usan los modelos CRATE construidos de esta manera sus características de alta calidad
+    \item ¿Los modelos CRATE construidos de esta manera usan sus características de alta calidad
         para funcionar bien en tareas de predicción? 
 
-    \item ¿Muestran los modelos CRATE construidos de esta manera fenómenos interesantes,
+    \item ¿Los modelos CRATE construidos de esta manera muestran fenómenos interesantes,
         por ejemplo, relacionados con la interpretabilidad, como resultado de
         su diseño simplificado? 
 \end{itemize}
@@ -2157,7 +2157,7 @@ lingüísticas, incorporamos además LayerNorm antes del operador MSSA
 para mejorar el desempeño. La arquitectura completa se construye
 apilando dichas capas, junto con pasos esenciales de preprocesamiento
 y posprocesamiento específicos de la tarea, tales como la codificación
-posicional, el \textit{embedding} de tokens y una cabeza final específica de la tarea para adaptarse a
+posicional, el \textit{embedding} de tokens y un cabezal final específica de la tarea para adaptarse a
 diferentes aplicaciones. La \Cref{tab:aot_vision} muestra el rendimiento de 
 este Transformer minimalista en la clasificación
 de imágenes; el desempeño es razonable, a pesar de su diseño
@@ -2191,7 +2191,7 @@ derivamos una nueva forma variacional del objetivo MCR$^2$ y demostramos
 que la arquitectura resultante del descenso de gradiente desenrollado de
 este objetivo variacional da lugar a un nuevo módulo de atención denominado
 Token Statistics Self-Attention (\text{TSSA}). \text{TSSA} tiene
-{\em una complejidad computacional y de memoria lineales} y se aparta radicalmente
+{\em una complejidad computacional y de memoria lineal} y se aparta radicalmente
 de la arquitectura de atención típica que calcula
 las similitudes par a par entre tokens.  Al sustituir el operador de atención tradicional
 de un Transformer por TSSA se obtiene una nueva arquitectura de red neuronal
@@ -2253,11 +2253,11 @@ objetivo variacional equivalente de la forma
     \pi_k) \bm Z^{\top} \bm U_{k})_{ii} \right),
 \end{equation}
 donde la equivalencia se entiende en el sentido de que, para una elección óptima de
-$\{ \bm U_k \in \O(d)\}_{k=1}^K$ matrices, tal como se describe en el
+matrices $\{ \bm U_k \in \O(d)\}_{k=1}^K$, tal como se describe en el
 \Cref{thm:var_concave} (es decir, matrices ortogonales que diagonalizan
 cada $\Z \mathrm{Diag}(\bm \pi_k) \Z^\top $) lograremos una cota ajustada
 coincidente con $ R^{\rm var}_{c,f} (\Z,\bm \Pi \mid \bm U_{[K]}) =
-R_{c,f} (\Z,\bm \Pi)$. Tenga en cuenta que, en general, alcanzar esta cota
+R_{c,f} (\Z,\bm \Pi)$. Téngase en cuenta que, en general, alcanzar esta cota
 requeriría seleccionar, para cada instancia muestreada de $\Z$, un nuevo
 conjunto óptimo de matrices de parámetros $\bm U_{k}$ que diagonalicen cada
 $\Z\mathrm{Diag}(\bm \pi_{k})\Z^{\top}$, lo cual es claramente impracticable
@@ -2325,7 +2325,7 @@ la optimización incremental.
 \paragraph{Interpretación del modelo.} Dado el operador de atención
 propuesto en \eqref{eq:layer-operation-orig}, recordemos primero que las
 filas de $\bm\Pi$ son no negativas y suman 1, por lo que nuestro operador 
-toma un promedio ponderado de $K$ operadores similares a «cabezas de atención»
+toma un promedio ponderado de $K$ operadores similares a «cabezales de atención»
 y luego añade una conexión residual. Utilizando
 que \(\sum_{k = 1}^{K}\Pi_{jk} = 1\), podemos reescribir
 \eqref{eq:layer-operation-orig} como: %
@@ -2352,7 +2352,7 @@ hacia $0$ a medida que $x$ aumenta, por lo que las entradas de $\bm D_{k}$
 (que tienen la forma $\nabla f(x)$) alcanzan su máximo en $x=0$ %
 y decaen monótonamente a $0$ a medida que $x$ aumenta.
 
-A partir de esto, llegamos a la interpretación central de nuestros operadores de cabeza de atención + residual
+A partir de esto, llegamos a la interpretación central de nuestros operadores de cabezal de atención + residual
 $[\I - (\tau/n)\bm U_{k}\bm D_{k}\bm U_{k}^{\top}]$. Es decir, este
 operador realiza una proyección aproximada de rango bajo dependiente de los datos, en la que
 se conservan las direcciones que tienen una gran «potencia» tras la proyección $\bm
@@ -2442,18 +2442,18 @@ U_{[K]})\) de la siguiente manera:
     \begin{bmatrix} \boldsymbol{\nu}(\z_1 \mid \bm U_{[K]})^\top
         \\ \vdots \\ \boldsymbol{\nu}(\z_n \mid \bm U_{[K]})^\top
     \end{bmatrix}, \quad
-    \text{where} \\
+    \text{donde} \\
     \boldsymbol{\nu}(\z_j \mid \bm U_{[K]}) &\doteq
     \operatorname{softmax}\left( \frac{1}{2\eta}
         \begin{bmatrix} \|  \bm U_{1}^{\top} \z_j \|_2^2 \\ \vdots
             \\ \| \bm U_{K}^{\top} \z_j \|_2^2
     \end{bmatrix} \right), \quad \forall j \in [n],
 \end{align}
-donde $\eta$ pasa a ser un parámetro de temperatura aprendible. De este modo, dada una 
+en lo que $\eta$ pasa a ser un parámetro de temperatura aprendible. De este modo, dada una 
 representación de entrada $\Z$, se estima $\bm\Pi$ mediante \eqref{eq:pi} y, a continuación, 
 se calcula el operador de atención. Al combinar la construcción de $\bm\Pi$ en \eqref{eq:pi} 
 con \eqref{eq:layer-operation-orig}, se obtiene el 
-operador \em{Token Statistics Self-Attention} (TSSA):
+operador {\em Token Statistics Self-Attention} (TSSA):
 \begin{equation}
     \label{eq:tssa}
     \operatorname{TSSA}(\Z \mid \bm U_{[K]}) \doteq -\frac{\tau}{n}\sum_{k
@@ -2486,7 +2486,7 @@ rendimiento y la eficiencia empíricos de la arquitectura ToST.
         por \textit{solo un escalar}. Esto se traduce en una reducción de la
         complejidad de la atención: tiene una complejidad espacial de $O(p)$ y una complejidad temporal de $O(pn)$,
         donde $p$ es la dimensión de los tokens proyectados
-        de cada cabeza y $n$ es el número de tokens.
+        de cada cabezal y $n$ es el número de tokens.
     }
     \label{fig:vcrate-architecture}
 \end{figure}
@@ -2587,7 +2587,7 @@ rendimiento y la eficiencia empíricos de la arquitectura ToST.
 \label{sec:causal-crate}
 Algunas de las aplicaciones más populares de las redes profundas se dan en el
 ámbito de los \textit{datos secuenciales}, donde, a diferencia del ejemplo anterior
-de las imágenes, los datos siguen un orden natural. Por ejemplo, a diferencia
+de imágenes, los datos siguen un orden natural. Por ejemplo, a diferencia
 de las imágenes (donde se tiende a observar la imagen completa de una sola vez),
 el lenguaje se procesa token por token (de manera causal). Este simple
 hecho impulsa el desarrollo de modelos de lenguaje a gran escala (LLM), que
@@ -2685,8 +2685,8 @@ que la regla de actualización para \(\vz_{i}^{\ell + 1/2}\) puede simplificarse
             \vU_{k}^{\top}\vz_{i}]\softmax(([\vU_{k}^{\top}\vZ_{1:i-1},
     \vU_{k}^{\top}\vz_{i}])^{\top}(\vU_{k}^{\top}\vz_{i})).\)}
 \end{align}
-Este paso se vuelve así \textit{muy eficiente} si almacenamos en caché
-\(\vU_{k}^{\top}\vZ_{1:i-1}\) de los pasos anteriores y le añadimos una sola
+Este paso se vuelve así \textit{muy eficiente} si almacenamos en caché los pasos anteriores 
+\(\vU_{k}^{\top}\vZ_{1:i-1}\) y le añadimos una sola
 columna cada vez que calculamos la proyección
 \(\vU_{k}^{\top}\vz_{i}\). Es decir, reducimos considerablemente el número de
 productos matriciales de gran dimensión y los reemplazamos por cargas de caché y
@@ -2695,7 +2695,7 @@ complejidad temporal. Este almacenamiento en caché es la razón por la que los 
 como los LLM, pueden muestrear de manera eficiente miles de tokens por
 segundo, incluso si cada paso del entrenamiento tarda unos segundos por sí solo. La
 caché para las proyecciones sobre el subespacio de las características también conocida como
-la denominada «caché KV».
+«caché KV».
 
 Por último, consideremos el caso en el que debemos \textit{entrenar} un
 modelo CRATE causal y queremos encontrar la forma más eficiente de hacerlo
@@ -2725,7 +2725,7 @@ como ejercicio), podemos demostrar que
             \vU_{K}}\mat{\softmax((\vU_{1}^{\top}\vZ)^{\top}(\vU_{1}^{\top}\vZ)
                 +\vM_{N}) \\ \vdots
     \\ \softmax((\vU_{K}^{\top}\vZ)^{\top}(\vU_{K}^{\top}\vZ) + \vM_{N})},\)} \\
-    \text{where}\ &\vM_{N} = \mat{0 & -\infty & -\infty & \dots
+    \text{donde}\ &\vM_{N} = \mat{0 & -\infty & -\infty & \dots
         & -\infty & -\infty \\ 0 & 0 & -\infty & \dots & -\infty &
         -\infty \\ \vdots & \vdots & \vdots & \ddots & \vdots & \vdots
     \\ 0 & 0 & 0 & \dots & 0 & -\infty \\ 0 & 0 & 0 & \dots & 0 & 0}.

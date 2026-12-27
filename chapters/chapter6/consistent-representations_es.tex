@@ -140,7 +140,7 @@ eficaz, tal como demuestra la práctica moderna, aprender una representación co
 de la distribución de datos a modo de «preparación» de la distribución,
 y solo entonces llevar a cabo el aprendizaje de la distribución sobre la representación así obtenida.
 Esta es la metodología predominante en problemas prácticos.
-Demostraremos los vínculos entre los fundamentos que hemos desarrollado en el
+Demostraremos los vínculos entre los fundamentos que hemos desarrollado en los
 \Cref{ch:lossy-compression,ch:deep-networks}
 y los últimos avances en la \Cref{sec:RAE},
 % \Cref{sec:SimDINO}, where we describe ``open-loop'' representation learning
@@ -166,14 +166,14 @@ codificador $f$:
 Esto nos lleva al concepto de una {\em representación autoconsistente}.
 En la \Cref{sec:self-consistency}, estudiaremos cuándo y cómo podemos
 aprender una representación consistente imponiendo la autoconsistencia
-entre $\Z$ y $\hat \Z$ únicamente a través de un marco de transcripción de bucle cerrado.
+entre $\Z$ y $\hat \Z$ únicamente a través de un marco de transcripción en bucle cerrado.
 
 Además, en muchos escenarios de aprendizaje prácticos y naturales,
 normalmente no tenemos acceso simultáneo a suficientes muestras de la distribución de los datos.
 Por ejemplo, los animales y los seres humanos desarrollan su
 memoria visual mediante la incorporación continua de pequeños incrementos de observaciones
 a lo largo de sus vidas. En la \Cref{sec:continuous}, estudiaremos cómo
-ampliar el marco de transcripción de bucle cerrado para aprender una
+ampliar el marco de transcripción en bucle cerrado para aprender una
 representación autoconsistente en un entorno de {\em aprendizaje continuo}.
 
 Por supuesto, una de las razones fundamentales por las que queremos identificar las
@@ -608,7 +608,7 @@ Esto es muy similar al objetivo de reducción dispersa de la tasa
     \label{fig:SAE}
 \end{figure}
 
-Como método para aprender pares de autocodificación de extrtemo a extremo, la autocodificación
+Como método para aprender pares de autocodificación de extremo a extremo, la autocodificación
 dispersa se ha utilizado en el pasado
 \cite{Ranzato2006-oq,10.5555/3042573.3042641}, pero casi todos los marcos modernos
 de autocodificación se basan, en cambio, en un marco de autocodificación probabilística
@@ -1078,7 +1078,7 @@ un \textit{denoiser} para acceder a su distribución, como hemos estudiado en el
 \Cref{ch:denoising}. Concretamente, supongamos que tenemos un modelo probabilístico $p(\z)$
 que captura la distribución (marginal) de las representaciones aprendidas $\vZ$ y una
 distribución gaussiana estándar inicial $\cN(\Zero, \vI)$. Nuestro objetivo es aprender
-un \textit{denoiser} $\bar{\z}$ que elimine el ruido iterativamente de una muestra, pasando de la
+un \textit{denoiser} $\bar{\z}$ que elimine iterativamente el ruido de una muestra, pasando de la
 distribución inicial a la distribución objetivo de las representaciones aprendidas.
 Este \textit{denoiser} puede entrenarse utilizando los objetivos presentados en el \Cref{ch:denoising}
 (véase también el \Cref{ch:conditional-inference} para los \textit{denoisers} condicionales). Por
@@ -1420,7 +1420,7 @@ donde el modelo completo tiene los parámetros: $\bm \Theta = \{\bm \theta,
 \begin{figure}[t]
     {\includegraphics[width=1.0\linewidth]{\toplevelprefix/chapters/chapter6/figs/diagrams_redu_gan_2.pdf}}
     \caption{{\bf %
-        Una transcripción de bucle cerrado.} El codificador $f$ cumple una doble función:
+        Una transcripción en bucle cerrado.} El codificador $f$ cumple una doble función:
         aprende una representación $\z$ de los datos $\x$ maximizando la
         reducción de la tasa de $\z$ y, además, actúa como un «sensor de retroalimentación» para
         detectar cualquier discrepancia entre los datos $\x$ y el resultado decodificado $\hat \x$.
@@ -1844,7 +1844,7 @@ similar a la naturaleza. Este se contrapone a estas prácticas existentes a trav
 Las estructuras lineales incoherentes para características de diferentes clases
 se asemejan en gran medida a la forma en que se codifican los objetos en diferentes áreas de la
 corteza inferotemporal de los cerebros de los animales
-\cite{Chang-Cell-2017,Bao2020AMO}. La transcripción de bucle cerrado $\X
+\cite{Chang-Cell-2017,Bao2020AMO}. La transcripción en bucle cerrado $\X
 \rightarrow \Z \rightarrow \hat{\X} \rightarrow \hat{\Z}$ también
 se asemeja a los mecanismos generalmente hipotetizados para la formación de la memoria
 \cite{2020Vandeven,Josselyn2020MemoryER}. Esto nos lleva a una pregunta:
@@ -2401,7 +2401,7 @@ la eficiencia en el entrenamiento y la implementación de modelos a gran escala 
 mayor importancia.
 
 Los materiales presentados en la segunda mitad de este capítulo se basan en una serie de
-trabajos recientes sobre el tema de la transcripción de bucle cerrado: \cite{Dai-entropy-2022},
+trabajos recientes sobre el tema de la transcripción en bucle cerrado: \cite{Dai-entropy-2022},
 \cite{pai2022pursuit}, \cite{tong2023incremental} y
 \cite{pmlr-v234-tong24a}. En particular, la
 \Cref{sec:closed-loop-transcription} se basa en el trabajo pionero

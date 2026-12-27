@@ -267,7 +267,7 @@ de imágenes de entrenamiento y 21 800 clases, pero las clases no son disjuntas 
 algunas clases son subconjuntos de otras). Dado que estamos realizando un aprendizaje 
 autosupervisado, las etiquetas no se utilizarán durante el entrenamiento, sino solo durante 
 la evaluación. Con el fin de aumentar la robustez de nuestro modelo, a menudo aplicamos 
-\textit{pequeños aumentaciones de datos} a cada imagen durante el procesamiento, 
+\textit{pequeñas aumentaciones de datos} a cada imagen durante el procesamiento, 
 tales como reflejos, la adición de un pequeño ruido aleatorio o recortes aleatorios de 
 gran tamaño; no lo incluimos en nuestra notación, ya que cada aumentación de una 
 imagen natural es en sí misma (prácticamente) una imagen natural de nuestro conjunto de datos.
@@ -323,7 +323,7 @@ el conjunto de los datos posibles de este tipo. Una vez más, utilizaremos esta 
 Nuestra tarea consiste en aprender una buena representación de los datos. El aprendizaje contrastivo,
 en términos generales, lo logra definiendo qué propiedades de la
 imagen de entrada queremos que reflejen las características, generando imágenes
-que compartan esas propiedades pero varíen en otras, y estableciendo una función de pérdida
+que compartan esas propiedades pero varíen en otras y estableciendo una función de pérdida
 que favorezca que las características de las imágenes con propiedades comunes sean
 similares y que las de las demás sean distintas. La
 solución óptima natural a este problema de aprendizaje consiste en que las
@@ -803,7 +803,7 @@ estrategia de optimización de DINO utiliza \textit{dos conjuntos de pesos para
 la misma arquitectura}: los pesos del \textit{estudiante}
 \(\theta_{\student}\) y los pesos del \textit{maestro}
 \(\theta_{\teacher}\). Estos corresponden a dos redes neuronales
-diferentes, denominadasred «maestra» y red «estudiante», con la
+diferentes, denominadas red «maestra» y red «estudiante», con la
 misma arquitectura. La red maestra codifica todas las vistas globales,
 mientras que la red estudiante codifica todas las «otras» vistas. El objetivo de
 la pérdida es destilar las salidas de la red maestra en el modelo estudiante.
@@ -1240,7 +1240,7 @@ decadencia de pesos de \(0,01\) y un tamaño de lote de \(512\), aunque estos
 parámetros suelen modificarse según cada caso concreto para minimizar la pérdida.
 
 \begin{table}
-\caption{\small\textbf{Rendimiento en clasificación} en datos de prueba reservados (textit{hold-out})
+\caption{\small\textbf{Rendimiento en clasificación} en datos de prueba reservados (\textit{hold-out})
     para DINO y SimDINO, utilizando tanto la precisión de los \(k\) vecinos más cercanos
     (\(k = 20\)) como el sondeo lineal. Con el mismo número de iteraciones
     (\(100\)), SimDINO es claramente mejor en términos de rendimiento y es
@@ -1464,7 +1464,7 @@ oración o un documento), la incrustamos como una secuencia de tokens en
 \(\R^d\) mediante el mapeo \(g_{\plainphi}^{\text{emb}}\), de la siguiente manera.
 \begin{enumerate}
     \item En primer lugar, tokenizamos \(\vT\) en una secuencia de símbolos discretos
-        (subpalabras/caracteres) procedentes de un vocabulario \(\cV\) de
+        (partes de palabras o caracteres) procedentes de un vocabulario \(\cV\) de
         tamaño \(|\cV|\). Concretamente, un tokenizador
         \(t^{\tok} : \cT \to \cV^{N}\) genera una secuencia de tokens de longitud \(N\)
         \footnote{En la práctica, a menudo se amplía esta
@@ -2537,7 +2537,7 @@ $\tilde{\x} = \mathcal{D}(\mathcal{E}(\x))$ se acerque tanto como sea posible a 
 $\x$, mientras se regulariza la distribución latente para que se aproxime a una 
 gaussiana estándar como distribución a priori. Una elección empíricamente eficaz de la pérdida de reconstrucción 
 consiste en una combinación ponderada de las pérdidas L1, LPIPS~\citep{zhang2018unreasonable} y 
-adversarias, tal como en las GAN~\citep{goodfellow2014generatve}. Además, 
+adversarias, tal como en las GAN.~\citep{goodfellow2014generative} Además, 
 se incluye un término de divergencia de KL para regularizar el espacio latente. Formalmente, el 
 objetivo de entrenamiento puede expresarse como:
 
@@ -5565,7 +5565,7 @@ las variaciones del punto de vista. En última instancia, esta representación e
 promueve las capacidades de la IA encarnada, dotando a los agentes de la comprensión espacial 
 necesaria para navegar e interactuar de manera eficaz con entornos 3D.
 
-\section{Generación condicional de movimiento corpopral humano}
+\section{Generación condicional de movimiento corporal humano}
 \label{sec:egoallo}
 % \yima{EgoAllo (Brent, Annie and Chen), move the stuff from Chapter
 % 6 to here and elaborate on the methods and implementation more.}
@@ -6649,7 +6649,7 @@ en la que cada predicción está correlacionada con las demás (a diferencia del
 caso de clasificación de variables independientes e idénticamente distribuidas).
 
 La optimización de esta pérdida se denomina habitualmente «preentrenamiento» en la
-comunidad de modelos de lenguaje (en contraposición al «postentrenamiento» y, más
+comunidad de modelos de lenguaje (en contraposición al «post-entrenamiento» y, más
 recientemente, al «entrenamiento intermedio», que son metodologías para modificar un
 predictor del siguiente token con el fin de realizar tareas útiles).
 
@@ -7452,7 +7452,6 @@ Demuestre que \eqref{eq:linear_probing} y
 \item Implemente los modelos CRATE y CRATE-\(\alpha\).
 \item Compare su rendimiento y eficiencia sobre el conjunto de datos CIFAR-10.
 \item Compare su interpretabilidad de dos maneras:
-Compare their interpretability in two ways:
     \begin{itemize}
         \item La dispersión \(\norm{\vZ}_{0}\) de la representación \(\vZ\)
         \item Los mapas de atención \(\va_{\theta}^{k, \ell}\)

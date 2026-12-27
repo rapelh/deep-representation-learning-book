@@ -1554,9 +1554,9 @@ procesos estocásticos subyacentes.} como se ha argumentado heurísticamente má
     \begin{equation}
         \vx_{t} = \alpha_{t}\vx + \sigma_{t}\vy, \qquad \forall t \in [0, 1].
     \end{equation}
-    de modo que \(\alpha_{0} = \sigma_{1} = 1\) y \(\alpha_{1} =
-    \sigma_{0} = 0\), de modo que \(\vx_{0} = \vx\) y \(\vx_{1} =
-    \vy\). Nuestra estrategia no cambia en absoluto: podemos
+    de modo que \(\alpha_{0} = \sigma_{1} = 1\) y \(\alpha_{1} = \sigma_{0} = 0\), 
+    de modo que \(\vx_{0} = \vx\) y \(\vx_{1} = \vy\). 
+    Nuestra estrategia no cambia en absoluto: podemos
     entrenar un \textit{denoiser} \(\bar{\vx}_{\theta}\) para eliminar el ruido de
     \(\vx_{t}\) y volver a obtener \(\vx\) (o, lo que es lo mismo, un predictor de «ruido»
     para predecir \(\vy\)) y luego aplicar nuestros algoritmos iterativos
@@ -1568,8 +1568,8 @@ procesos estocásticos subyacentes.} como se ha argumentado heurísticamente má
     En la práctica, inspirándose en el concepto de aprender lo que se conoce como
     \textit{mapa de transporte} entre pares de datos \(\vx\) y \(\vy\),
     los profesionales suelen preferir entrenar un \textit{predictor de velocidad}
-    \(\bar{\vv}_{\theta}\) para predecir \(\vv_{t} = \odv*{\vx_{t}}{t} =
-    \alpha_{t}^{\prime}\vx + \sigma_{t}^{\prime}\vy\) en lugar de un
+    \(\bar{\vv}_{\theta}\) para predecir \(\vv_{t} = \odv*{\vx_{t}}{t} = \alpha_{t}^{\prime}\vx + \sigma_{t}^{\prime}\vy\) 
+    en lugar de un
     \textit{denoiser} \(\bar{\vx}_{\theta}\), o más bien entrenar
     \(\bar{\vv}_{\theta}\) para predecir \(\Ex[\vv_{t} \mid \vx_{t}]\).
     En este caso, lo más sencillo es elegir los coeficientes

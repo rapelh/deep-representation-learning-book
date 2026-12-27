@@ -132,7 +132,7 @@ soporte de baja dimensión y no lineal, estas tres estimaciones diferentes
 pueden ser bastante distintas, tal como se ilustra en la Figura
 \ref{fig:MAP}. Conceptualmente, la estimación máxima a posteriori (MAP)
 es la más deseable: es la muestra con mayor probabilidad de haber
-generado la observación $\y$, pero suele ser **la más costosa de calcular.
+generado la observación $\y$, pero suele ser la más costosa de calcular.
 
 \begin{figure}
     \centering
@@ -344,7 +344,7 @@ desde el punto de vista conceptual, presentan un grado de dificultad cada vez ma
         el modelo de observación $\y = h(\x)$ (posiblemente con ruido añadido $\vw$),
         incluso de forma analítica. Este suele ser el
         caso de muchos problemas clásicos de procesamiento de señales, como
-        la reducción de ruido en señales, el problema de recuperación de vectores esparsos que vimos
+        la reducción de ruido en señales, el problema de recuperación de vectores dispersos que vimos
         en el \Cref{ch:classic-models} y el problema de recuperación de matrices de rango bajo
         que se presentará a continuación.
     \item {\em Caso 2:} No disponemos de un modelo de distribución,
@@ -394,9 +394,9 @@ del tipo:
 \end{equation}
 donde $\y$ suele ser una observación de $\x$ que tiene una dimensión mucho menor
 que $\x$, y $\vw$ puede ser ruido aleatorio o incluso
-corrupciones graves y esparsas. Se trata de una clase de problemas que se ha
+corrupciones graves y dispersas. Se trata de una clase de problemas que se ha
 estudiado ampliamente en la literatura clásica sobre procesamiento de señales,
-para estructuras de baja dimensión tales como vectores esparsos, matrices de bajo rango
+para estructuras de baja dimensión tales como vectores dispersos, matrices de bajo rango
 entre otras. Los lectores interesados pueden consultar
 \cite{Wright-Ma-2022} para obtener una exposición completa de este tema.
 
@@ -417,7 +417,7 @@ dos escenarios diferentes: uno es aquel en el que la distribución de los datos
 $\x$ de interés ya está dada {\em a priori}, incluso en cierta
 forma analítica. Este es el caso que prevalece en el procesamiento clásico de señales,
 donde se supone que las estructuras de las señales son
-conocidas; por ejemplo, de banda limitada, esparsas o de bajo rango. El otro caso es
+conocidas; por ejemplo, de banda limitada, dispersas o de bajo rango. El otro caso es
 cuando solo se dispone de muestras brutas de $\x$ y necesitamos aprender la
 distribución de baja dimensión a partir de las muestras para resolver
 adecuadamente la tarea de completado. Este es el caso de las tareas de
@@ -543,7 +543,7 @@ corrupción y distorsión adicionales
 \end{equation}
 donde $\tau$ es una distorsión no lineal desconocida de la imagen y
 $\boldsymbol{E}$ es una matriz desconocida que modela cierta oclusión
-(esparsa) y corrupción. Una vez más, los lectores interesados pueden consultar
+(dispersa) y corrupción. Una vez más, los lectores interesados pueden consultar
 \cite{Wright-Ma-2022} para obtener una explicación más detallada.
 
 \section{Inferencia condicional con una representación de datos aprendida}
@@ -579,7 +579,7 @@ el completado de imágenes.
     \caption{\small \textbf{Diagrama del proceso general (enmascarado)
         de autocodificación.} Las representaciones de los \textit{tokens} (de imagen) se
         transforman de forma iterativa hacia una representación parsimoniosa (p. ej., comprimida
-        y esparsa) mediante cada capa del codificador \(f^{\ell}\).
+        y dispersa) mediante cada capa del codificador \(f^{\ell}\).
         Además, dichas representaciones se transforman de vuelta en la
         imagen original mediante las capas decodificadoras \(g^{\ell}\). Cada capa codificadora
         \(f^{\ell}\) está diseñada para que sea (parcialmente) invertida por una
@@ -612,7 +612,7 @@ codificador} $f$ es transformar $\X$ en una representación $\Z$:
 \end{equation}
 de tal manera que la distribución de $\Z$ pueda modelarse adecuadamente como una mezcla
 de subespacios, por ejemplo $\{\vU_{[K]}\}$,
-tal que se maximice la reducción de la tasa y se minimice la esparcidad:
+tal que se maximice la reducción de la tasa y se minimice la dispersión:
 \begin{equation}\label{eq:sparse_rr}
     \mathbb{E}_{\vZ = f(\vX)}[\Delta R_{\epsilon}(\vZ \mid \vU_{[K]}) - \lambda
     \norm{\vZ}_{0}] = \mathbb{E}_{\vZ = f(\vX)}[R_\epsilon(\vZ) -
@@ -959,7 +959,7 @@ lo cual, según la fórmula de Tweedie, nos proporciona los \textit{denoisers} p
 Los operadores resultantes pueden interpretarse como una versión \textit{corregida} del
 \textit{denoiser} incondicional para la observación ruidosa, donde el término de corrección (el
 denominado término de «ajuste de la medición») impone la coherencia con las
-observaciones $\vy$. Esta descomposición constituye la base de la \textit{guía del clasificador},
+observaciones $\vy$. Esta descomposición constituye la base de la \textit{guía por clasificador},
 que desarrollaremos en detalle en la \Cref{sub:cfg}. El lector debe prestar atención a qué argumento se aplican los
 operadores de gradiente en las funciones de \textit{score} anteriores para poder
 comprender plenamente el significado de este operador.
@@ -1086,7 +1086,7 @@ de todo el proceso, siguiendo los ejemplos que hemos desarrollado en la
         \right).
     \end{equation}
     La forma funcional de este \textit{denoiser} es relativamente sencilla, pero presenta una
-    dependencia engorroda de los datos del problema $\vmu$, $\vSigma$, $\vA$ y
+    dependencia engorrosa de los datos del problema $\vmu$, $\vSigma$, $\vA$ y
     $\sigma^2$.
     Podemos comprender mejor su comportamiento comparándolo con la
     \Cref{eq:posterior-sampling-denoiser-decomposition}.
@@ -1252,7 +1252,7 @@ Dediquemos un momento a interpretar los resultados del
 La aproximación
 \eqref{eq:conditional-posterior-measurementmatching-gaussian-case-dps-approx}
 es, por supuesto, una consecuencia directa de los supuestos de modelado específicos que hemos
-establecido en el \Cref{example:denoising-conditional-gaussian}. Sin embargo, observen
+establecido en el \Cref{example:denoising-conditional-gaussian}. Sin embargo, obsérvese
 que, si interpretamos directamente esta aproximación, resulta tratable \textit{ab initio}:
 la verosimilitud $p_{\vy \mid \vx} = \cN(\vA\vx, \sigma^2 \vI)$ es
 una simple distribución gaussiana centrada en el valor observado, y la
@@ -1605,7 +1605,7 @@ y registra la respuesta del paciente al mismo
 \textit{transformada de Fourier} de la señal espacial subyacente
 (\Cref{fig:mri-reconstruction}(a)) ---véase \cite[Capítulo 10]{Wright-Ma-2022} para
 una derivación matemática detallada.
-Además, por razones de eficiencia, la máquina de resonancia magnética normalmente solo mide
+Además, por razones de eficiencia, la máquina de RM normalmente solo mide
 un subconjunto de las frecuencias medidas, en un patrón de medición estructurado que
 puede modelarse como un patrón radial o espiral
 (\Cref{fig:mri-reconstruction}(b)). Si escribimos $\cF$ para denotar el
@@ -1622,7 +1622,7 @@ aprovechar el conocimiento previo sobre $p_{\vx}$ para reconstruir $\vx_o$ (o, d
 general, para tomar muestras de la distribución a posteriori $p_{\vx \mid \vy}$).
 
 La distribución
-$p_{\vx}$ de las imágenes de resonancia magnética es más simple que algunas distribuciones de imágenes (por ejemplo, las imágenes naturales),
+$p_{\vx}$ de las imágenes de RM es más simple que algunas distribuciones de imágenes (por ejemplo, las imágenes naturales),
 pero sigue siendo lo suficientemente compleja como para que resulte ventajoso utilizar un modelo aprendido
 para $p_{\vx}$ en lugar de uno analítico (véase \cite{Wright-Ma-2022}).
 Un enfoque directo consiste en aplicar la aproximación de muestreo posterior por difusión
@@ -1641,14 +1641,14 @@ incluidos los enfoques mejorados de \textcite{song2024solving} y
     desarrollado para los autocodificadores de representación en el
 \Cref{ch:consistent-representations}).
 La \Cref{fig:mri-reconstruction-visual} muestra comparaciones visuales de imágenes de
-resonancia magnética reconstruidas en tres muestras diferentes, comparando FISTA-TV (una versión 
+RM reconstruidas en tres muestras diferentes, comparando FISTA-TV (una versión 
     acelerada del algoritmo clásico ISTA que estudiamos en
 \Cref{ch:classic-models}),
 el enfoque de modelado de difusión por consistencia de mediciones de
 \textcite{song2022solving} y la verdad de referencia (ground truth). Se puede observar que el método basado en difusión
 permite obtener una calidad de reconstrucción superior, así como
 una mayor fidelidad a los detalles finos de la imagen de referencia.
-La \Cref{tab:mri-reconstruction} muestra los resultados de precisión de la reconstrucción de resonancia magnética
+La \Cref{tab:mri-reconstruction} muestra los resultados de precisión de la reconstrucción de RM
 (medidos en términos de PSNR)
 para el enfoque desarrollado por \textcite{song2022solving}. Ofrece resultados que se comparan favorablemente con los de
 los modelos de referencia supervisados (entrenados con numerosas muestras pareadas independientes $(\vy,
@@ -1683,7 +1683,7 @@ posterior por difusión).
         \includegraphics[trim={0 0 360pt 0}, clip,
         width=0.3\linewidth]{figs/fista_tv_batch0006.png}
     \end{tabular}
-    \caption{\textbf{Comparación visual de métodos de reconstrucción de resonancia magnética.}
+    \caption{\textbf{Comparación visual de métodos de reconstrucción de RM.}
         Tres ejemplos de reconstrucciones de RM cerebral que muestran FISTA-TV, el
         enfoque de difusión basado en la consistencia de las mediciones
         de \textcite{song2022solving} y las imágenes de referencia
@@ -1718,7 +1718,7 @@ posterior por difusión).
         $37.63_{\pm 2.70}$ & $\bf 39.91_{\pm 2.67}$ \\
         \bottomrule
     \end{tabular}
-    \caption{\textbf{Resultados de la reconstrucción de resonancia magnética} donde se comparan
+    \caption{\textbf{Resultados de la reconstrucción de RM} donde se comparan
         enfoques de consistencia de las mediciones a diferentes factores de aceleración
         (el grado de submuestreo del espacio de Fourier en $\cS$) en el conjunto de datos
         de reconstrucción de resonancia magnética BraTS. Se presentan las métricas PSNR
@@ -1745,7 +1745,7 @@ la distribución de los datos y una aplicación que modele su relación:
 \end{equation}
 
 El problema de la clasificación de imágenes puede considerarse un ejemplo de ello.
-En cierto sentido, el problema de la clasificación consiste en aprender un
+En cierto sentido, este problema consiste en aprender un
 codificador compresivo (con pérdidas extremadamente elevadas) para imágenes naturales. Digamos que, dada
 una muestra aleatoria de una imagen $\x$, nos gustaría predecir su etiqueta de clase
 $\y$ que mejor se correlacione con el contenido de $\x$. Sabemos que la
@@ -1780,7 +1780,7 @@ mapeo de compresión o de reducción de ruido:
     f: (\x, \vw) \mapsto (\z, \y)
 \end{equation}
 dentro de un espacio común. De hecho, la práctica habitual de introducir un
-«token de clase» auxiliar en el entrenamiento de un transformer para
+«token de clase» auxiliar en el entrenamiento de un Transformer para
 tareas de clasificación, como en ViT, puede considerarse como el aprendizaje de dicha
 representación mediante la compresión (de la tasa de codificación) de muestras dadas (con ruido)
 de $(\x, \vw)$. Si la distribución de los datos $\x$ es
@@ -1834,7 +1834,7 @@ muestreo condicional en los modelos generativos modernos. Para un análisis cent
 las cuestiones de implementación en diversas aplicaciones, véanse el \Cref{ch:applications},
 la \Cref{sec:cond_gen} y las secciones posteriores.
 
-\subsubsection{Orientación del clasificador: consistencia mediante un clasificador preentrenado}
+\subsubsection{Guía por clasificador: consistencia mediante un clasificador preentrenado}
 
 % To proceed, we note that our development of conditional sampling under
 % measurements $\vy = h(\vx) + \vw$ only explicitly used the
@@ -1908,7 +1908,7 @@ un uno en la posición $k$-ésima, y ceros en las demás posiciones).
 El lector debe tener en cuenta que el \textit{denoiser} condicional $\bar{\vx}_{\theta}$
 requiere dos procesos de entrenamiento independientes, con pérdidas distintas: uno para los
 parámetros del clasificador $\theta_{\mathrm{c}}$, sobre una pérdida de clasificación
-\footnote{En \Cref{ch:applications}, revisamos el proceso de entrenamiento de dicho
+\footnote{En el \Cref{ch:applications}, revisamos el proceso de entrenamiento de dicho
 clasificador con todo detalle.} y otro para los parámetros del \textit{denoiser} 
 $\theta_{\mathrm{d}}$, sobre una pérdida de reducción de ruido. Este enfoque de muestreo condicional
 ya se había reconocido y aprovechado para llevar a cabo el muestreo condicional en
@@ -1934,7 +1934,7 @@ en la definición del \textit{denoiser} condicional ingenuo
 \eqref{eq:conditional-denoising-mmse-denoiser-paired-data-approx},
 denominando al
 \textit{denoiser} condicional resultante como con
-\textbf{«guía del clasificador»} (CG):
+\textbf{«guía por clasificador»} (CG):
 \begin{equation}\label{eq:conditional-denoising-mmse-denoiser-paired-data-approx-cg}
     \bar{\vx}_{\theta}^{\mathrm{CG}}(t, \vx_t, y)
     =
@@ -2053,7 +2053,7 @@ Luego aplicamos la regla de Bayes, en la forma
     =
     \log p_{\vx_t \mid y} + \log p_{y} - \log p_{\vx_t},
 \end{equation}
-junto con la fórmula de Tweedie (\Cref{thm:tweedie}, modificada como en
+junto con la fórmula de Tweedie (del \Cref{thm:tweedie}, modificada como en
 \Cref{eq:gen_tweedie}) para convertir entre funciones de \textit{score} y \textit{denoisers},
 a fin de obtener
 \begin{align*}
@@ -2075,10 +2075,10 @@ donde, en la última línea, aplicamos la
 \Cref{eq:conditional-denoising-conditioning-order-irrelevant}.
 Ahora, la \Cref{eq:ideal-cfg-denoiser} sugiere una estrategia de aproximación natural:
 combinamos un \textit{denoiser} incondicional aprendido para $\vx$ dado $\vx_t$, como antes,
-con un \textit{denoiser condicional} aprendido para $\vx$ dado $\vx_t$ y $y$.
+con un \textit{denoiser condicional} aprendido para $\vx$ dados tanto $\vx_t$ como $y$.
 
 Sin embargo, siguiendo a \textcite{Ho2022-ry} y la práctica habitual en el
-entrenamiento de de redes profundas como \textit{denoisers},
+entrenamiento de redes profundas como \textit{denoisers},
 se suele utilizar la \textit{misma} red profunda para representar
 tanto el \textit{denoiser} condicional como el incondicional mediante la introducción de una
 etiqueta adicional, que denotaremos como $\varnothing$, para indicar el caso «incondicional».
@@ -2090,7 +2090,7 @@ Esto da lugar a la forma del \textit{denoiser} CFG:
     +
     \gamma \bar{\vx}_{\theta}(t, \vx_t, y).
 \end{equation}
-Para entrenar un \textit{denoiser} $\bar{\vx}_{\theta}(t, \vx_t, y^+)$ para
+A fin de entrenar un \textit{denoiser} $\bar{\vx}_{\theta}(t, \vx_t, y^+)$ para
 el muestreo mediante guía sin clasificador, donde $y^+ \in
 \set{1, \dots, K, \varnothing}$, procedemos de manera casi idéntica al
 procedimiento de entrenamiento incondicional descrito en el \Cref{alg:learning_denoiser}, pero con dos
@@ -2475,7 +2475,7 @@ estructuras de baja dimensión, nuevamente en el modelo de mezcla gaussiana.
     % which actually
     % parallels the kinds of geometric structure common in real-world data.
     % More precisely,
-    Por razones de tractabilidad, añadimos una suposición adicional relacionada con
+    Por razones de tratabilidad, añadimos una suposición adicional relacionada con
     los subespacios
     $\vU_k$ que sean «distinguibles» entre sí, lo cual es natural en
     la práctica: concretamente, suponemos que para cualquier par de índices $k, k' \in
@@ -2490,7 +2490,7 @@ estructuras de baja dimensión, nuevamente en el modelo de mezcla gaussiana.
     distinguibilidad, pero
     hay que señalar que no es excesivamente restrictiva: por ejemplo, sigue
     permitiendo que los subespacios $\vU_{k}$ tengan correlaciones significativas entre
-    sí.\footnote{De forma más general, esta suposición se formula naturalmente
+    sí.\footnote{De manera más general, esta suposición se formula naturalmente
         como una
         \textit{condición de incoherencia} entre los subespacios
         $\vU_{[K]}$, conocida en la teoría de \textit{compressive sensing}
@@ -2619,7 +2619,7 @@ estructuras de baja dimensión, nuevamente en el modelo de mezcla gaussiana.
         \vv_{t, y} = \frac{(P + t^2 D)}{\sqrt{(2/\pi)(1 + t^2)}}
         \frac{\vv_y}{\norm{\vv_y}_2}
     \end{equation*}
-    para los \textit{embeddings} normalizadas, nuestro razonamiento anterior implica
+    para los \textit{embeddings} normalizados, nuestro razonamiento anterior implica
     \begin{equation*}
         \abs*{\vx_t^\top \vv_{t,y}}
         \approx
@@ -2836,7 +2836,7 @@ Es decir:
     \vy) \approx I(\vx; \vy).
 \end{equation}
 De hecho, podemos ser aún más prescriptivos. Para un codificador $f$ que sea
-determinista (que abarca todos los casos que hemos estudiado a lo largo de los
+determinista (que abarque todos los casos que hemos estudiado a lo largo de los
 \Cref{ch:lossy-compression,ch:consistent-representations}), un resultado fundamental
 en teoría de la información conocido como la \textit{desigualdad del procesamiento de datos} nos dice
 que procesar $\vx$ con $f$ para producir $\vz = f(\vx)$ cambia la información mutua
@@ -2905,8 +2905,8 @@ de baja dimensión y tienen una entropía diferencial que se aproxima a $-\infty
     la conexión con la función gaussiana de reducción de tasa que hemos estudiado en los
 \Cref{ch:lossy-compression,ch:deep-networks,ch:consistent-representations}).
 Además, desde el punto de vista empírico, estas relajaciones presentan, en la práctica, 
-propiedades estadísticas **lejos del peor caso**, tal como observamos en los experimentos del
-\Cref{ch:lossy-compression}; y la precisión de estas aproximaciones puede
+propiedades estadísticas lejos del peor caso, tal como observamos en los experimentos del
+\Cref{ch:lossy-compression}, y la precisión de estas aproximaciones puede
 mejorarse mediante el procesamiento incremental, tal como vimos en el \Cref{ch:deep-networks}.
 Esto hace que un criterio como el de la \Cref{eq:infomax-x} sea un fundamento excelente para
 aprender representaciones de datos pareados $(\vx, \vy)$.
@@ -2942,7 +2942,7 @@ Para diseñar los codificadores $f$ y $g$, recordemos la intuición que obtuvimo
 a través de nuestro trabajo en el
 \Cref{example:denoising-gaussian-mixture-cfg-parameterization}. Allí vimos
 que, en el caso de un modelo de mezcla de gaussianas para $\vx$, con la
-señal de condicionamiento $y$ identificando el componente específico de la mezcla genera
+señal de condicionamiento $y$ identificando cuál componente específico de la mezcla genera
 la observación, se podría construir una arquitectura flexible de \textit{denoiser} mediante
 un \textit{embedding} adecuado de la etiqueta de clase $y$ en el \textit{mismo espacio} que los
 datos $\vx$.
@@ -3039,7 +3039,7 @@ que evocan al operador de mezcla de gaussianas
 \eqref{eq:operator-for-parameterizing-cfg-denoiser-mog} que vimos en el
 \Cref{example:denoising-gaussian-mixture-cfg-parameterization}.
 Estas técnicas
-constituyeron la base de la implementación original de código abierto de Stable Diffusion
+constituyeron la base de la implementación original en código abierto de Stable Diffusion
 \cite{rombach2022high},
 en la que el \textit{embedding} y el condicionamiento posterior no se realizan sobre
 una etiqueta de clase, sino sobre un \textit{prompt} de texto que describe el contenido deseado de la imagen
@@ -3122,19 +3122,19 @@ desarrollado en \Cref{sub:cfg}, esto se refiere a la parametrización de los eli
 $\bar{\vz}_{\theta}(t, \vz_t, \vY^+)$.\footnote{En el contexto del
     condicionamiento de texto, la etiqueta «aumentada» $\vY^+$, que puede ser la
     solicitud de texto
-    codificada o $\varnothing$ (lo que denota un proceso de reducción de ruido incondicional),
+    codificada (el \textit{prompt}) o $\varnothing$ (lo que denota un proceso de reducción de ruido incondicional),
     suele implementarse
     asignando $\varnothing$ a la cadena vacía «» y luego codificando esta solicitud de texto
     con el tokenizador como de costumbre. Esto proporciona una forma sencilla y unificada
     de tratar
 la reducción de ruido condicional e incondicional con el acondicionamiento de texto.}
 \textcite{rombach2022high} implementan el condicionamiento de texto en el \textit{denoiser} utilizando
-una capa conocida como «atención cruzada», inspirada en la arquitectura original de transformer codificador-decodificador
+una capa conocida como «atención cruzada», inspirada en la arquitectura original de Transformer codificador-decodificador
 de \textcite{vaswani2017attention}. La atención cruzada se
 implementa de la siguiente manera. Sea $\tau : \bR^{D_{\mathrm{text}} \times N} \to
 \bR^{d_{\mathrm{model}} \times N_{\mathrm{text}}}$
 una red de codificación para los \textit{embeddings} de texto (a menudo un
-transformer causal --- véase la \Cref{sec:clm_text}), y sea $\psi : \bR^{d_{\mathrm{img}}}
+Transformer causal --- véase la \Cref{sec:clm_text}), y sea $\psi : \bR^{d_{\mathrm{img}}}
 \to \bR^{d_{\mathrm{model}} \times N_{\mathrm{img}}}$ la
 correspondencia de una de
 las representaciones intermedias en el \textit{denoiser}.\footnote{En la práctica,
@@ -3143,7 +3143,7 @@ las representaciones intermedias en el \textit{denoiser}.\footnote{En la prácti
 dependiente de la capa, a diferencia de $\tau$.}
 %See
 % \textcite{rombach2022high} for details.}
-Aquí, $N_{\mathrm{text}}$ es la longitud máxima de la solicitud de texto tokenizada,
+Aquí, $N_{\mathrm{text}}$ es la longitud máxima del \textit{prompt} tokenizado,
 y $N_{\mathrm{img}}$ se corresponde aproximadamente con el número de canales de imagen
 (dependientes de la capa) en la representación, que es fijo si la resolución de la imagen de entrada
 es fija. La atención cruzada (con $K$ cabezales y sin sesgo) se define como
@@ -3184,9 +3184,9 @@ presentan un gran parecido con el
 (recuérdese \eqref{eq:mog-conditional-denoising-unified-operator}), en el
 caso particular de una secuencia de un solo token. Se pueden establecer conexiones más profundas
 en el contexto de múltiples tokens siguiendo el marco de reducción de tasa
-para derivar arquitecturas de redes profundas que se analiza en el
+para derivar arquitecturas de redes profundas que se analizan en el
 \Cref{ch:deep-networks} y que se manifiesta en la derivación de la arquitectura CRATE,
-similar a la del transformer.
+similar a la del Transformer.
 
 Este mismo diseño básico se ha ampliado aún más, llegando a modelos y conjuntos de datos de mayor tamaño,
 en particular en las implementaciones modernas de Stable Diffusion
@@ -3521,7 +3521,7 @@ En muchos problemas inversos de relevancia práctica, esto no es así: uno de lo
 ejemplos más fundamentales se da en el contexto de la detección comprimida, que
 recordamos en el \Cref{ch:classic-models}, donde necesitamos reconstruir
 $\vx$ a partir de $\vy$
-utilizando el conocimiento previo sobre $\vx$ (es decir, la esparcidad).
+utilizando el conocimiento previo sobre $\vx$ (es decir, la dispersión).
 En el marco de la difusión con reducción de ruido, tenemos acceso a una distribución a priori implícita para
 $\vx$ a través de los \textit{denoisers} aprendidos $\bar{\vx}_{\theta}(t, \vxi)$. ¿Aún podemos
 realizar un muestreo condicional sin acceso a muestras de referencia $\vx$?

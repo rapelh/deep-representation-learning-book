@@ -2537,7 +2537,7 @@ $\tilde{\x} = \mathcal{D}(\mathcal{E}(\x))$ se acerque tanto como sea posible a 
 $\x$, mientras se regulariza la distribución latente para que se aproxime a una 
 gaussiana estándar como distribución a priori. Una elección empíricamente eficaz de la pérdida de reconstrucción 
 consiste en una combinación ponderada de las pérdidas L1, LPIPS~\citep{zhang2018unreasonable} y 
-adversarias, tal como en las GAN.~\citep{goodfellow2014generative} Además, 
+adversativas, tal como en las GAN.~\citep{goodfellow2014generative} Además, 
 se incluye un término de divergencia de KL para regularizar el espacio latente. Formalmente, el 
 objetivo de entrenamiento puede expresarse como:
 
@@ -2643,7 +2643,7 @@ es una combinación ponderada de L1, LPIPS \cite {zhang2018unreasonable}
 entre características a través de diferentes capas de una red preentrenada. Esta
 captura empíricamente la similitud perceptiva humana mejor que
 las pérdidas basadas en píxeles. Para más detalles, consulte el artículo original.} y
-pérdidas adversarias como en las GAN \cite{goodfellow2014generative}.
+pérdidas adversativas como en las GAN \cite{goodfellow2014generative}.
 Formalmente, el objetivo de entrenamiento puede expresarse como:
 
 \begin{equation}
@@ -3584,7 +3584,7 @@ y como se presentó en la Sección~\ref{sec:VAE-implement}, este componente defi
           generados (sin ruido) de vuelta al espacio de píxeles de alta resolución.
 \end{itemize}
 Cabe señalar que el VAE se entrena previamente con una combinación de pérdida perceptual y pérdida 
-adversaria basada en parches para garantizar la calidad de las reconstrucciones. Una vez entrenado, 
+adversativas basada en parches para garantizar la calidad de las reconstrucciones. Una vez entrenado, 
 sus pesos se congelan y actúa como una interfaz estática para el modelo de difusión.
 
 \paragraph{Componente 2: Condicionamiento semántico (el codificador de texto).}
@@ -4186,7 +4186,7 @@ un algoritmo iterativo que selecciona un subconjunto de puntos $\{x_1, \dots, x_
 del conjunto original $\mathcal{P}$, de tal manera que cada punto seleccionado maximice
 la distancia al conjunto de puntos seleccionados previamente:
 $x_{i} = \arg\max_{x \in \mathcal{P}} \min_{j=1}^{i-1} \|x - x_j\|$.
-Tras el FPS, los puntos se agrupan mediante k-Nearest Neighbors (k-NN) para formar clústeres locales.
+Tras el FPS, los puntos se agrupan mediante k-Nearest Neighbors (k-NN) para formar clústers locales.
 Cada clúster sirve como un token para gestionar la invarianza de permutación de los puntos
 dentro de un clúster, por lo que se aplica una red ligera como PointNet~\cite{qi2017pointnet}.
 Matemáticamente, para un clúster de puntos $\{p_1, \dots, p_k\}$,

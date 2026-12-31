@@ -1033,7 +1033,7 @@ que minimiza la tasa de codificación:
 
 \paragraph{Estrategias de optimización para el agrupamiento.}
 La pregunta que queda por resolver es cómo optimizar el objetivo de tasa de codificación anterior
-para encontrar los \textit{clusters} óptimos. Existen tres enfoques naturales
+para encontrar los \textit{clústers} óptimos. Existen tres enfoques naturales
 para abordar este objetivo:
 \begin{enumerate}
     \item Podemos empezar con el conjunto completo $\vX$ como un único grupo
@@ -1058,7 +1058,7 @@ objetivo de la tasa de codificación.
 El segundo enfoque fue propuesto originalmente en el trabajo de
 \cite{ma2007segmentation}. Este trabajo demuestra las ventajas de poder
 evaluar la tasa de codificación de manera eficiente (por ejemplo, mediante una fórmula
-analítica). Gracias a ello, los \textit{clusters} (de baja dimensión) de los datos pueden
+analítica). Gracias a ello, los \textit{clústers} (de baja dimensión) de los datos pueden
 identificarse en forma bastante eficiente y eficaz mediante el principio de
 minimización de la longitud de codificación (MCL). Nótese que, para un grupo $\vX_k$ con
 $N_k$ muestras, el número de bits binarios necesarios para codificar todas las
@@ -1094,7 +1094,7 @@ propuesto por \cite{ma2007segmentation}:
     codificación}\label{alg:steepest_descent_coding_length}
     \begin{algorithmic}[1]
         \Require{\(N\) puntos de datos \(\{\vx_{i}\}_{i = 1}^{N}\)}
-        \Ensure{Un conjunto \(\cC\) de \textit{clústeres}}
+        \Ensure{Un conjunto \(\cC\) de \textit{clústers}}
 
         \Procedure{PairwiseSteepestDescentOfCodingLength}{$\{\vx_{i}\}_{i
         = 1}^{N}$}
@@ -1180,7 +1180,7 @@ Hasta ahora, en este capítulo hemos analizado cómo identificar una
 distribución con estructuras de baja dimensión mediante el principio de
 compresión. Como hemos visto en las dos secciones anteriores,
 la compresión computacional puede llevarse a cabo mediante la
-operación de reducción de ruido o mediante agrupamiento en clústeres. La \Cref{fig:Gaussian-Subspaces}
+operación de reducción de ruido o mediante agrupamiento en clústers. La \Cref{fig:Gaussian-Subspaces}
 ilustra este concepto con nuestro ejemplo favorito.
 
 Es importante señalar que el algoritmo de agrupamiento y las fórmulas de la tasa de codificación
@@ -1661,7 +1661,7 @@ f(\vX_k)$ y $\vZ = f(\vX)$. Por lo tanto, tenemos $\vZ = [\bm
 Z_1,\dots,\bm Z_K]$ y $\vZ = [\vz_1,\dots\vz_N]$.
 
 Por un lado, para que las características aprendidas sean discriminativas, es preferible que las características de
-las diferentes clases o clústeres sean {\em lo más
+las diferentes clases o clústers sean {\em lo más
 incoherentes posible} entre sí. Por lo tanto, en conjunto deberían abarcar un espacio
 del mayor volumen (o dimensión) posible y la tasa de codificación
 de todo el conjunto $\vZ$ debería ser lo más alta posible. Por otro lado,
@@ -1716,7 +1716,7 @@ la de todas las clases:
 \end{equation}
 Obsérvese que, como se ha comentado anteriormente en este capítulo, esta
 diferencia puede interpretarse como la cantidad de «información ganada»
-al identificar los clústeres de baja dimensión correctos $\vZ_k$ dentro del
+al identificar los clústers de baja dimensión correctos $\vZ_k$ dentro del
 conjunto global $\vZ$.
 
 Si elegimos que nuestra función de mapeo de características $f(\cdot)$ sea una red neuronal profunda
@@ -1801,7 +1801,7 @@ analizaremos estas opciones más adelante en este capítulo y en el siguiente
 \Cref{ch:deep-networks}. Para tener un primer acercamiento, extendemos el
 principio a problemas de aprendizaje no supervisado mediante la introducción de una
 matriz de pertenencia, que codifica la asignación (potencialmente suave) de
-cada punto de datos a grupos o clústeres latentes. Concretamente, sea $\bm
+cada punto de datos a grupos o clústers latentes. Concretamente, sea $\bm
 \Pi = \{\bm \Pi_k\}_{k=1}^K \subset \R^{N\times N}$ un conjunto de
 matrices diagonales cuyos elementos diagonales codifican la pertenencia de las
 $N$ muestras a $K$ clases. Es decir, $\bm \Pi$ se encuentra en un simplex
@@ -2231,7 +2231,7 @@ Más concretamente, dado un conjunto de $N$ muestras de datos $\vX =
 $\{\tau_i\}_{i=1}^m$, para cada punto de datos $\vx_k$, denotadas como
 $\tilde{\vX}_{k} = [\tau_1(\vx_k), \tau_2(\vx_k), \dots, \tau_m(\vx_k)]$.
 Tratamos las muestras aumentadas $\tilde{\vX}_{i}$ como la clase $i$-ésima
-con un total de $K=N$ grupos/clústeres. Ahora bien, podemos aplicar el principio MCR$^2$
+con un total de $K=N$ grupos/clústers. Ahora bien, podemos aplicar el principio MCR$^2$
 tal como lo hicimos anteriormente en el caso del aprendizaje supervisado.
 Concretamente, aprendemos la función de mapeo de características $f(\vx,\theta)$
 maximizando la reducción de la tasa de codificación de la siguiente manera:

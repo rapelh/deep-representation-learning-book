@@ -1387,7 +1387,7 @@ En ciertos casos, como en el \Cref{ch:consistent-representations}, un problema d
 no puede reducirse a un único problema de optimización, sino que
 involucra múltiples componentes del sistema, potencialmente opuestos, cada uno de los cuales intenta
 minimizar su propio objetivo. Entre los ejemplos de este paradigma
-se incluyen el aprendizaje de distribuciones mediante redes generativas adversarias
+se incluyen el aprendizaje de distribuciones mediante redes generativas adversativas
 (GAN) y la transcripción en bucle cerrado (CTRL). Denominaremos a dicho
 sistema un \textit{juego de dos jugadores}, en el que hay dos «jugadores»
 (es decir, componentes) denominados Jugador 1 y Jugador 2 que buscan minimizar
@@ -1414,13 +1414,13 @@ jugadores querrá actuar, si se le presenta la oportunidad, ya que hacerlo acaba
 empeorando su propia situación. Sin embargo, no todos los juegos son tan
 triviales; muchos tienen objetivos y estructuras de información más complicados.
 
-En este libro, el formalismo de teoría de juegos pertinente es un juego de Stackelberg
+En este libro, el formalismo de teoría de juegos pertinente es una competencia de Stackelberg
 (también denominado juego secuencial). En este formalismo, un
 jugador (sin pérdida de generalidad, el Jugador 1, también denominado
 \textit{líder}) elige sus parámetros antes que el otro (es decir,
 Jugador 2, también descrito como un \textit{seguidor}), y el seguidor
 puede utilizar todo el conocimiento de la elección del líder para tomar su propia
-decisión. La noción correcta de equilibrio para un juego de Stackelberg es un
+decisión. La noción correcta de equilibrio para una competencia de Stackelberg es un
 \textit{equilibrio de Stackelberg}. Para explicar este equilibrio, cabe señalar
 que, dado que el Jugador 2 (es decir, el seguidor) puede elegir \(\eta\)
 en respuesta a la elección \(\theta_{1}\) realizada por el Jugador 1 (es decir, el
